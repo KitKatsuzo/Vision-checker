@@ -1,0 +1,6 @@
+# ローカルで試すとき（npx wrangler dev）だけ使うファイル。.dev.vars という名前でコピーして値を入れる。
+# このファイル（.dev.vars）は絶対にGitHubに上げないこと。
+GBIZ_TOKEN=
+EDINET_KEY=
+ANTHROPIC_API_KEY=
+ADMIN_TOKEN=

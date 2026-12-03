@@ -1,0 +1,22 @@
+name = "genkou-checker-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# 1時間ごとに EDINET の有価証券報告書の目録を更新する
+[triggers]
+crons = ["7 * * * *"]
+
+# キャッシュと利用回数の記録に使う KV（手順書の 4 で作成し、id を書き換える）
+[[kv_namespaces]]
+binding = "CACHE"
+id = "ここにKVのIDを貼る"
+
+[vars]
+# サイトのURL（GitHub Pages）。カンマ区切りで複数可。最初は "*" でも動く
+ALLOWED_ORIGINS = "*"
+MODEL = "claude-sonnet-5-5"
+# 1日あたりの上限（AIの使いすぎ防止）
+AI_PER_IP = "30"
+AI_DAILY_CAP = "500"
+COMPANY_PER_IP = "40"
+SEARCH_PER_IP = "200"
