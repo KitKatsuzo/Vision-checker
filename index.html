@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="社名も年収も見ずに、理念の言葉から選ぶ就活サイト。上場企業3,776社の理念の言葉13,741件を、有価証券報告書（EDINET）とgBizINFOの数字で照合し、面接で聞くこと・志望動機の材料・エントリー状況の管理までつなげます。">
+<meta name="description" content="社名も年収も見ずに、1社分の理念の言葉4つ×7社から選ぶ就活サイト。選んだ会社は有価証券報告書（EDINET）とgBizINFOの数字で照合し、面接で聞くこと・志望動機の材料・エントリー状況の管理までつなげます。">
 <meta property="og:title" content="言行チェッカー（β版）">
-<meta property="og:description" content="社名を伏せた理念の言葉から選んで、選んだ後に数字で確かめる。上場企業3,776社・理念の言葉13,741件を有価証券報告書の数字と照合します。">
+<meta property="og:description" content="社名を伏せた1社分の理念の言葉4つ×7社から選んで、選んだ後に数字で確かめる。上場企業3,776社を有価証券報告書の数字と照合します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kitkatsuzo.github.io/Vision-checker/">
 <link rel="canonical" href="https://kitkatsuzo.github.io/Vision-checker/">
@@ -103,6 +103,41 @@ nav.tabs .cnt{position:absolute;top:4px;right:calc(50% - 22px);background:var(--
   main{padding-top:8px}
   .wordcard{min-height:240px}
 }
+/* 言葉セット（入口） */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.steps3 li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5}
+.steps3 b{display:block;font-size:15px}
+.steps3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:13px;margin-bottom:6px}
+@media(max-width:560px){.steps3{grid-template-columns:1fr}.steps3 li{display:flex;gap:10px;align-items:flex-start}.steps3 .n{flex:none;margin:1px 0 0}}
+.themechips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.themechips button{min-height:42px;padding:8px 16px;font-size:14px}
+.themechips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.startbtn{width:100%;min-height:58px;font-size:18px;margin-top:16px}
+.progress{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
+.progress .dots{display:flex;gap:6px;flex:1}
+.progress .dots i{flex:1;height:6px;border-radius:3px;background:var(--gray-soft)}
+.progress .dots i.done{background:var(--ink)}
+.progress .dots i.now{background:var(--red)}
+.progress b{font-size:15px;white-space:nowrap}
+.progress .keptn{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
+.setcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:clamp(22px,5vw,36px) clamp(20px,6vw,40px);display:flex;flex-direction:column;gap:14px}
+.setlist{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.setlist li{border-top:1px dashed var(--line);padding-top:12px}
+.setlist li:first-child{border-top:0;padding-top:0}
+.setlist .kind{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.04em}
+.setlist .w{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:clamp(19px,4.6vw,26px);line-height:1.55;font-weight:600;margin:2px 0 0}
+.setcard .ask{font-size:13.5px;color:var(--sub);margin:0;border-top:1px dashed var(--line);padding-top:12px}
+.morebtn{align-self:flex-start;min-height:40px;font-size:13.5px;padding:7px 14px}
+.proposal{background:var(--green-soft);border-radius:16px;padding:16px 18px;margin:0 0 12px;display:grid;gap:10px}
+.proposal p{margin:0;font-weight:800;font-size:15.5px}
+.donebox{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:clamp(22px,5vw,36px);display:grid;gap:12px;margin-top:18px}
+.donebox h3{font-size:22px;margin:0}
+.kept .kwlist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.kept .kwlist li{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;font-size:17.5px;line-height:1.55;font-weight:600}
+.kept .kwlist .kind{font-family:inherit;font-size:11.5px;font-weight:800;color:var(--sub);margin-right:8px}
 /* badges */
 .badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:3px 10px;
   border-radius:999px;line-height:1.5;white-space:nowrap}
@@ -161,7 +196,7 @@ table.map th{color:var(--sub);font-size:12px}
 .hit{all:unset;cursor:pointer;display:flex;gap:10px;justify-content:space-between;padding:11px 12px;border-radius:9px;font-size:14.5px;min-height:24px}
 .hit:hover,.hit:focus-visible{background:var(--gray-soft)}
 .hit small{color:var(--sub)}
-/* 残した言葉 */
+/* 残した会社 */
 .keptbox{max-width:680px;margin:34px auto 0}
 .kept{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:10px}
 .kept .kw{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;font-size:20px;line-height:1.55;font-weight:600;margin:0}
@@ -213,23 +248,13 @@ table.map th{color:var(--sub);font-size:12px}
 <main><div class="wrap">
   <div id="boot" class="loading" role="status"><div class="spin" aria-hidden="true"></div><span id="bootMsg">理念の言葉を読み込んでいます…（会社データは後から読み込みます）</span></div>
 
-  <!-- 1 理念から選ぶ（入口） -->
+  <!-- 1 理念から選ぶ（入口）：1社分の言葉セット4つ×7社 -->
   <section id="v-home" hidden>
     <div class="wordwrap">
       <h2 class="homeh">社名も年収も、まだ見ない。</h2>
-      <p class="lead">上場企業が有価証券報告書に書いた理念の言葉だけを出します。<b>この言葉どおりに動いた出来事が自分にもある</b>と感じたら残してください。年収や勤続年数などの条件は、選んだ後に照合票で確認するものです。</p>
-      <div class="themebar">
-        <label>価値観のまとまり <select id="pTh"></select></label>
-        <span class="note" id="flowCount"></span>
-      </div>
-      <div id="wordStage"></div>
-      <div class="flowbtns">
-        <button id="btnBack" type="button">← 戻す</button>
-        <button id="btnNext" type="button">次へ →</button>
-        <button id="btnKeep" type="button" class="red keep">この言葉を残す</button>
-      </div>
-      <p class="note" style="text-align:center;margin-top:12px">選ぶ基準は条件ではなく、言葉への共感です。社名は、残した言葉から開示します。</p>
-      <p class="note" style="text-align:center;margin-top:6px">先に正直に言うと、数字で判定できるテーマは8つ中2つ（社員を大切にする／多様性・個の尊重）だけです。残りは「根拠不足」「開示なし」「面接で確認」と出し、面接で聞くことに変えます。<a href="#about">判定の基準</a></p>
+      <p class="lead" id="homeLead">1社分の理念の言葉を4つ並べて、7社だけ出します。社名も年収も業種も伏せたまま、言葉の並びに自分と重なるところがあったら、その会社を残してください。条件は選んだ後に照合票で確認します。</p>
+      <div id="homeStage"></div>
+      <p class="note" style="text-align:center;margin-top:14px">数字で判定できるテーマは8つ中2つ（社員を大切にする／多様性・個の尊重）だけです。残りは「根拠不足」「開示なし」「面接で確認」と出し、面接で聞くことに変えます。<a href="#about">判定の基準</a></p>
     </div>
     <div id="keptBox"></div>
     <div class="card searchhint">
@@ -241,11 +266,11 @@ table.map th{color:var(--sub);font-size:12px}
   <!-- 2 エントリー状況 -->
   <section id="v-saved" hidden>
     <h2>エントリー状況</h2>
-    <p class="lead">言葉から選んで開示した会社がここに並びます。ステータスはタップで進みます。照合票で言葉と数字を確かめてから、採用情報へ進んでください。</p>
+    <p class="lead">言葉セットから残して開示した会社がここに並びます。ステータスはタップで進みます。照合票で言葉と数字を確かめてから、採用情報へ進んでください。</p>
     <div id="savedBody" class="stack"></div>
     <div class="card" style="margin-top:16px">
       <h3>保存リストの持ち出し</h3>
-      <p class="note" id="storageNote" style="margin:0 0 10px">保存した会社・ステータス・残した言葉・志望動機メモ・比較対象は、この端末のブラウザに保存され、再読み込みしても残ります。サーバーには送られません。別の端末やブラウザには引き継がれないので、移すときは書き出して読み込んでください。採用フォームの自動入力は、個人情報を預かることになるため実装していません。</p>
+      <p class="note" id="storageNote" style="margin:0 0 10px">保存した会社・ステータス・残した会社・志望動機メモ・比較対象・見た会社は、この端末のブラウザに保存され、再読み込みしても残ります。サーバーには送られません。別の端末やブラウザには引き継がれないので、移すときは書き出して読み込んでください。採用フォームの自動入力は、個人情報を預かることになるため実装していません。</p>
       <div class="row">
         <button id="btnExport">書き出す（JSON）</button>
         <label class="btn" for="fileImport" style="cursor:pointer">読み込む</label>
@@ -274,8 +299,8 @@ table.map th{color:var(--sub);font-size:12px}
   <section id="v-about" hidden>
     <h2>判定の基準</h2>
     <ol class="steps">
-      <li><b>理念から選ぶ</b><br>社名も年収も見ずに、有価証券報告書に書かれた理念の言葉だけを見ます。自分の出来事と重なる言葉を残します。操作は「残す・次へ・戻す」だけです。</li>
-      <li><b>開示して言行照合</b><br>残した言葉の会社を開示し、照合票で掲げた言葉と数字を照らし合わせます。年収・勤続年数などの条件はここで初めて確認します。判定は下の基準で、AIではなく決まったルールで出します。</li>
+      <li><b>理念から選ぶ</b><br>社名も年収も業種も見ずに、1社分の理念の言葉4つを並べたカードを7社だけ見ます。言葉の並びに自分と重なるところがあったら、その会社を残します。操作は「この会社を残す・次へ・戻す」だけです。見た会社は次回出しません。</li>
+      <li><b>開示して言行照合</b><br>残した会社の社名を開示し、照合票で掲げた言葉と数字を照らし合わせます。年収・勤続年数などの条件はここで初めて確認します。判定は下の基準で、AIではなく決まったルールで出します。</li>
       <li><b>エントリー</b><br>面接で聞くことと志望動機の材料を持って、採用情報へ進みます。ステータスはエントリー状況で管理します。</li>
     </ol>
 
@@ -307,10 +332,10 @@ table.map th{color:var(--sub);font-size:12px}
       <p style="margin:0;font-size:14.5px">年収・本社・認定バッジなどの条件をカードに出して右／左で選ばせる方式（マッチングアプリ型の就活アプリ）は速いけれど、選ぶ基準が条件そのものになります。それを真似たら、このサイトは条件で選ぶ道具の下位互換にしかなりません。だから取り入れたのは<b>操作の軽さだけ</b>で、選ぶ基準は理念の言葉への共感のままです。条件は、選んだ後に照合票で確認します。</p>
       <div class="tw"><table class="map">
         <tr><th></th><th>条件で選ぶ方式</th><th>言行チェッカー</th></tr>
-        <tr><th>入口で見るもの</th><td>社名・年収・本社・従業員数・認定</td><td>社名を伏せた理念の言葉だけ</td></tr>
+        <tr><th>入口で見るもの</th><td>社名・年収・本社・従業員数・認定</td><td>社名を伏せた、1社分の理念の言葉4つだけ（7社で終わり）</td></tr>
         <tr><th>選ぶ基準</th><td>条件に合うかどうか</td><td>自分の出来事と重なるかどうか</td></tr>
         <tr><th>条件の確認</th><td>選ぶ前（入口）</td><td>選んだ後（照合票）</td></tr>
-        <tr><th>操作</th><td>スワイプで速く捌く</td><td>「残す・次へ・戻す」の軽さだけ取り入れた</td></tr>
+        <tr><th>操作</th><td>スワイプで速く捌く</td><td>「この会社を残す・次へ・戻す」の軽さだけ取り入れた</td></tr>
         <tr><th>選んだ後</th><td>エントリー待ちの一覧</td><td>言行照合・面接質問・志望動機の材料・比較</td></tr>
         <tr><th>自動入力</th><td>準備中と表示される例もある</td><td>実装しない（個人情報を預からない）</td></tr>
         <tr><th>判定の根拠</th><td>なし</td><td>指標2つ以上・再利用なし・出典と中央値との差を表示</td></tr>
@@ -393,8 +418,12 @@ let LIST=[],BY={},MED={},WORDS=[],DETAIL={},DETAILS_ALL=null;
 let companiesLoaded=false,wordsLoaded=false;
 let saved=new Map();        /* e -> {stage} */
 let cmp=[],motive={};
-let queue=[],qIdx=0,flowHist=[],flowSeed=7;
-let kept=new Map();         /* 言葉id -> {t:自分の出来事, revealed:開示済みか} */
+let WORDS_BY={},WORD_BY_ID={};
+let kept=new Map();         /* 会社id -> {t:自分の出来事, revealed:開示済みか, words:残したときの言葉id[]} */
+let seen=new Set();         /* 入口で見た会社（次回出さない） */
+let phase='intro';          /* intro | session | done */
+let selTheme='';            /* 入口のテーマ（任意） */
+let queue=[],qIdx=0,flowHist=[],keptSession=0,proposalShown=false,finishedEarly=false,moreOpen=false;
 
 /* ── この端末のブラウザへの保存（サーバーには送らない） ── */
 const LS_KEY='genkou-checker-v1';
@@ -403,7 +432,7 @@ const storageOK=(()=>{try{localStorage.setItem(LS_KEY+':probe','1');
 function persist(){
   if(!storageOK)return;
   try{localStorage.setItem(LS_KEY,JSON.stringify({
-    saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp}))}catch(e){}
+    saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen]}))}catch(e){}
 }
 function restore(){
   if(!storageOK)return;
@@ -413,12 +442,13 @@ function restore(){
     if(Array.isArray(d.kept))kept=new Map(d.kept.filter(x=>Array.isArray(x)&&x[1]&&typeof x[1]==='object'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
     if(Array.isArray(d.cmp))cmp=d.cmp.slice(0,3);
+    if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
   }catch(e){}
 }
 restore();
 if(!storageOK){
   const n=$('storageNote');
-  if(n)n.innerHTML='<b>このブラウザでは保存が使えません。</b>保存した会社・ステータス・残した言葉・志望動機メモはこのタブの中だけに残り、閉じると消えます。閉じる前に書き出して、次回読み込んでください。採用フォームの自動入力は、個人情報を預かることになるため実装していません。';
+  if(n)n.innerHTML='<b>このブラウザでは保存が使えません。</b>保存した会社・ステータス・残した会社・志望動機メモはこのタブの中だけに残り、閉じると消えます。閉じる前に書き出して、次回読み込んでください。採用フォームの自動入力は、個人情報を預かることになるため実装していません。';
 }
 
 /* ── 判定（改良版） ── */
@@ -464,79 +494,208 @@ function searchLink(c){
   return `https://www.google.com/search?q=${q}`;
 }
 
-/* ── 理念から選ぶ（入口） ──
-   入口で出すのは理念の言葉だけ。社名・年収・判定は出さない。
-   条件の確認は、言葉を残して会社を開示した後の照合票で行う。 */
-const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%1e6)/1e6);
-function rebuildQueue(){
-  const th=$('pTh').value;
-  const xs=WORDS.filter(w=>!kept.has(w.i)&&
-    (!th||(th==='other'?!w.th.length:w.th.includes(th))));
-  const r=rnd(flowSeed);
-  queue=xs.map(w=>[r(),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  qIdx=0;flowHist=[];
-  renderWord();
+/* ── 理念から選ぶ（入口）：1社分の言葉セット4つ×7社 ──
+   入口で出すのは社名を伏せた言葉セットだけ。社名・年収・業種・判定は出さない。
+   条件の確認は、会社を残して社名を開示した後の照合票で行う。 */
+const SESSION_N=7,REP_N=4,KEEP_GOAL=3;
+const THEME_ORDER=['care','challenge','grow','diverse','team','speed','sincere','society'];
+const KIND_PRI={'パーパス':0,'ミッション':1,'経営理念':2,'ビジョン':3,'バリュー':4,'行動指針':5,'その他':6};
+const midLen=w=>w.t.length>8&&w.t.length<=60;
+function buildWordIndex(){
+  WORDS_BY={};WORD_BY_ID={};
+  for(const w of WORDS){WORD_BY_ID[w.i]=w;(WORDS_BY[w.e]=WORDS_BY[w.e]||[]).push(w)}
 }
-function renderWord(){
-  const el=$('wordStage');const w=queue[qIdx];
-  $('flowCount').textContent=WORDS.length
-    ?`理念の言葉 ${WORDS.length.toLocaleString()}件から表示中 ／ 見た ${qIdx.toLocaleString()}件 ／ 残した ${kept.size}件`:'';
-  if(!WORDS.length){
-    el.innerHTML='<div class="wordcard"><p class="ask">理念の言葉を読み込めませんでした。通信環境を確認して、再読み込みしてください。</p></div>';
-  }else if(!w){
-    el.innerHTML=`<div class="wordcard"><p class="wordtext" style="font-size:24px">このまとまりの言葉は、ひととおり見ました。</p>
-      <p class="ask">残した言葉 ${kept.size}件。社名を開示して照合に進むか、別の順番で見直してください。</p>
-      <div><button id="flowAgain">別の順番で見直す</button></div></div>`;
-    $('flowAgain').addEventListener('click',()=>{flowSeed++;rebuildQueue()});
-  }else{
-    const themes=(w.th||[]).map(t=>TH[t]).filter(Boolean).join('・');
-    el.innerHTML=`<article class="wordcard" aria-label="理念の言葉">
-      <div class="wordmeta"><span class="kind">${esc(w.k||'理念')}</span>
-      ${themes?`<span>${esc(themes)}</span>`:''}<span>社名は伏せています</span></div>
-      <p class="wordtext">「${esc(w.t)}」</p>
-      <p class="ask">この言葉どおりに動いた出来事が、自分にもありますか。</p>
-    </article>`;
+/* 旧版（言葉単位で残す）の保存を会社単位へ移す */
+function normalizeKept(entries){
+  const out=new Map();
+  for(const [id,st] of entries||[]){
+    if(!st||typeof st!=='object')continue;
+    const e=WORDS_BY[id]?id:(WORD_BY_ID[id]?WORD_BY_ID[id].e:null);
+    if(!e)continue;
+    const cur=out.get(e)||{t:'',revealed:false,words:[]};
+    if(!cur.t&&st.t)cur.t=st.t;
+    if(st.revealed)cur.revealed=true;
+    if(Array.isArray(st.words))cur.words=[...new Set([...cur.words,...st.words])];
+    else if(WORD_BY_ID[id]&&!cur.words.includes(id))cur.words.push(id);
+    out.set(e,cur);
   }
-  $('btnBack').disabled=!flowHist.length;
-  $('btnNext').disabled=$('btnKeep').disabled=!w;
+  return out;
 }
-function flowNext(){
-  if(!queue[qIdx])return;
-  flowHist.push({type:'next'});qIdx++;renderWord();
+/* 代表4件：ミッション／パーパス系を優先し、テーマが被らないよう散らす。
+   短すぎる言葉（8文字以下）と長すぎる文（60文字超）は代表から外し、4件に満たなければある分だけ出す。 */
+function repWords(e){
+  const ws=WORDS_BY[e]||[];
+  const pool=ws.filter(midLen);
+  const rep=[],usedTh=new Set();
+  while(rep.length<REP_N&&rep.length<pool.length){
+    let best=null,bestScore=1e9;
+    for(const w of pool){
+      if(rep.includes(w))continue;
+      const overlap=(w.th||[]).filter(t=>usedTh.has(t)).length;
+      const score=(KIND_PRI[w.k]??6)*2+overlap*3;
+      if(score<bestScore){bestScore=score;best=w}
+    }
+    rep.push(best);(best.th||[]).forEach(t=>usedTh.add(t));
+  }
+  rep.sort((a,b)=>(KIND_PRI[a.k]??6)-(KIND_PRI[b.k]??6));
+  return{rep,rest:ws.filter(w=>!rep.includes(w))};
+}
+function companyTier(e){
+  const ws=WORDS_BY[e]||[];
+  const mid=ws.filter(midLen).length;
+  let t=ws.length>=3&&mid>=3?0:ws.length>=3?1:ws.length===2?2:3; /* 言葉1件の会社は後回し */
+  if(selTheme&&!ws.some(w=>(w.th||[]).includes(selTheme)))t+=4;    /* テーマ指定時はその言葉を含む会社を優先 */
+  return t;
+}
+function pickSession(){
+  const all=Object.keys(WORDS_BY).filter(e=>!kept.has(e));
+  const fresh=all.filter(e=>!seen.has(e));
+  const pool=fresh.length>=SESSION_N?fresh:all; /* 見ていない会社が足りなければ、見た会社も混ぜて7社そろえる */
+  const scored=pool.map(e=>{
+    const ws=WORDS_BY[e];
+    const quality=new Set(ws.flatMap(w=>w.th||[])).size+ws.filter(midLen).length;
+    return{e,key:companyTier(e)*1000+Math.random()*100-quality*0.3};
+  }).sort((a,b)=>a.key-b.key);
+  const picked=[],rest=[];
+  for(const x of scored){ /* 同じ業種が続かないよう裏で散らす（業種は画面に出さない） */
+    if(picked.length>=SESSION_N)break;
+    const ind=BY[x.e]&&BY[x.e].i;
+    const last=picked[picked.length-1];
+    if(ind&&last&&BY[last]&&BY[last].i===ind){rest.push(x);continue}
+    picked.push(x.e);
+  }
+  for(const x of rest){if(picked.length>=SESSION_N)break;if(!picked.includes(x.e))picked.push(x.e)}
+  return picked;
+}
+function startSession(){
+  queue=pickSession();qIdx=0;flowHist=[];keptSession=0;
+  proposalShown=false;finishedEarly=false;moreOpen=false;phase='session';
+  renderHome();$('homeStage').scrollIntoView({block:'start'});
+}
+function finishSession(early){
+  finishedEarly=!!early;phase='done';renderHome();
+  const kb=$('keptBox');if(kb)kb.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function totalCompanies(){return LIST.length||3776}
+function renderHome(){
+  const el=$('homeStage');if(!el)return;
+  $('keptBox').style.display=phase==='session'?'none':'';
+  $('homeLead').style.display=phase==='session'?'none':'';
+  if(!WORDS.length){
+    el.innerHTML='<div class="setcard"><p class="ask">理念の言葉を読み込めませんでした。通信環境を確認して、再読み込みしてください。</p></div>';
+    return;
+  }
+  if(phase==='intro'){
+    el.innerHTML=`
+      <ol class="steps3">
+        <li><span class="n">1</span><span><b>言葉セットを見る</b>1社分の言葉4つを、7社だけ</span></li>
+        <li><span class="n">2</span><span><b>響いたら残す</b>並びに自分と重なるところがある会社を</span></li>
+        <li><span class="n">3</span><span><b>社名を開示する</b>数字で言行を確かめる</span></li>
+      </ol>
+      <p class="note" style="margin:16px 0 0;font-weight:700">気になるまとまりがあれば選んでください（任意。選ばなくても始められます）</p>
+      <div class="themechips" role="group" aria-label="価値観のまとまり">
+        <button type="button" data-theme="" aria-pressed="${!selTheme}">全部</button>
+        ${THEME_ORDER.map(t=>`<button type="button" data-theme="${t}" aria-pressed="${selTheme===t}">${TH[t]}</button>`).join('')}
+      </div>
+      <button type="button" class="red startbtn" data-act="start">7社見る</button>
+      <p class="note" style="text-align:center;margin-top:10px">全${totalCompanies().toLocaleString()}社から、今回は7社。見た会社は次回出しません。3社残したら、途中で終わって開示に進めます。</p>`;
+    return;
+  }
+  if(phase==='done'){
+    const seenN=finishedEarly?qIdx:queue.length;
+    el.innerHTML=`<div class="donebox">
+      <h3>${seenN}社見て、${keptSession}社残しました。</h3>
+      <p class="note" style="margin:0">${keptSession
+        ?'残した会社はまだ社名を伏せたまま下に並んでいます。自分の出来事を一行書いてから社名を見ると、志望動機の材料になります。'
+        :'今回は残した会社がありませんでした。別の7社を見てみてください。'}</p>
+      <div class="row">
+        <button type="button" class="red" data-act="start">もう7社見る</button>
+        <button type="button" data-act="intro">テーマを変える</button>
+      </div>
+    </div>`;
+    return;
+  }
+  /* session */
+  const e=queue[qIdx];
+  if(!e){finishSession(false);return}
+  if(!seen.has(e)){seen.add(e);persist()}
+  const{rep,rest}=repWords(e);
+  const dots=queue.map((_,i)=>`<i class="${i<qIdx?'done':i===qIdx?'now':''}"></i>`).join('');
+  const proposal=proposalShown&&keptSession>=KEEP_GOAL?`<div class="proposal">
+      <p>${KEEP_GOAL}社残しました。ここで終わって、社名の開示に進めます。</p>
+      <div class="row">
+        <button type="button" class="red" data-act="finish">残した会社を見る（終了）</button>
+        <button type="button" data-act="continue">あと${queue.length-qIdx}社見る</button>
+      </div>
+    </div>`:'';
+  el.innerHTML=`
+    <div class="progress"><b>${qIdx+1}/${queue.length}</b><span class="dots" aria-hidden="true">${dots}</span><span class="keptn">残した ${keptSession}社</span></div>
+    ${proposal}
+    <article class="setcard" aria-label="社名を伏せた会社の言葉セット">
+      <div class="wordmeta"><span class="kind">社名は伏せています</span><span>この会社の言葉 ${rep.length}つ</span></div>
+      <ul class="setlist">${rep.map(w=>`<li><span class="kind">${esc(w.k||'理念')}</span><p class="w">「${esc(w.t)}」</p></li>`).join('')}</ul>
+      ${rest.length?moreOpen
+        ?`<ul class="setlist">${rest.map(w=>`<li><span class="kind">${esc(w.k||'理念')}</span><p class="w" style="font-size:19px">「${esc(w.t)}」</p></li>`).join('')}</ul>
+          <button type="button" class="morebtn" data-act="less">残りの言葉を閉じる</button>`
+        :`<button type="button" class="morebtn" data-act="more">この会社の残りの言葉も見る（あと${rest.length}件）</button>`:''}
+      <p class="ask">この言葉の並びに、自分と重なるところはありますか。</p>
+    </article>
+    <div class="flowbtns">
+      <button type="button" data-act="back" ${flowHist.length?'':'disabled'}>← 戻す</button>
+      <button type="button" data-act="next">次へ →</button>
+      <button type="button" class="red keep" data-act="keep">この会社を残す</button>
+    </div>`;
+}
+function flowAdvance(action){
+  const e=queue[qIdx];if(!e)return;
+  flowHist.push({type:action,e});qIdx++;moreOpen=false;
+  if(qIdx>=queue.length){finishSession(false);return}
+  renderHome();$('homeStage').scrollIntoView({block:'start'});
 }
 function flowKeep(){
-  const w=queue[qIdx];if(!w)return;
-  kept.set(w.i,{t:'',revealed:false});persist();
-  flowHist.push({type:'keep',id:w.i});qIdx++;
-  renderWord();renderKept();
-  toast('言葉を残しました。下で社名を開示できます');
+  const e=queue[qIdx];if(!e)return;
+  kept.set(e,{t:'',revealed:false,words:repWords(e).rep.map(w=>w.i)});
+  keptSession++;persist();renderKept();
+  if(keptSession===KEEP_GOAL)proposalShown=true;
+  flowAdvance('keep');
+  if(phase==='session'&&keptSession<KEEP_GOAL)toast('この会社を残しました');
 }
 function flowBack(){
   const h=flowHist.pop();if(!h)return;
-  if(h.type==='keep'){kept.delete(h.id);persist()}
-  qIdx=Math.max(0,qIdx-1);
-  renderWord();renderKept();
+  if(h.type==='keep'){kept.delete(h.e);keptSession=Math.max(0,keptSession-1);persist();renderKept()}
+  qIdx=Math.max(0,qIdx-1);moreOpen=false;renderHome();$('homeStage').scrollIntoView({block:'start'});
 }
-$('btnNext').addEventListener('click',flowNext);
-$('btnKeep').addEventListener('click',flowKeep);
-$('btnBack').addEventListener('click',flowBack);
-$('pTh').addEventListener('change',()=>{flowSeed++;rebuildQueue()});
+$('homeStage').addEventListener('click',ev=>{
+  const th=ev.target.closest('[data-theme]');
+  if(th){selTheme=th.dataset.theme;renderHome();return}
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act;
+  if(act==='start')startSession();
+  else if(act==='intro'){phase='intro';renderHome()}
+  else if(act==='keep')flowKeep();
+  else if(act==='next')flowAdvance('next');
+  else if(act==='back')flowBack();
+  else if(act==='finish')finishSession(true);
+  else if(act==='continue'){proposalShown=false;renderHome()}
+  else if(act==='more'){moreOpen=true;renderHome()}
+  else if(act==='less'){moreOpen=false;renderHome()}
+});
 document.addEventListener('keydown',e=>{
-  if($('v-home').hidden||/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;
-  if(e.key==='ArrowRight')flowNext();
+  if($('v-home').hidden||phase!=='session'||/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight')flowAdvance('next');
   if(e.key==='ArrowLeft')flowBack();
 });
 
-/* ── 残した言葉 → 社名を開示 ── */
+/* ── 残した会社 → 社名を開示 ── */
 function renderKept(){
   const el=$('keptBox');
   if(!kept.size){el.innerHTML='';return}
-  const byId={};WORDS.forEach(w=>byId[w.i]=w);
-  el.innerHTML=`<div class="keptbox"><h3>残した言葉（${kept.size}件）</h3>
-    <p class="note" style="margin:0 0 12px">自分の出来事を一行書いてから社名を見ると、志望動機の材料になります（書かなくても開示できます）。${storageOK?'残した言葉と出来事は、この端末のブラウザに保存されます。':'このブラウザでは保存が使えないため、このタブの中だけに残ります。'}</p>
-    <div class="stack">${[...kept.entries()].map(([id,st])=>{
-      const w=byId[id];if(!w)return'';
-      const c=BY[w.e];
+  el.innerHTML=`<div class="keptbox"><h3>残した会社（${kept.size}社）</h3>
+    <p class="note" style="margin:0 0 12px">自分の出来事を一行書いてから社名を見ると、志望動機の材料になります（書かなくても開示できます）。${storageOK?'残した会社と出来事は、この端末のブラウザに保存されます。':'このブラウザでは保存が使えないため、このタブの中だけに残ります。'}</p>
+    <div class="stack">${[...kept.entries()].map(([e,st])=>{
+      const ws=(st.words&&st.words.length?st.words.map(id=>WORD_BY_ID[id]).filter(Boolean):repWords(e).rep);
+      if(!ws.length&&!BY[e])return'';
+      const c=BY[e];
       let co='';
       if(st.revealed&&!c){
         co=`<div class="co"><p class="note" style="margin:0">${companiesLoaded?'会社データにこの会社が見つかりませんでした。':'会社データを読み込み中です。読み込み終わると社名が表示されます。'}</p></div>`;
@@ -554,17 +713,17 @@ function renderKept(){
           </div>
           <p class="note" style="margin:0">年収や勤続年数などの条件は、照合票で言葉と一緒に確認してください。</p>
           <div class="row">
-            <a class="btn linkbtn pri" href="#co-${w.e}">照合票を見る</a>
-            <button class="linkbtn" data-kept-save="${w.e}">${saved.has(w.e)?'✓ エントリー状況に入っています':'エントリー状況に入れる'}</button>
+            <a class="btn linkbtn pri" href="#co-${e}">照合票を見る</a>
+            <button class="linkbtn" data-kept-save="${e}">${saved.has(e)?'✓ エントリー状況に入っています':'エントリー状況に入れる'}</button>
           </div>
         </div>`;
       }
-      return `<div class="kept" data-id="${esc(id)}">
-        <p class="kw">「${esc(w.t)}」</p>
-        <textarea rows="2" maxlength="120" placeholder="この言葉どおりに動いた、自分の出来事を一行で" aria-label="自分の出来事">${esc(st.t)}</textarea>
+      return `<div class="kept" data-id="${esc(e)}">
+        <ul class="kwlist">${ws.map(w=>`<li><span class="kind">${esc(w.k||'理念')}</span>「${esc(w.t)}」</li>`).join('')}</ul>
+        <textarea rows="2" maxlength="120" placeholder="この言葉の並びと重なる、自分の出来事を一行で" aria-label="自分の出来事">${esc(st.t)}</textarea>
         <div class="row">
-          ${st.revealed?'':`<button class="pri" data-reveal="${esc(id)}">社名を見る</button>`}
-          <button class="linkbtn" data-unkeep="${esc(id)}">残すのをやめる</button>
+          ${st.revealed?'':`<button class="pri" data-reveal="${esc(e)}">社名を見る</button>`}
+          <button class="linkbtn" data-unkeep="${esc(e)}">残すのをやめる</button>
         </div>
         ${co}
       </div>`;
@@ -574,7 +733,7 @@ $('keptBox').addEventListener('click',e=>{
   const rv=e.target.closest('[data-reveal]');
   if(rv){kept.get(rv.dataset.reveal).revealed=true;persist();renderKept();return}
   const uk=e.target.closest('[data-unkeep]');
-  if(uk){kept.delete(uk.dataset.unkeep);persist();renderWord();renderKept();return}
+  if(uk){kept.delete(uk.dataset.unkeep);persist();renderKept();return}
   const sv=e.target.closest('[data-kept-save]');
   if(sv){const id=sv.dataset.keptSave;
     if(saved.has(id))saved.delete(id);else saved.set(id,{stage:0});
@@ -599,8 +758,8 @@ function renderSaved(){
   }
   if(!saved.size){
     el.innerHTML=`<div class="card"><h3>まだ会社が入っていません</h3>
-      <p class="note">理念の言葉を残して社名を開示し、「エントリー状況に入れる」を押すと、ここに並びます。</p>
-      <a class="btn pri" href="#home">言葉を見に行く</a></div>`;
+      <p class="note">言葉セットから会社を残して社名を開示し、「エントリー状況に入れる」を押すと、ここに並びます。</p>
+      <a class="btn pri" href="#home">7社見に行く</a></div>`;
     return;
   }
   el.innerHTML=[...saved.entries()].map(([e,st])=>{
@@ -640,7 +799,7 @@ $('savedBody').addEventListener('click',e=>{
     persist();updateSavedCnt();renderSaved()}
 });
 $('btnExport').addEventListener('click',()=>{
-  const data=JSON.stringify({saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp},null,2);
+  const data=JSON.stringify({saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen]},null,2);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
   a.download='genkou-checker-saved.json';a.click();
@@ -652,13 +811,11 @@ $('fileImport').addEventListener('change',async e=>{
     const d=JSON.parse(await f.text());
     saved=new Map((d.saved||[]).filter(([id])=>BY[id]));
     cmp=(d.cmp||[]).filter(id=>BY[id]).slice(0,3);
-    if(Array.isArray(d.kept)){
-      const ids=new Set(WORDS.map(w=>w.i));
-      kept=new Map(d.kept.filter(([id])=>ids.has(id)));
-    }
+    if(Array.isArray(d.kept))kept=normalizeKept(d.kept);
+    if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
-    persist();updateSavedCnt();renderSaved();renderWord();renderKept();
-    toast(`${saved.size}社・残した言葉${kept.size}件を読み込みました`);
+    persist();updateSavedCnt();renderSaved();renderHome();renderKept();
+    toast(`${saved.size}社・残した会社${kept.size}社を読み込みました`);
   }catch(err){toast('読み込めませんでした')}
   e.target.value='';
 });
@@ -881,7 +1038,7 @@ function renderCompare(){
   const ids=(cmp.length?cmp:[...saved.keys()]).slice(0,3);
   if(!ids.length){
     el.innerHTML=`<div class="card"><h3>まだ会社が入っていません</h3>
-      <p class="note">理念の言葉から会社を開示するか、照合票の「比較に入れる」を押してください。</p>
+      <p class="note">言葉セットから会社を残して開示するか、照合票の「比較に入れる」を押してください。</p>
       <a class="btn pri" href="#home">理念から選ぶ</a></div>`;
     return;
   }
@@ -917,7 +1074,7 @@ function show(){
     const cur=a.dataset.v===v||(v==='co'&&a.dataset.v==='saved');
     if(cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  if(v==='home'){renderWord();renderKept()}
+  if(v==='home'){renderHome();renderKept()}
   if(v==='saved')renderSaved();
   if(v==='co')renderCo(h.startsWith('co-')?h.slice(3):'');
   if(v==='compare')renderCompare();
@@ -936,15 +1093,11 @@ updateSavedCnt();
   /* 1) 理念の言葉 */
   try{
     WORDS=JSON.parse(document.getElementById('data-words').textContent);wordsLoaded=true;
-    const ids=new Set(WORDS.map(w=>w.i));
-    kept=new Map([...kept].filter(([id])=>ids.has(id)));
-    const n={};WORDS.forEach(w=>(w.th.length?w.th:['other']).forEach(t=>n[t]=(n[t]||0)+1));
-    $('pTh').innerHTML=`<option value="">すべて（${WORDS.length.toLocaleString()}件）</option>`+
-      Object.keys(TH).filter(t=>n[t]).map(t=>`<option value="${t}">${TH[t]}（${n[t].toLocaleString()}件）</option>`).join('')+
-      (n.other?`<option value="other">その他（${n.other.toLocaleString()}件）</option>`:'');
-    $('metaLine').textContent=`理念の言葉 ${WORDS.length.toLocaleString()}件・会社データを読み込み中…`;
+    buildWordIndex();
+    kept=normalizeKept([...kept]); /* 旧版の言葉単位の保存を会社単位へ移す */
+    persist();
+    $('metaLine').textContent='会社データを読み込み中…';
     $('boot').hidden=true;
-    rebuildQueue();
     show();
   }catch(err){
     $('bootMsg').textContent='理念の言葉を読み込めませんでした。会社データの読み込みを続けます…';
@@ -955,7 +1108,7 @@ updateSavedCnt();
     LIST=JSON.parse(document.getElementById('data-companies').textContent);
   }catch(err){
     $('metaLine').textContent=wordsLoaded
-      ?`理念の言葉 ${WORDS.length.toLocaleString()}件・会社データを読み込めませんでした（再読み込みしてください）`
+      ?'会社データを読み込めませんでした（再読み込みしてください）'
       :'データを読み込めませんでした。再読み込みしてください。';
     if(!wordsLoaded)$('boot').innerHTML='データを読み込めませんでした。再読み込みしてください。';
     return;
@@ -968,13 +1121,10 @@ updateSavedCnt();
   cmp=cmp.filter(id=>BY[id]).slice(0,3);
   motive=Object.fromEntries(Object.entries(motive).filter(([id])=>BY[id]));
   persist();updateSavedCnt();
-  $('metaLine').textContent=`上場企業 ${LIST.length.toLocaleString()}社・理念の言葉 ${WORDS.length.toLocaleString()}件`;
+  $('metaLine').textContent=`上場企業 ${LIST.length.toLocaleString()}社`;
   $('foot').insertAdjacentText('beforeend',
     `　データ更新：2026-12-17（上場企業 ${LIST.length.toLocaleString()}社・理念の言葉 ${WORDS.length.toLocaleString()}件）`);
-  if(!wordsLoaded){
-    $('boot').hidden=true;
-    renderWord();
-  }
+  if(!wordsLoaded)$('boot').hidden=true;
   show();
 })();
 </script>
