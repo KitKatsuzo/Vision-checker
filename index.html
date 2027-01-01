@@ -230,8 +230,9 @@ table.map th{color:var(--sub);font-size:12px}
 .kept .co .nm{font-size:18px;font-weight:900}
 .searchhint{max-width:680px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 /* compare */
-.cmpgrid{display:grid;gap:12px}
-@media(min-width:860px){.cmpgrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.cmpgrid{display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.cmpgrid>.cmpcard{scroll-snap-align:start}
+@media(min-width:860px){.cmpgrid{grid-auto-columns:minmax(280px,320px)}}
 .cmpcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
 .cmpcard .rowline{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-top:1px dashed var(--line);padding-top:7px}
 .cmpcard .rowline span:first-child{color:var(--sub);font-weight:700}
@@ -861,6 +862,7 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
       <div id="homeStage"></div>
       <p class="note" style="text-align:center;margin-top:12px">判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけ。根拠が足りなければ、正直に「根拠不足」と出します。</p>
     </div>
+    <div id="keptHomeSlot"></div>
     <div id="keptBox"></div>
     <div class="card searchhint" style="margin:12px 0 0">
       <span style="font-size:14.5px">すでに知っている会社を調べたいときは</span>
@@ -1038,8 +1040,9 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
   <!-- 5 比較 -->
   <section id="v-compare" hidden>
     <h2>比較</h2>
-    <p class="lead">保存した会社を並べます（3社まで）。エントリー状況の「比較に入れる」で入れ替えてください。スマホでは縦に積みます。</p>
+    <p class="lead">残した会社と、エントリー状況に入れた会社を並べます。何社でも入れられ、スマホでは横にスワイプして見比べます。</p>
     <div id="cmpBody"></div>
+    <div id="keptCmpSlot" style="margin-top:20px"></div>
   </section>
 
   <!-- 6 判定の基準 -->
@@ -1515,7 +1518,7 @@ function restore(){
       Object.entries(d.answers).filter(([,a])=>a&&typeof a.text==='string'&&a.text));
     if(Array.isArray(d.kept))kept=new Map(d.kept.filter(x=>Array.isArray(x)&&x[1]&&typeof x[1]==='object'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
-    if(Array.isArray(d.cmp))cmp=d.cmp.slice(0,3);
+    if(Array.isArray(d.cmp))cmp=d.cmp;
     if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     myFocus=focusFromSaved(d);syncFocus();
     if(d.myScaleDir==='big'||d.myScaleDir==='small')myScaleDir=myPriorities.includes('scale')?d.myScaleDir:'';
@@ -2341,7 +2344,7 @@ function renderHome(){
   const el=$('homeStage');if(!el)return;
   const nh=$('nextHome');if(nh)nh.style.display=phase==='session'?'none':'';
   renderNext();
-  $('keptBox').style.display=phase==='session'?'none':'';
+  if(!$('v-compare').contains($('keptBox')))$('keptBox').style.display=phase==='done'?'':'none';
   /* 7社を見ている間は、ほかの入口（会社名・都道府県と認定）と説明を隠して、カードに集中できるようにする */
   for(const id of ['regionBox','whyBox']){const x=$(id);if(x)x.style.display=phase==='session'?'none':''}
   const sh=document.querySelector('#homeValue')&&document.querySelector('.searchhint');if(sh)sh.style.display=phase==='session'?'none':'';
@@ -2878,7 +2881,7 @@ $('savedBody').addEventListener('click',e=>{
     cur.stage=(cur.stage+1)%STAGES.length;persist();renderSaved();return}
   const cp=e.target.closest('[data-cmp]');
   if(cp){const id=cp.dataset.cmp;
-    cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id].slice(-3);
+    cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id];
     persist();renderSaved();toast(cmp.includes(id)?'比較に入れました':'比較から外しました');return}
   const rm=e.target.closest('[data-remove]');
   if(rm){saved.delete(rm.dataset.remove);cmp=cmp.filter(x=>x!==rm.dataset.remove);
@@ -2913,7 +2916,7 @@ $('fileImport').addEventListener('change',async e=>{
         es:parseDate(st.es)?st.es:'',iv:parseDate(st.iv)?st.iv:''}]));
     if(d.answers&&typeof d.answers==='object')answers=Object.fromEntries(
       Object.entries(d.answers).filter(([id,a])=>knownSavedId(id)&&a&&typeof a.text==='string'&&a.text));
-    cmp=(d.cmp||[]).filter(id=>BY[id]).slice(0,3);
+    cmp=(d.cmp||[]).filter(id=>BY[id]);
     if(Array.isArray(d.kept))kept=normalizeKept(d.kept);
     if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
@@ -3973,7 +3976,7 @@ async function renderCo(e){
     toast(saved.has(e)?'エントリー状況に入れました':'エントリー状況から外しました');
   });
   $('coCmp').addEventListener('click',()=>{
-    cmp=cmp.includes(e)?cmp.filter(x=>x!==e):[...cmp,e].slice(-3);persist();renderCo(e);
+    cmp=cmp.includes(e)?cmp.filter(x=>x!==e):[...cmp,e];persist();renderCo(e);
   });
   el.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='コピーしました'}
@@ -4048,11 +4051,12 @@ function renderCompare(){
     el.innerHTML='<div class="card"><p class="note" style="margin:0">会社データを読み込み中です。読み込み終わると比較を表示します。</p></div>';
     return;
   }
-  cmp=cmp.filter(id=>BY[id]).slice(0,3);
-  const ids=(cmp.length?cmp:[...saved.keys()].filter(id=>BY[id])).slice(0,3);
+  cmp=cmp.filter(id=>BY[id]);
+  /* 自分で選んだ会社があればそれを、無ければ「社名を開いた残した会社」と「エントリー状況の会社」（上場）を全部並べる */
+  const ids=cmp.length?cmp:[...new Set([...[...kept].filter(([id,st])=>st.revealed).map(([id])=>id),...saved.keys()])].filter(id=>BY[id]);
   if(!ids.length){
     el.innerHTML=`<div class="card"><h3>まだ会社が入っていません</h3>
-      <p class="note">${[...saved.keys()].some(id=>NL_BY[id])?'比較は、年収・勤続などの数字がある上場会社だけにしています。非上場は薄い照合票とエントリー状況で管理してください。':'7社から会社を残して開示するか、照合票の「比較に入れる」を押してください。'}</p>
+      <p class="note">${kept.size?'残した会社は下に並んでいます。社名を開いた上場の会社が、ここに並びます（比較は年収・勤続などの数字がある上場会社だけです）。':[...saved.keys()].some(id=>NL_BY[id])?'比較は、年収・勤続などの数字がある上場会社だけにしています。非上場は薄い照合票とエントリー状況で管理してください。':'7社から会社を残して開示するか、照合票の「比較に入れる」を押してください。'}</p>
       <div class="row"><a class="btn pri" href="#home">なぜから選ぶ</a><a class="btn" href="#saved">エントリー状況</a></div></div>`;
     return;
   }
@@ -4805,11 +4809,15 @@ function show(){
     const cur=a.dataset.v===v||(v==='co'&&a.dataset.v==='saved');
     if(cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
+  /* 残した会社は比較タブで見る。トップには、7社を見終わった直後（社名を開く流れ）だけ出す */
+  const kb=$('keptBox');
+  if(v==='compare'){$('keptCmpSlot').appendChild(kb);kb.style.display=''}
+  else if(kb.parentNode!==$('keptHomeSlot').parentNode||kb.previousElementSibling!==$('keptHomeSlot'))$('keptHomeSlot').after(kb);
   if(v==='home'){renderHome();renderKept();renderNext()}
   if(v==='nonlisted')renderNonlisted(h.startsWith('nonlisted-')?h.slice(10):'');
   if(v==='saved')renderSaved();
   if(v==='co')renderCo(h.startsWith('co-')?h.slice(3):'');
-  if(v==='compare')renderCompare();
+  if(v==='compare'){renderCompare();renderKept()}
   if(v==='about'&&h.startsWith('about-')){const d=document.getElementById(h);
     if(d){d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:'start'}));return}}
   window.scrollTo({top:0,left:0,behavior:'instant'});
@@ -4938,7 +4946,7 @@ updateSavedCnt();
   companiesLoaded=true;
   /* 復元した保存を実データで検証してから確定する */
   saved=new Map([...saved].filter(([id])=>knownSavedId(id)));
-  cmp=cmp.filter(id=>BY[id]).slice(0,3);
+  cmp=cmp.filter(id=>BY[id]);
   motive=Object.fromEntries(Object.entries(motive).filter(([id])=>BY[id]));
   answers=Object.fromEntries(Object.entries(answers).filter(([id])=>knownSavedId(id)));
   persist();updateSavedCnt();renderNext();
