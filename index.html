@@ -584,6 +584,8 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
 .nl-filterrow{display:grid;grid-template-columns:minmax(190px,.8fr) 1.2fr;gap:12px;align-items:end}
 .nl-seg{display:flex;flex-wrap:wrap;gap:6px}
 .nl-seg button{flex:1 1 29%;min-height:42px;padding:7px 4px;font-size:12.5px;overflow-wrap:anywhere}
+.nl-seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nl-seg button small.plain{display:block;margin-top:2px;font-size:10.5px;font-weight:500;line-height:1.3;opacity:.75}
 .nl-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .nl-count{margin:0;color:var(--sub);font-size:13.5px;font-weight:700}
 .nl-list{display:grid;gap:12px}
@@ -824,7 +826,7 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
         <h3>この会社たちが出てくる理由</h3>
         <ol class="whysteps">
           <li><b>上場企業 <span class="num">3,776</span>社</b>有価証券報告書（EDINET）があり、給料・勤続・育休などの数字を同業と比べて確かめられる会社</li>
-          <li><b>国の認定を受けた非上場 <span class="num">12,043</span>社</b>ユースエール・えるぼし・くるみん・健康経営優良法人など10種類。働き方の一面を、国が決めた基準で審査した会社</li>
+          <li><b>国の認定を受けた非上場 <span class="num">12,043</span>社</b>「若手が定着しやすい」「女性が活躍しやすい」「子育てと両立しやすい」「社員の健康づくり」など、働き方の一面を国が決めた基準で審査した会社（ユースエール・えるぼし・くるみん・健康経営優良法人など10種類）</li>
           <li><b>公表数字の基準を満たした非上場 <span class="num">930</span>社</b>厚労省「しょくばらぼ」に届け出た数字が、残業月10時間以下・有給取得率70%以上・男女の賃金差75%以上（このサイトの基準）</li>
         </ol>
         <p class="note" style="margin:8px 0 0">合わせて16,752社。最初の「厳選」は、このうち健康経営の認定と公表数字の基準の2,775社で、理念の言葉が載っている会社を優先して出します。認定は申請制で、ない会社が悪いわけではありません。給料の良さは認定に含まれません。<a href="#about-boshu">選び方の詳細</a></p>
@@ -899,21 +901,21 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
             <select id="nlPref"><option value="">全国（12,976件）</option></select>
           </label>
           <div>
-            <div class="note" style="font-weight:800;margin-bottom:5px">認定種別・公表データ・手動追加</div>
+            <div class="note" style="font-weight:800;margin-bottom:5px">認定種別・公表データ・手動追加<span style="font-weight:400">（小さい字は、その認定が国に確かめられた中身）</span></div>
             <div class="nl-seg" role="group" aria-label="認定種別・公表データ・手動追加">
               <button type="button" data-nl-cert="" aria-pressed="true">すべて</button>
-              <button type="button" data-nl-cert="youth" aria-pressed="false">ユースエール</button>
-              <button type="button" data-nl-cert="bright" aria-pressed="false">ブライト500</button>
-              <button type="button" data-nl-cert="white" aria-pressed="false">ホワイト500</button>
-              <button type="button" data-nl-cert="large" aria-pressed="false">優良法人（大）</button>
-              <button type="button" data-nl-cert="eruboshi" aria-pressed="false">えるぼし</button>
-              <button type="button" data-nl-cert="peruboshi" aria-pressed="false">プラチナえるぼし</button>
-              <button type="button" data-nl-cert="kurumin" aria-pressed="false">くるみん</button>
-              <button type="button" data-nl-cert="pkurumin" aria-pressed="false">プラチナくるみん</button>
-              <button type="button" data-nl-cert="tkurumin" aria-pressed="false">トライくるみん</button>
-              <button type="button" data-nl-cert="anzen" aria-pressed="false">安全衛生優良企業</button>
-              <button type="button" data-nl-cert="public" aria-pressed="false">公表データ（5,987件）</button>
-              <button type="button" data-nl-cert="manual" aria-pressed="false">手動追加（3件）</button>
+              <button type="button" data-nl-cert="youth" aria-pressed="false">ユースエール<small class="plain">若手が定着（中小企業）</small></button>
+              <button type="button" data-nl-cert="bright" aria-pressed="false">ブライト500<small class="plain">社員の健康づくり・中小の上位</small></button>
+              <button type="button" data-nl-cert="white" aria-pressed="false">ホワイト500<small class="plain">社員の健康づくり・大企業の上位</small></button>
+              <button type="button" data-nl-cert="large" aria-pressed="false">優良法人（大）<small class="plain">社員の健康づくり・大企業</small></button>
+              <button type="button" data-nl-cert="eruboshi" aria-pressed="false">えるぼし<small class="plain">女性が活躍しやすい</small></button>
+              <button type="button" data-nl-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
+              <button type="button" data-nl-cert="kurumin" aria-pressed="false">くるみん<small class="plain">子育てと両立しやすい</small></button>
+              <button type="button" data-nl-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
+              <button type="button" data-nl-cert="tkurumin" aria-pressed="false">トライくるみん<small class="plain">子育て両立・くるみんの一歩手前</small></button>
+              <button type="button" data-nl-cert="anzen" aria-pressed="false">安全衛生優良企業<small class="plain">安全で健康な職場</small></button>
+              <button type="button" data-nl-cert="public" aria-pressed="false">公表データ（5,987件）<small class="plain">国に届け出た数字だけ・認定なし</small></button>
+              <button type="button" data-nl-cert="manual" aria-pressed="false">手動追加（3件）<small class="plain">個別に確かめて追加</small></button>
             </div>
           </div>
         <div class="notice"><b>公表データ枠は認定ではなく、質の保証でもありません。</b>認定は申請制で、ない会社が悪いわけではありません。</div>
