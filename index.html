@@ -652,10 +652,16 @@ h1 .ph{display:inline-block}
 .hcatch .shu{color:var(--red)}
 body:has(#v-home:not([hidden])) .hcatch{display:none}
 @media(max-width:640px){
-  h1{font-size:min(30px,7.8vw)!important;white-space:normal!important;line-height:1.18}
+  body:has(#v-home:not([hidden])) h1{font-size:min(30px,7.8vw)!important;white-space:normal!important;line-height:1.18}
   .catch{font-size:min(34px,8.6vw)!important}
   .hero img{width:104px}
 }
+/* トップ以外の画面の一番上の絵（トップの絵を小さくしたもの） */
+.pagehero{margin:4px 0 12px}
+.pagehero .hero-in{gap:14px}
+.pagehero img{width:84px!important}
+.pagehero .catch{font-size:min(26px,6.6vw)!important}
+.pagehero .pagesub{margin:4px 0 0;font-size:13.5px;font-weight:700;color:#2c5878;line-height:1.5}
 .whybox{margin-top:12px}
 .whybox h3{margin:0 0 8px;font-size:17px}
 .whysteps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -793,7 +799,6 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
   <div class="top">
     <div>
       <h1><span class="ph">理想ばっか追わずに</span><span class="ph"><span class="aka">現実見ろや</span>就活</span></h1>
-      <p class="hcatch">就活を、<span class="shu">終活</span>する。</p>
     </div>
     <p class="note" id="metaLine">データを読み込んでいます…</p>
   </div>
@@ -4853,6 +4858,28 @@ $('homeRegionGo').addEventListener('click',()=>{
   window.scrollTo(0,0);
 });
 updateHomeRegion();
+/* トップ以外の画面（県別・非上場／エントリー／比較／判定の基準）の一番上に、トップと同じ絵を小さく出す。
+   絵はトップのものを複製して使う（画像をもう一度同梱しない）。 */
+(function addPageHeroes(){
+  const src=document.getElementById('homeHero');if(!src)return;
+  const sky=src.querySelector('.hero-sky'),img=src.querySelector('.hero-in img');
+  const PAGES={'v-nonlisted':'国の基準で確かめた会社を、働きたい地域から探す。',
+    'v-saved':'残した会社の締切と面接を、期限の近い順に。',
+    'v-compare':'気になる会社を、同じ物差しで並べて比べる。',
+    'v-about':'何で確かめたか、出典と限界まで全部見せる。'};
+  for(const [id,sub] of Object.entries(PAGES)){
+    const sec=document.getElementById(id);if(!sec||sec.querySelector('.pagehero'))continue;
+    const h=document.createElement('div');h.className='hero pagehero';h.setAttribute('aria-hidden','true');
+    if(sky)h.appendChild(sky.cloneNode(true));
+    const inner=document.createElement('div');inner.className='hero-in';
+    if(img){const im=img.cloneNode(false);im.alt='';inner.appendChild(im)}
+    const copy=document.createElement('div');copy.className='hero-copy';
+    copy.innerHTML='<p class="catch" style="margin:0"><span class="ph">就活を、</span><span class="ph"><span class="shu">終活</span>する。</span></p><p class="pagesub"></p>';
+    copy.querySelector('.pagesub').textContent=sub;
+    inner.appendChild(copy);h.appendChild(inner);
+    sec.insertBefore(h,sec.firstChild);
+  }
+})();
 window.addEventListener('hashchange',show);
 updateSavedCnt();
 (async()=>{
