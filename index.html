@@ -827,13 +827,21 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
           </div>
         </div>
       </div>
+      <div class="card searchhint" style="margin:12px 0">
+      <span style="font-size:14.5px">すでに知っている会社を調べたいときは</span>
+      <a class="btn linkbtn" href="#co">会社名で探す</a>
+    </div>
       <ol class="value3" id="homeValue">
         <li><span class="stepico s1"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 5h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14l-6 5v-5H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="#fff" stroke="#173a5e" stroke-width="2" stroke-linejoin="round"/><path d="M10 11h12M10 15.5h8" stroke="#e0342f" stroke-width="2.4" stroke-linecap="round"/></svg><span class="n">1</span></span><span class="steptext"><b>自分の基準で絞る</b><span class="sub">条件＋テーマ最大3つ</span></span></li>
         <li><span class="stepico s2"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="18" width="5" height="8" rx="1.5" fill="#7ec8e8"/><rect x="14" y="12" width="5" height="14" rx="1.5" fill="#f5c518"/><rect x="21" y="5" width="5" height="21" rx="1.5" fill="#e0342f"/><path d="M5 27.5h22" stroke="#173a5e" stroke-width="2.4" stroke-linecap="round"/></svg><span class="n">2</span></span><span class="steptext"><b>理念の言葉で選ぶ</b><span class="sub">非上場も言葉で</span></span></li>
         <li><span class="stepico s3"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3" fill="#fff" stroke="#173a5e" stroke-width="2"/><path d="M5 13h22" stroke="#173a5e" stroke-width="2"/><path d="M11 4v6M21 4v6" stroke="#e0342f" stroke-width="2.6" stroke-linecap="round"/><path d="m11 20 3.5 3.5L21 17" stroke="#0b7a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span></span><span class="steptext"><b>数字で確かめる</b><span class="sub">ズレは面接で聞く</span></span></li>
       </ol>
-<div class="card regionbox" id="regionBox">
-        <h3>地域と認定で探す</h3>
+      <div id="homeStage"></div>
+      <p class="note" style="text-align:center;margin-top:12px">判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけ。根拠が足りなければ、正直に「根拠不足」と出します。</p>
+    </div>
+    <div id="keptBox"></div>
+    <div class="card regionbox" id="regionBox">
+        <h3>都道府県・認定で探す</h3>
         <p class="lead">働きたい地域で、国の認定を受けた会社を社名つきの一覧で見られます（上場していない会社）。</p>
         <select id="homePref" aria-label="都道府県"><option value="">全国</option></select>
         <div class="nl-seg" role="group" aria-label="認定の種類">
@@ -850,8 +858,9 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
             <button type="button" data-home-cert="anzen" aria-pressed="false">安全衛生優良企業<small class="plain">安全で健康な職場</small></button>
         </div>
         <div class="gorow"><button type="button" class="red" id="homeRegionGo">この条件で一覧を見る</button></div>
+        <p class="note" style="margin:8px 0 0">認定企業・公表データ枠・手動追加あわせて12,976件を、社名つきで探せます（年収は公表されていません）。<a href="#nonlisted">条件をつけずに一覧を見る</a></p>
       </div>
-      <div class="card whybox" id="whyBox">
+    <div class="card whybox" id="whyBox">
         <h3>この会社たちが出てくる理由</h3>
         <ol class="whysteps">
           <li><b>上場企業 <span class="num">3,776</span>社</b>有価証券報告書（EDINET）があり、給料・勤続・育休などの数字を同業と比べて確かめられる会社</li>
@@ -860,21 +869,6 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
         </ol>
         <p class="note" style="margin:8px 0 0">合わせて16,752社。最初の「厳選」は、このうち健康経営の認定と公表数字の基準の2,775社で、理念の言葉が載っている会社を優先して出します。認定は申請制で、ない会社が悪いわけではありません。給料の良さは認定に含まれません。<a href="#about-boshu">選び方の詳細</a></p>
       </div>
-      <div id="homeStage"></div>
-      <p class="note" style="text-align:center;margin-top:12px">判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけ。根拠が足りなければ、正直に「根拠不足」と出します。</p>
-    </div>
-    <div id="keptBox"></div>
-    <div class="card searchhint">
-      <span style="font-size:14.5px">すでに知っている会社を調べたいときは</span>
-      <a class="btn linkbtn" href="#co">会社名で探す</a>
-    </div>
-    <div class="card nl-entry" id="nonlistedEntry">
-      <div>
-        <h3>都道府県・認定で非上場を探す</h3>
-        <p>認定企業・公表データ枠・手動追加あわせて12,976件。ここでは社名を表示します。年収は公表されていません。<a href="#about-nintei">詳しくは判定の基準</a></p>
-      </div>
-      <a class="btn linkbtn" href="#nonlisted">都道府県・認定で探す</a>
-    </div>
   </section>
 
   <!-- 2 エントリー状況 -->
@@ -2322,7 +2316,9 @@ function renderHome(){
   const nh=$('nextHome');if(nh)nh.style.display=phase==='session'?'none':'';
   renderNext();
   $('keptBox').style.display=phase==='session'?'none':'';
-  const nle=$('nonlistedEntry');if(nle)nle.style.display=phase==='session'?'none':'';
+  /* 7社を見ている間は、ほかの入口（会社名・都道府県と認定）と説明を隠して、カードに集中できるようにする */
+  for(const id of ['regionBox','whyBox']){const x=$(id);if(x)x.style.display=phase==='session'?'none':''}
+  const sh=document.querySelector('#homeValue')&&document.querySelector('.searchhint');if(sh)sh.style.display=phase==='session'?'none':'';
   $('homeLead').style.display=phase==='intro'?'':'none';
   const hero=$('homeHero');if(hero)hero.classList.toggle('compact',phase!=='intro');
   const hv=$('homeValue');if(hv)hv.style.display=phase==='intro'?'':'none';
