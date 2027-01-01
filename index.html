@@ -329,8 +329,9 @@ button.gbadge[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
 .askgen{background:var(--amber-soft);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.7;margin:0}
 /* 入口の価値要約：絵付きの短い3行 */
 .value3{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
-.value3 li{display:flex;gap:12px;align-items:center;background:var(--paper);
-  border:1px solid var(--line);border-radius:18px;padding:8px 14px 8px 10px}
+.value3 li{display:flex;gap:12px;align-items:center;background:transparent;
+  border:0;border-bottom:1px dashed rgba(23,58,94,.22);border-radius:0;padding:7px 4px 8px 2px;cursor:default}
+.value3 li:last-child{border-bottom:0}
 .stepico{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .stepico.s1{background:#e1f2fb}.stepico.s2{background:#fff3cf}.stepico.s3{background:#fdecec}
 .stepico svg{width:28px;height:28px;display:block}
@@ -340,6 +341,53 @@ button.gbadge[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
 .steptext b{font-size:15.5px;font-weight:900}
 .steptext .sub{font-size:13px;color:var(--sub)}
 .aboutsummary{background:var(--gray-soft);border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.75;margin:10px 0 18px}
+
+/* 入口の任意選択（1つの折りたたみに集約） */
+.optdetails{margin-top:12px;background:rgba(255,255,255,.72);border:1px dashed #b9d9ea;border-radius:16px;padding:2px 14px 10px}
+.optdetails>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;font-weight:800;font-size:14.5px;color:#2c5878}
+.optdetails>summary::-webkit-details-marker{display:none}
+.optdetails>summary::after{content:"▸ 開く";margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.optdetails[open]>summary::after{content:"▾ 閉じる"}
+.optdetails .mywhy{margin-top:2px}
+.optdetails .themehead{margin:14px 0 0;font-size:16px}
+.startnote{text-align:center;margin-top:8px}
+/* 結論先行＋折りたたみ詳細 */
+.concl{margin:0;font-size:15px;line-height:1.6;font-weight:700;overflow-wrap:anywhere}
+.concl .sub{display:block;font-size:13px;color:var(--sub);font-weight:600}
+details.fold{margin-top:2px}
+details.fold>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none;
+  font-size:13.5px;font-weight:800;color:var(--blue)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▸";font-weight:900}
+details.fold[open]>summary::after{content:"▾"}
+details.fold .foldbody{display:grid;gap:9px;padding:2px 0 4px}
+details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wrap:anywhere}
+/* 同業中央値を基準線にした横棒グラフ */
+.metricchart{display:grid;gap:16px;margin-top:12px}
+.metricgroup{display:grid;gap:10px}
+.metricgroup>h4{margin:0;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.metricgroup>h4 .note{font-weight:600}
+.mrows{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+@media(min-width:860px){.mrows{grid-template-columns:1fr 1fr;gap:14px 28px}}
+.mrow{display:grid;gap:4px;min-width:0}
+.mrow .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mrow .mname{font-size:13.5px;font-weight:800;color:var(--sub)}
+.mrow .mval{font-size:17px;font-weight:900;white-space:nowrap}
+.mrow .mval .mk{font-size:14px;margin-right:4px}
+.mtrack{position:relative;height:14px;background:var(--gray-soft);border-radius:7px;overflow:visible}
+.mtrack .mfill{position:absolute;top:0;bottom:0;border-radius:7px;background:#5aa9d6;min-width:3px}
+.mtrack .mfill.good{background:var(--green)}
+.mtrack .mfill.bad{background:var(--red)}
+.mtrack .mmed{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#173a5e;border-radius:2px;z-index:2}
+.mtrack .mmed::after{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+  border:5px solid transparent;border-top:6px solid #173a5e}
+.mtrack .mzero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#b9b6ad;z-index:1}
+.mtrack.missing{background:repeating-linear-gradient(45deg,#efeeea 0 8px,#f7f6f2 8px 16px);border:1px dashed var(--line)}
+.mmeta{font-size:12px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
+.mmeta b{color:var(--ink)}
+.chartlegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--sub);margin-top:2px}
+.chartlegend .sw{display:inline-block;width:18px;height:9px;border-radius:5px;vertical-align:-1px;margin-right:5px}
+.chartlegend .medsw{display:inline-block;width:3px;height:14px;background:#173a5e;vertical-align:-3px;margin:0 7px 0 5px;border-radius:2px}
 /* 入口ヒーロー：空色の空に、アイコンを主役に大きく */
 .hero{position:relative;overflow:hidden;border-radius:28px;margin:6px 0 0;padding:16px 18px;
   background:linear-gradient(180deg,#a5dcf6 0%,#cdeefb 55%,#eaf7fd 100%);
@@ -364,7 +412,7 @@ button.gbadge[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
   .hero-in{gap:14px}
   .valueline{font-size:13.5px;margin-top:6px}
   .value3{margin-top:10px}
-  .value3 li{padding:7px 12px 7px 9px}
+  .value3 li{padding:6px 2px 7px}
   .stepico{width:42px;height:42px}
   .steptext b{font-size:15px}
   .mywhy{margin-top:12px}
@@ -661,6 +709,7 @@ let seen=new Set();         /* 入口で見た会社（次回出さない） */
 let phase='intro';          /* intro | session | done */
 let selTheme='';            /* 入口のテーマ（任意） */
 let themeOpen=false;        /* テーマ折りたたみの開閉（再描画でも保つ） */
+let optOpen=myReasons.length>0; /* 任意選択の折りたたみ（選んでいれば開いて見せる） */
 let queue=[],qIdx=0,flowHist=[],keptSession=0,proposalShown=false,finishedEarly=false,moreOpen=false;
 
 /* ── この端末のブラウザへの保存（サーバーには送らない） ── */
@@ -900,23 +949,29 @@ function renderHome(){
     return;
   }
   if(phase==='intro'){
+    const optSummary=(myReasons.length||selTheme)
+      ?`任意の絞り込み：${[myReasons.length?`自分のなぜ ${myReasons.join('／')}`:'',selTheme?`テーマ ${TH[selTheme]}`:''].filter(Boolean).join('・')}`
+      :'任意：自分のなぜ・テーマ（選ばなくてもOK）';
     el.innerHTML=`
-      <div class="mywhy">
-        <h3>まず、自分の「なぜ」<span class="note" style="font-weight:700">　働く理由を最大3つ・任意</span></h3>
-        <div class="mychips" role="group" aria-label="自分の働く理由">
-          ${MY_REASONS.map(r=>`<button type="button" data-myre="${r}" aria-pressed="${myReasons.includes(r)}">${r}</button>`).join('')}
+      <button type="button" class="red startbtn" data-act="start">7社見る</button>
+      <p class="note startnote">言葉4つ×7社、約3分。何も選ばず、そのまま押せます。見た会社は次回出しません。</p>
+      <details class="optdetails" ${optOpen?'open':''}>
+        <summary>${esc(optSummary)}</summary>
+        <div class="mywhy">
+          <h3>自分の「なぜ」（任意・後からでもOK）</h3>
+          <p class="note" style="margin:0">働く理由を最大3つ。選ばなくても7社見られます。初期は未選択です。</p>
+          <div class="mychips" role="group" aria-label="自分の働く理由（任意）">
+            ${MY_REASONS.map(r=>`<button type="button" data-myre="${r}" aria-pressed="${myReasons.includes(r)}">${r}</button>`).join('')}
+          </div>
+          <p class="note" style="margin:2px 0 0" aria-live="polite">${myReasons.length?`選んだ理由：${myReasons.join('／')}（${myReasons.length}/3）`:''}</p>
         </div>
-        <p class="note" style="margin:2px 0 0" aria-live="polite">${myReasons.length?`選んだ理由：${myReasons.join('／')}（${myReasons.length}/3）`:''}</p>
-      </div>
-      <details class="themedetails" ${themeOpen?'open':''}>
-        <summary>気になるテーマがあれば先に選ぶ（任意）${selTheme?`：${TH[selTheme]}`:''}</summary>
-        <div class="themechips" role="group" aria-label="価値観のまとまり">
+        <h3 class="themehead">気になるテーマ（任意・後からでもOK）</h3>
+        <p class="note" style="margin:0">選ぶと、その言葉を含む会社を先に出します。選ばなければ全部から出します。</p>
+        <div class="themechips" role="group" aria-label="価値観のまとまり（任意）">
           <button type="button" data-theme="" aria-pressed="${!selTheme}">全部</button>
           ${THEME_ORDER.map(t=>`<button type="button" data-theme="${t}" aria-pressed="${selTheme===t}">${TH[t]}</button>`).join('')}
         </div>
-      </details>
-      <button type="button" class="red startbtn" data-act="start">7社見る</button>
-      <p class="note" style="text-align:center;margin-top:8px">言葉4つ×7社、約3分。見た会社は次回出しません。</p>`;
+      </details>`;
     return;
   }
   if(phase==='done'){
@@ -990,9 +1045,10 @@ $('homeStage').addEventListener('click',ev=>{
     if(myReasons.includes(r))myReasons=myReasons.filter(x=>x!==r);
     else if(myReasons.length<3)myReasons=[...myReasons,r];
     else{toast('自分の理由は最大3つまでです。外してから選んでください');return}
-    persist();renderHome();return}
+    optOpen=true;persist();renderHome();return}
   const th=ev.target.closest('[data-theme]');
-  if(th){selTheme=th.dataset.theme;themeOpen=true;renderHome();return}
+  if(th){selTheme=th.dataset.theme;themeOpen=true;optOpen=true;renderHome();return}
+  if(ev.target.closest('.optdetails>summary'))optOpen=!optOpen;
   if(ev.target.closest('.themedetails summary'))themeOpen=!themeOpen;
   const b=ev.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act;
@@ -1423,7 +1479,7 @@ function factShort(f){
   return `${ITEMS[f.k][0]}が同業の真ん中（中央値）より${diffAmount(f)}${diffVerb(f.k)}`;
 }
 function factReason(f){
-  return {label:REASON_LABEL[f.k],
+  return {label:REASON_LABEL[f.k],short:`${REASON_GLOSS[f.k]}（${fmt(f.k,f.v)}／中央値 ${fmt(f.k,f.med)}）`,
     text:`${REASON_GLOSS[f.k]}。${factShort(f)}（${fmt(f.k,f.v)}／中央値 ${fmt(f.k,f.med)}、同業${f.n}社・${posTxt(f.p)}）。`};
 }
 /* 残した言葉（なければ掲げた言葉）と、そのテーマに対応する数字の照合。
@@ -1456,11 +1512,11 @@ function buildReasons(c,words){
     let text;
     if(vd.v==='ok')text=`${head}と、なぜの証拠が矛盾していない。${nums}で、証拠${vd.facts.length}つとも悪い側になく、少なくとも1つは同業より良い。`;
     else text=`${head}は同業並みで、なぜの証拠と大きな矛盾は見当たらない。${nums}。同業より良いと言えるほどではない。`;
-    items.push({label:'なぜの証拠',text});
+    items.push({label:'なぜの証拠',short:vd.v==='ok'?`言葉「${cut(word.text,28)}」と、なぜの証拠が矛盾していない`:`言葉「${cut(word.text,28)}」は同業並みで、大きな矛盾なし`,text});
   }
   const pu=promiseUnit(c,null);
   if(pu.judgeable&&pu.v==='ok'&&items.length<3)
-    items.push({label:'約束の履行',text:`公言した数値目標のうち、判定できた${pu.judged}件すべてを達成している（分母は判定済みだけ。期限前・実績の開示なしは入れていない）。自分で言った目標を守ったことは、なぜの証拠になる。`});
+    items.push({label:'約束の履行',short:`公言した数値目標を、判定できた${pu.judged}件すべて達成している`,text:`公言した数値目標のうち、判定できた${pu.judged}件すべてを達成している（分母は判定済みだけ。期限前・実績の開示なしは入れていない）。自分で言った目標を守ったことは、なぜの証拠になる。`});
   const goodFacts=Object.keys(ITEMS).map(k=>factOf(c,k)).filter(Boolean)
     .filter(f=>f.good>0&&f.diff!=null&&f.diff>=REASON_MIN[f.k]&&!used.has(f.k))
     .sort((a,b)=>(a.k==='growth')-(b.k==='growth')||b.p-a.p);
@@ -1494,14 +1550,22 @@ function buildReasons(c,words){
   return {items,caveats,wordNote,wc,goodFacts,pu,weak:items.length<2,ask:topAsks(c)[0]};
 }
 function reasonsHTML(c,rb){
+  const concl=rb.items.length
+    ?`いいと言える材料は${rb.items.length}つ。${rb.caveats.length?`ただし説明が要るズレが${rb.caveats.length}つあります。`:'説明が要るズレは見つかっていません。'}`
+    :'いいと言える材料はまだ少ない（根拠不足）。面接で確かめてください。';
   return `<div class="card stack" style="margin-top:14px">
       <h3>この会社がいいと言える理由</h3>
+      <p class="concl">${esc(concl)}</p>
       ${rb.items.length?`<ol class="reasons">${rb.items.map(r=>
-        `<li><span class="badge b-ok">${esc(r.label)}</span><span>${esc(r.text)}</span></li>`).join('')}</ol>`:''}
-      ${rb.weak?`<p class="reasonweak"><b>いいと言える材料はまだ少ない。</b>面接で確かめること：${esc(rb.ask)}</p>`:''}
-      ${rb.wordNote?`<p class="note" style="margin:0">${esc(rb.wordNote)}</p>`:''}
-      ${rb.caveats.length?`<p class="reasoncaveat"><b>説明が要るズレ：</b>${esc(rb.caveats.join('／'))}。落とす理由ではなく、面接で聞く理由です。下の「面接で聞くこと」に文を用意しています。</p>`:''}
-      <p class="note" style="margin:0">出典：有価証券報告書・gBizINFO。同業は同じ業種の上場企業で、真ん中（中央値）と比べています。待遇の証拠と、なぜの証拠（約束の履行・挑戦への投資・多様性）を分けて出し、待遇の良さでは「なぜが本物」と言いません。「優良企業」と断定するものではなく、面接で確かめるための材料です。</p>
+        `<li><span class="badge b-ok">${esc(r.label)}</span><span>${esc(r.short||r.text)}</span></li>`).join('')}</ol>`:''}
+      ${rb.weak?`<p class="reasonweak"><b>材料はまだ少ない。</b>面接で確かめること：${esc(rb.ask)}</p>`:''}
+      ${rb.caveats.length?`<p class="reasoncaveat"><b>説明が要るズレ ${rb.caveats.length}つ。</b>落とす理由ではなく、面接で聞く理由です。</p>`:''}
+      <details class="fold"><summary>理由の根拠と注意点</summary><div class="foldbody">
+        ${rb.items.map(r=>`<p><b>${esc(r.label)}：</b>${esc(r.text)}</p>`).join('')}
+        ${rb.wordNote?`<p>${esc(rb.wordNote)}</p>`:''}
+        ${rb.caveats.length?`<p><b>説明が要るズレ：</b>${esc(rb.caveats.join('／'))}。下の「面接で聞くこと」に文を用意しています。</p>`:''}
+        <p class="note" style="margin:0">出典：有価証券報告書・gBizINFO。同業は同じ業種の上場企業で、真ん中（中央値）と比べています。待遇の証拠と、なぜの証拠（約束の履行・挑戦への投資・多様性）を分けて出し、待遇の良さでは「なぜが本物」と言いません。「優良企業」と断定するものではなく、面接で確かめるための材料です。</p>
+      </div></details>
     </div>`;
 }
 /* 行きたい理由の下書き：残した言葉・自分の出来事メモ・上の理由だけから組み立てる。
@@ -1548,7 +1612,9 @@ function draftHTML(draft){
       <h3>行きたい理由の下書き</h3>
       <p class="drafttext">${esc(draft.text)}</p>
       <div class="row"><button id="draftCopy">下書きをコピー</button></div>
+      <details class="fold"><summary>下書きの作り方</summary><div class="foldbody">
       <p class="note" style="margin:0">「会社のなぜへの共感＋証拠＋自分のなぜ」の3文で組み立てた下書きです。そのまま出さず、自分の言葉に直してください。${draft.mine||draft.episode?'':'自分の理由チップと一行メモが空のため、空欄のままにしています。入口で理由を選ぶか、残した会社で「自分の何と重なった？」を一行書くと、ここに入ります。'}${draft.mine&&!draft.episode?'一行メモが空のため、出来事の部分は空欄のままです。':''}${!draft.mine&&draft.episode?'理由チップが未選択のため、働く理由の部分は空欄のままです。':''}</p>
+      </div></details>
     </div>`;
 }
 
@@ -1928,28 +1994,95 @@ function diffTxt(f){
   const d=f.k==='salary'?`${f.diff>=0?'+':'−'}${Math.abs(Math.round(f.diff/1e4)).toLocaleString()}万円`
     :f.k==='wage'?`${f.diff>=0?'+':'−'}${(Math.abs(f.diff)*100).toFixed(1)}ポイント`
     :(f.k==='rnd'||f.k==='capex')?`${f.diff>=0?'+':'−'}${Math.abs(f.diff).toFixed(2)}ポイント`
-    :`${f.diff>=0?'+':'−'}${Math.abs(f.diff).toLocaleString(undefined,{maximumFractionDigits:1})}${ITEMS[f.k][1]}`;
+    :`${f.diff>=0?'+':'−'}${Math.abs(f.diff).toLocaleString(undefined,{maximumFractionDigits:1})}${f.k==='tenure'?'年':'ポイント'}`;
   return `中央値との差 ${d}`;
 }
-function factHTML(f,det,referenceOnly){
-  const mk=f.good>0?'<span style="color:var(--green);font-weight:900">○</span>'
-    :f.good<0?'<span style="color:var(--red);font-weight:900">×</span>'
-    :'<span style="color:var(--sub);font-weight:900">－</span>';
-  const sacrifice=['rnd','capex','wage'].includes(f.k);
-  const src=sacrifice?'有価証券報告書（EDINET）'
-    :det&&det.l&&det.l[0]
-    ?`有価証券報告書 ${per(det.l[0])}（書類管理番号 ${esc(det.l[1]||'')}）`
-    :'有価証券報告書（期・書類管理番号は同梱の詳細データが読めたときに表示）';
-  return `<li>${mk} ${ITEMS[f.k][0]}：<b>${fmt(f.k,f.v)}</b>
-    （同業の中央値 ${f.med==null?'―':fmt(f.k,f.med)}・${posTxt(f.p)}${f.n?`・${f.n}社中`:''}）
-    <span class="src">${diffTxt(f)}／出典：${src}${referenceOnly?'／判定には使っていません':''}</span></li>`;
+/* 横棒グラフ：自社バーの長さは実数に比例し、同業中央値を基準線（紺の線）で示す。
+   指標ごとに目盛りは違うため、実数・中央値・同業社数を必ず併記する。
+   マイナス値（売上伸び等）は0の位置から左へ伸ばす。 */
+function metricSrc(k,det){
+  if(['rnd','capex','wage'].includes(k))return '有価証券報告書（EDINET）';
+  return det&&det.l&&det.l[0]
+    ?`有価証券報告書 ${per(det.l[0])}（書類管理番号 ${esc(det.l[1]||'')}）・gBizINFO`
+    :'有価証券報告書・gBizINFO（期・書類管理番号は同梱の詳細データが読めたときに表示）';
 }
-function missingLine(c,k){
+function factHTML(f,det,referenceOnly){
+  const mk=f.good>0?'<span class="mk" style="color:var(--green)">○</span>'
+    :f.good<0?'<span class="mk" style="color:var(--red)">×</span>'
+    :'<span class="mk" style="color:var(--sub)">－</span>';
+  const med=f.med==null?f.v:f.med;
+  let lo=Math.min(0,f.v,med),hi=Math.max(0,f.v,med);
+  if(hi-lo===0)hi=lo+1;
+  const pad=(hi-lo)*0.16; hi+=pad; if(lo<0)lo-=pad;
+  const X=val=>Math.max(0,Math.min(100,(val-lo)/(hi-lo)*100));
+  const x0=X(0),xv=X(f.v),xm=X(med);
+  const left=Math.min(x0,xv),width=Math.max(1.2,Math.abs(xv-x0));
+  const cls=f.good>0?'mfill good':f.good<0?'mfill bad':'mfill';
+  const aria=`${ITEMS[f.k][0]} ${fmt(f.k,f.v)}、同業の中央値 ${f.med==null?'なし':fmt(f.k,f.med)}${f.n?`、同業${f.n}社中 ${posTxt(f.p)}`:''}`;
+  return `<li class="mrow">
+    <span class="mtop"><span class="mname">${ITEMS[f.k][0]}</span><span class="mval">${mk}${fmt(f.k,f.v)}</span></span>
+    <span class="mtrack" role="img" aria-label="${esc(aria)}">
+      ${lo<0?`<span class="mzero" style="left:${x0.toFixed(1)}%"></span>`:''}
+      <span class="${cls}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span>
+      ${f.med!=null?`<span class="mmed" style="left:${xm.toFixed(1)}%" title="同業の中央値 ${fmt(f.k,f.med)}"></span>`:''}
+    </span>
+    <span class="mmeta">中央値 <b>${f.med==null?'―':fmt(f.k,f.med)}</b>${f.n?`・同業${f.n}社中 ${posTxt(f.p)}`:''}／${diffTxt(f)}${referenceOnly?'／判定には使っていません':''}<br>出典：${metricSrc(f.k,det)}</span>
+  </li>`;
+}
+function missingLine(c,k,det){
   if(factOf(c,k))return'';
-  if(k==='rnd')return `<li><span style="color:var(--sub);font-weight:900">－</span> 研究開発費率（売上高比）：<b>開示なし</b>（この業種では研究開発費の開示が一般的でない場合があります）<span class="src">開示がないことは、挑戦していない意味ではありません。判定の不利材料にもしません／出典：有価証券報告書（EDINET）</span></li>`;
-  if(k==='capex')return `<li><span style="color:var(--sub);font-weight:900">－</span> 設備投資率（売上高比）：<b>開示なし</b>（分からない、という意味です）<span class="src">出典：有価証券報告書（EDINET）</span></li>`;
-  if(k==='wage')return `<li><span style="color:var(--sub);font-weight:900">－</span> 男女賃金差異（女性÷男性）：<b>開示なし</b>（分からない、という意味です）<span class="src">出典：有価証券報告書（EDINET）</span></li>`;
-  return'';
+  const note=k==='rnd'?'この業種では研究開発費の開示が一般的でない場合があります。開示がないことは挑戦していない意味ではなく、判定の不利材料にもしません'
+    :k==='wage'?'分からない、という意味です。1に近いほど男女の賃金の差が小さい値です'
+    :'分からない、という意味です。悪い意味ではありません';
+  const bench=(MED[c.i]||{})[k]||{};
+  return `<li class="mrow">
+    <span class="mtop"><span class="mname">${ITEMS[k][0]}</span><span class="mval" style="color:var(--sub);font-size:15px">－ 開示なし</span></span>
+    <span class="mtrack missing" role="img" aria-label="${ITEMS[k][0]}は開示なし"></span>
+    <span class="mmeta">${note}${bench.med!=null?`／同業の中央値 <b>${fmt(k,bench.med)}</b>・同業${bench.n}社`:''}<br>出典：${metricSrc(k,det)}</span>
+  </li>`;
+}
+function metricRowsHTML(c,keys,det,referenceOnly){
+  return `<ul class="mrows">${keys.map(k=>{
+    const f=factOf(c,k);
+    return f?factHTML(f,det,referenceOnly):missingLine(c,k,det);
+  }).join('')}</ul>`;
+}
+/* 照合票の主グラフ：待遇と、なぜの証拠を分けて8指標すべてを出す（開示なしも正直に出す） */
+function metricChartHTML(c,det){
+  return `<div class="card" style="margin-top:14px">
+    <h3 style="margin:0">数字を一目で（同業の中央値との比較）</h3>
+    <div class="chartlegend">
+      <span><span class="sw" style="background:var(--green)"></span>○ 同業より良い側</span>
+      <span><span class="sw" style="background:#5aa9d6"></span>－ 同業並み</span>
+      <span><span class="sw" style="background:var(--red)"></span>× 同業より悪い側</span>
+      <span><span class="medsw"></span>同業の中央値（基準線）</span>
+    </div>
+    <div class="metricchart">
+      <div class="metricgroup">
+        <h4>待遇の証拠 <span class="note">自分がどう扱われるかの材料。判定には使わない</span></h4>
+        ${metricRowsHTML(c,['salary','tenure','growth'],det,false)}
+      </div>
+      <div class="metricgroup">
+        <h4>なぜの証拠 <span class="note">払った犠牲・多様性。2つ以上そろった単位だけ判定する</span></h4>
+        ${metricRowsHTML(c,['rnd','capex','female_mgr','male_leave','wage'],det,false)}
+      </div>
+    </div>
+    <details class="fold"><summary>グラフの読み方と出典</summary><div class="foldbody">
+      <p>バーの長さは実数に比例しますが、目盛りは指標ごとに違います。比べるのはバー同士ではなく、紺の基準線（同じ業種の上場企業の中央値）との位置です。○は同業の上位40%以内、×は下位30%以内、－はその間です。男女賃金差異は女性の平均賃金÷男性で、1に近いほど差が小さい値です。研究開発費率・設備投資率・男女賃金差異の中央値と位置は、開示している同業だけで計算しています。</p>
+      <p class="note" style="margin:0">${badgeSrc(det)}。開示なしは、悪い意味ではなく「分からない」という意味です。</p>
+    </div></details>
+  </div>`;
+}
+/* 判定の結論1行（詳細は折りたたみへ） */
+function verdictConcl(vd){
+  const n=vd.facts.length;
+  if(vd.v==='ok')return `なぜの証拠${n}つで、悪い側の数字なし。言葉と矛盾していません。`;
+  if(vd.v==='avg')return `なぜの証拠${n}つは同業並み。大きな矛盾は見当たらず、良いとも言い切れません。`;
+  if(vd.v==='gap')return `なぜの証拠${n}つに、説明が要るズレがあります。落とす理由ではなく、面接で聞く理由です。`;
+  if(vd.v==='mixed')return `なぜの証拠${n}つに、良い数字とズレの両方があります。ズレの部分を面接で聞いてください。`;
+  if(vd.v==='hard')return '数字では確かめにくいテーマです。面接で出来事を聞いてください。';
+  if(vd.v==='none')return '確かめる数字の開示がありません（根拠不足）。悪いではなく、分からないという意味です。';
+  return `なぜの証拠が${n}つだけのため判定しません（根拠不足）。2つ以上そろったときだけ判定します。`;
 }
 async function renderCo(e){
   const el=$('coBody');const c=BY[e];
@@ -1978,17 +2111,24 @@ async function renderCo(e){
   const themeCards=ts.map(t=>{
     const vd=verdict(c,t);
     const said=words.filter(w=>(w.themes||[]).includes(t)).map(w=>`<q>${esc(w.text)}</q>`).join(' ');
-    let body='';
-    if(vd.v==='hard')body=`<p class="note" style="margin:0">数字で確かめられる公表がありません。下の「面接で聞くこと」で出来事を聞いてください。</p>`;
-    else if(vd.v==='none')body=`<p class="note" style="margin:0">${esc(vd.reason)}。開示がないことは、悪いことではありません。応募者は職場情報の提供を求められます。</p>`;
-    else body=`<ul class="facts">${vd.facts.map(f=>factHTML(f,det,!vd.judgeable)).join('')}${t==='challenge'?missingLine(c,'rnd')+missingLine(c,'capex'):''}${t==='diverse'?missingLine(c,'wage'):''}</ul>`;
+    const keys=t==='challenge'?['rnd','capex']:t==='diverse'?['female_mgr','male_leave','wage']
+      :t==='care'?['tenure','salary','wage']:[];
+    const concl=t==='care'
+      ?'待遇の数字です。待遇の良さでは「なぜが本物」と判定しません。'
+      :verdictConcl(vd);
     const strength=vd.facts.length
       ?`根拠の強さ：${vd.judgeable?'なぜの証拠':'証拠'} ${vd.facts.length}つ（${vd.facts.map(f=>ITEMS[f.k][0]).join('＋')}）／同業比較 ${vd.facts.map(f=>f.n||'―').join('・')}社／${vd.reason}`
       :`根拠の強さ：証拠 0つ／${vd.reason}`;
     return `<div class="tcard">
       <div class="thead"><span class="t">${TH[t]}</span>${badge(vd.v)}</div>
-      ${said?`<div class="said">公言した言葉：${said}</div>`:''}
-      ${body}<div class="strength">${esc(strength)}</div></div>`;
+      <p class="concl">${esc(concl)}</p>
+      <details class="fold"><summary>根拠の数字と理由</summary><div class="foldbody">
+        ${said?`<div class="said">公言した言葉：${said}</div>`:''}
+        ${keys.length?metricRowsHTML(c,keys,det,!vd.judgeable)
+          :vd.v==='hard'?'<p class="note" style="margin:0">数字で確かめられる公表がありません。下の「面接で聞くこと」で出来事を聞いてください。</p>'
+          :`<p class="note" style="margin:0">${esc(vd.reason)}。開示がないことは、悪いことではありません。応募者は職場情報の提供を求められます。</p>`}
+        <div class="strength">${esc(strength)}</div>
+      </div></details></div>`;
   }).join('');
 
   const promises=(det&&det.pr)||[];
@@ -2024,35 +2164,53 @@ async function renderCo(e){
   const challengeClaimed=themesOf(c).includes('challenge');
   const cv=verdict(c,'challenge');
   const challengeFacts=['rnd','capex'].map(k=>factOf(c,k)).filter(Boolean);
+  const puConcl=pu.hasTargets
+    ?(pu.judgeable
+      ?`数値目標${pu.total!=null?pu.total+'件':'を公言'}、判定済み${pu.judged}件中${pu.achieved}件達成${pu.v==='ok'?'。言った目標を守っています。':'。未達の説明を面接で聞いてください。'}`
+      :`数値目標${pu.total!=null?pu.total+'件':'を公言'}、判定済みは${pu.judged}件のため判定しません（根拠不足）。`)
+    :'数値で約束した目標は見つかりませんでした（根拠不足）。不利な材料ではありません。';
+  const treatConcl=treatFacts.length
+    ?treatFacts.map(f=>`${ITEMS[f.k][0]} ${fmt(f.k,f.v)}（中央値 ${fmt(f.k,f.med)}）`).join('・')
+    :'年収・勤続・事業の伸びの開示がありません（分からない、という意味です）。';
   const evidenceHTML=`
     <div class="sec"><h3>証拠を2層に分けて見る</h3><span class="note">待遇の良さで「なぜが本物」と言わない</span></div>
     <div class="evlayers">
       <div class="evlayer">
         <h3>待遇の証拠</h3>
-        <p class="sub2">自分がどう扱われるかの材料です。待遇が良くても、公言した「なぜ」が本物かどうかは判定しません。</p>
-        ${treatFacts.length?`<ul class="facts">${treatFacts.map(f=>factHTML(f,det,false)).join('')}</ul>`
-          :'<p class="note" style="margin:0">年収・勤続・事業の伸びの開示がありません（分からない、という意味です）。</p>'}
-        ${kenko?`<p style="margin:0;font-size:14.5px"><b>${esc(kenko.label)}</b>に認定されています。健康経営の取り組みの評価で、働きやすさ全体や給与の良さとは別です。根拠と出典は上のバッジから開けます。</p>`
+        <p class="concl">${esc(treatConcl)}<span class="sub">自分がどう扱われるかの材料です。公言した「なぜ」の判定には使いません。数字のグラフは上に出ています。</span></p>
+        ${kenko?`<p style="margin:0;font-size:14.5px"><b>${esc(kenko.label)}</b>に認定されています。</p>`
           :'<p class="note" style="margin:0">健康経営優良法人2026（大規模法人部門）の認定バッジはありません。申請制のため、ないことは悪い意味ではありません。</p>'}
+        <details class="fold"><summary>待遇の見方</summary><div class="foldbody">
+          <p>待遇が良くても、公言した「なぜ」が本物かどうかは判定しません。${kenko?'健康経営の認定は取り組みの評価で、働きやすさ全体や給与の良さとは別です。根拠と出典は上のバッジから開けます。':''}</p>
+          ${metricRowsHTML(c,['salary','tenure','growth'],det,false)}
+        </div></details>
       </div>
       <div class="evlayer">
         <h3>なぜの証拠</h3>
-        <p class="sub2">払った犠牲・約束の履行です。公言した数値目標の達成、挑戦への投資（研究開発費率・設備投資率）、多様性指標（女性管理職比率・男性の育休取得率・男女賃金差異）を見ます。2つ以上そろったときだけ「矛盾しない／説明が要るズレ」を判定します。同業の中央値と位置は、開示している同業だけで計算しています。</p>
+        <p class="concl">約束の履行・挑戦への投資・多様性の3単位で見ます。<span class="sub">2つ以上そろった単位だけ「矛盾しない／説明が要るズレ」を判定します。</span></p>
         <div class="promisebox">
           <p><b>公言した数値目標の達成</b> ${puBadge}</p>
-          ${puBody}
+          <p class="concl" style="font-size:14.5px">${esc(puConcl)}</p>
+          <details class="fold"><summary>約束の追跡の詳細</summary><div class="foldbody">
+            ${puBody}
+            ${promiseList}
+          </div></details>
         </div>
-        ${promiseList}
         <div class="promisebox">
           <p><b>挑戦への投資</b> ${challengeClaimed?badge(cv.v):'<span class="badge b-none">根拠不足（掲げていない）</span>'}</p>
-          <ul class="facts">${challengeFacts.map(f=>factHTML(f,det,!cv.judgeable)).join('')}${missingLine(c,'rnd')}${missingLine(c,'capex')}</ul>
-          <p class="note" style="margin:0">研究開発費率＝研究開発費÷売上高、設備投資率＝有形固定資産の取得額÷売上高。将来のために今払った犠牲の大きさです。${challengeClaimed?esc(cv.reason):'この会社は挑戦・変革を公言した言葉として掲げていないため、判定には使いません。数字は参考です。'}</p>
+          <p class="concl" style="font-size:14.5px">${esc(challengeClaimed?verdictConcl(cv):'挑戦・変革を公言した言葉として掲げていないため、判定には使いません。数字は参考です。')}</p>
+          <details class="fold"><summary>投資の数字と理由</summary><div class="foldbody">
+            ${metricRowsHTML(c,['rnd','capex'],det,!cv.judgeable)}
+            <p class="note" style="margin:0">研究開発費率＝研究開発費÷売上高、設備投資率＝有形固定資産の取得額÷売上高。将来のために今払った犠牲の大きさです。${challengeClaimed?esc(cv.reason):''}</p>
+          </div></details>
         </div>
         <div class="promisebox">
           <p><b>多様性指標</b> ${diverseClaimed?badge(dv.v):'<span class="badge b-none">根拠不足（掲げていない）</span>'}</p>
-          ${diverseFacts.length?`<ul class="facts">${diverseFacts.map(f=>factHTML(f,det,!dv.judgeable)).join('')}${missingLine(c,'wage')}</ul>`
-            :`<ul class="facts">${missingLine(c,'wage')}</ul><p>女性管理職比率・男性の育休取得率の開示もありません（分からない、という意味です）。</p>`}
-          <p class="note" style="margin:0">男女賃金差異は女性の平均賃金÷男性（提出会社・全労働者）で、1に近いほど差が小さい値です。「社員を大切にする」でも参考として出しますが、判定はここ（多様性）だけで行い、再利用しません。${diverseClaimed?esc(dv.reason):'この会社は多様性を公言した言葉として掲げていないため、判定には使いません。数字は参考です。'}</p>
+          <p class="concl" style="font-size:14.5px">${esc(diverseClaimed?verdictConcl(dv):'多様性を公言した言葉として掲げていないため、判定には使いません。数字は参考です。')}</p>
+          <details class="fold"><summary>多様性の数字と理由</summary><div class="foldbody">
+            ${metricRowsHTML(c,['female_mgr','male_leave','wage'],det,!dv.judgeable)}
+            <p class="note" style="margin:0">男女賃金差異は女性の平均賃金÷男性（提出会社・全労働者）で、1に近いほど差が小さい値です。「社員を大切にする」でも参考として出しますが、判定はここ（多様性）だけで行い、再利用しません。${diverseClaimed?esc(dv.reason):''}</p>
+          </div></details>
         </div>
       </div>
     </div>`;
@@ -2061,10 +2219,6 @@ async function renderCo(e){
   const badges=buildBadges(c,det);
   const rb=buildReasons(c,words);
   const draft=buildDraft(c,words,rb);
-  const bars=Object.keys(ITEMS).map(k=>factOf(c,k)).filter(Boolean).map(f=>
-    `<div class="bar"><span>${ITEMS[f.k][0]}：<b>${fmt(f.k,f.v)}</b></span>
-     <span class="tr" role="img" aria-label="${ITEMS[f.k][0]}は同業の${posTxt(f.p)}"><u></u><i style="left:${f.p}%"></i></span>
-     <span class="lab"><span>悪い</span><span>中央値 ${fmt(f.k,f.med)}・${posTxt(f.p)}（${f.n}社中）</span><span>良い</span></span></div>`).join('');
 
   el.innerHTML=`
     <div class="row" style="justify-content:space-between">
@@ -2076,17 +2230,17 @@ async function renderCo(e){
     ${reasonsHTML(c,rb)}
     ${draftHTML(draft)}
     <div class="chips" style="margin-top:12px">${extraChips.join('')||'<span class="chip gray">年収・勤続は開示なし（＝事実が出ておらず分からない）</span>'}</div>
-    ${det?'<div class="notice ok">詳細データ（同梱）を表示中です：報告書の期・書類管理番号・従業員数・平均年齢・約束の追跡まで出ています。</div>'
-      :'<div class="notice"><b>同梱の詳細データを読めませんでした。</b>判定・照合・面接質問は一覧データで成立していますが、報告書の期・書類管理番号・従業員数・平均年齢・約束の追跡は表示されません。再読み込みで直ることがあります。</div>'}
-    <p class="lead" style="margin-top:14px">公言した言葉のテーマは${ts.length}つ。判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけで、なぜの証拠（公言した数値目標の達成・挑戦への投資・多様性指標）が2つ以上ある単位にだけ出します。待遇の良さでは「なぜが本物」と言いません。ズレは落とす理由ではなく、面接で聞く理由です。</p>
+    ${det?'':'<div class="notice"><b>同梱の詳細データを読めませんでした。</b>判定・照合・面接質問は一覧データで成立していますが、報告書の期・書類管理番号・従業員数・平均年齢・約束の追跡は表示されません。再読み込みで直ることがあります。</div>'}
+    <p class="concl" style="margin-top:14px">判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけ。<span class="sub">なぜの証拠が2つ以上ある単位にだけ判定を出し、待遇の良さでは「なぜが本物」と言いません。ズレは落とす理由ではなく、面接で聞く理由です。</span></p>
     <div class="sum">
       <div><b style="color:var(--green)">${s.ok}</b><span>矛盾しない</span></div>
       <div><b style="color:var(--red)">${s.gap}</b><span>説明が要るズレ</span></div>
       <div><b style="color:var(--amber)">${s.weak?'―':s.units}</b><span>${s.weak?'根拠不足（判定できる証拠なし）':'判定できた、なぜの証拠の単位'}</span></div>
       <div><b style="color:var(--sub)">${ts.length}</b><span>公言した言葉のテーマ</span></div>
     </div>
+    ${metricChartHTML(c,det)}
     ${evidenceHTML}
-    <div class="row">
+    <div class="row" style="margin-top:16px">
       <a class="btn pri" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索してエントリーへ ↗</a>
       <button id="coCmp">${cmp.includes(e)?'✓ 比較に入っています':'比較に入れる'}</button>
     </div>
@@ -2101,16 +2255,23 @@ async function renderCo(e){
       <div class="row">
         <button id="coIcs" ${(saved.get(e)||{}).es||(saved.get(e)||{}).iv?'':'disabled'}>カレンダーに入れる（.ics）</button>
       </div>
+      <details class="fold"><summary>日付を入れるとどうなるか</summary><div class="foldbody">
       <p class="note" style="margin:0">未入力は空のままです。日付を入れるとエントリー状況に入り、「次にやること」に締切・面接から逆算して出ます。面接前日には聞くこと3つを表示します。.icsは締切3日前と面接前日の予定を作ります。プッシュ通知は送れないため、知らせはカレンダーで受け取る形です。</p>
+      </div></details>
     </div>
 
     <div class="sec"><h3>この会社が公言した「なぜ」</h3>
       <span class="note">${det&&det.me?'有価証券報告書 '+per(det.me)+'より原文のまま':'一覧データより'}</span></div>
-    <p class="note" style="margin:0 0 10px">ミッション・ビジョンは、株主・世間向けに公言された「なぜ」です。信じる対象ではなく、公言した約束として数字で裏を取る対象として見てください。共感した点は入口の材料で、本物かどうかは上の、なぜの証拠と面接の答えで確かめます。</p>
-    <div class="stack">${words.length?words.map(w=>
+    <p class="note" style="margin:0 0 10px">公言された「なぜ」は、信じる対象ではなく、約束として数字で裏を取る対象です。</p>
+    <div class="stack">${words.length?words.slice(0,4).map(w=>
       `<div class="card" style="padding:12px 16px">${w.kind?`<span class="note">${esc(w.kind)}</span><br>`:''}
        <b>「${esc(w.text)}」</b></div>`).join('')
       :'<p class="note">公言した言葉を見つけられませんでした。</p>'}</div>
+    ${words.length>4?`<details class="fold"><summary>残りの言葉を見る（あと${words.length-4}件）</summary><div class="foldbody">
+      <div class="stack">${words.slice(4).map(w=>
+        `<div class="card" style="padding:12px 16px">${w.kind?`<span class="note">${esc(w.kind)}</span><br>`:''}<b>「${esc(w.text)}」</b></div>`).join('')}</div>
+      <p class="note" style="margin:0">ミッション・ビジョンは、株主・世間向けに公言された「なぜ」です。共感した点は入口の材料で、本物かどうかは上の、なぜの証拠と面接の答えで確かめます。</p>
+    </div></details>`:''}
 
     <div class="sec"><h3>テーマごとの照合</h3><span class="note">判定は、なぜの証拠2つ以上のときだけ</span></div>
     <div class="stack">${themeCards||'<p class="note">該当なし</p>'}</div>
@@ -2118,13 +2279,17 @@ async function renderCo(e){
     <div class="sec"><h3>面接で聞くこと</h3><span class="note">ズレは聞く理由。「なぜ」は事例で聞く</span></div>
     <div class="stack">${promiseAsk(c,det)?`<div class="tcard"><div class="thead"><span class="t" style="font-size:15px">公言した数値目標</span><span class="badge b-gap">説明が要るズレ</span></div>
        <div class="ask">${esc(promiseAsk(c,det))}</div>
+       <details class="fold"><summary>答えの見方</summary><div class="foldbody">
        <p class="note" style="margin:0">未達そのものより、説明の仕方と、利益と理念がぶつかったときの判断が会社の「なぜ」を表します。<br>
        <b style="color:var(--green)">安心できる答え：</b>未達の理由と、判断した具体例・時期が出る／<b style="color:var(--red)">注意が必要な答え：</b>「今後達成します」で終わり、出来事が出ない</p>
+       </div></details>
        <div><button class="linkbtn" data-copy="${esc(promiseAsk(c,det))}">質問をコピー</button></div></div>`:''}${asks.length?asks.map(([t,v,q,why,good,bad])=>
       `<div class="tcard"><div class="thead"><span class="t" style="font-size:15px">${TH[t]}</span>${badge(v)}</div>
        <div class="ask">${esc(q)}</div>
+       <details class="fold"><summary>答えの見方</summary><div class="foldbody">
        <p class="note" style="margin:0">${esc(why)}<br>
        <b style="color:var(--green)">安心できる答え：</b>${esc(good)}／<b style="color:var(--red)">注意が必要な答え：</b>${esc(bad)}</p>
+       </div></details>
        <div><button class="linkbtn" data-copy="${esc(q)}">質問をコピー</button></div></div>`).join('')
       :(promiseAsk(c,det)?'':'<p class="note">聞くべき点は見つかりませんでした。利益と理念がぶつかったときの判断を、事例で聞いてみてください。</p>')}</div>
 
@@ -2134,10 +2299,11 @@ async function renderCo(e){
         <ul>${words.length?words.slice(0,4).map(w=>`<li class="w">「${esc(w.text)}」</li>`).join('')
           :'<li>公言した言葉を見つけられませんでした。</li>'}</ul></div>
       <div class="layer"><h4><span class="n">2</span>数字</h4>
-        <ul>${Object.keys(ITEMS).map(k=>factOf(c,k)).filter(Boolean).map(f=>
-          `<li>${ITEMS[f.k][0]}：<b>${fmt(f.k,f.v)}</b><br><span class="note">同業の中央値 ${f.med==null?'―':fmt(f.k,f.med)}・${posTxt(f.p)}${f.n?`・${f.n}社中`:''}／出典：有価証券報告書・gBizINFO</span></li>`).join('')
-          ||'<li>開示なし（悪い意味ではなく、分からないという意味です）</li>'}</ul>
-        <p class="note" style="margin:0">待遇の証拠と、なぜの証拠は上の2層表示で分けています。判定は、なぜの証拠2つ以上のときだけです。</p></div>
+        <p class="concl" style="font-size:14.5px">矛盾しない ${s.ok}単位／説明が要るズレ ${s.gap}単位${s.weak?'／根拠不足（判定できる証拠なし）':''}。<span class="sub">待遇と、なぜの証拠は上のグラフで分けています。</span></p>
+        <details class="fold"><summary>8指標のグラフ</summary><div class="foldbody">
+          ${metricRowsHTML(c,Object.keys(ITEMS),det,false)}
+          <p class="note" style="margin:0">判定は、なぜの証拠2つ以上のときだけです。出典：有価証券報告書・gBizINFO。</p>
+        </div></details></div>
       <div class="layer"><h4><span class="n">3</span>面接で聞いた答え</h4>
         <textarea id="ivAnswer" aria-label="面接で聞いた答え" rows="6" placeholder="面接で実際に聞いた答えを、そのまま書いてください。例：育休の取得率は出せないと言われた。研修は入社後1か月、メンターは3年目の社員が付くとのこと。">${esc((answers[e]||{}).text||'')}</textarea>
         <p class="note" id="ivAnswerState" style="margin:0">${answers[e]&&answers[e].text
@@ -2147,13 +2313,10 @@ async function renderCo(e){
 
     <div class="sec"><h3>志望動機の材料</h3></div>
     <div class="card stack">
-      <p class="note" style="margin:0">会社が公言した「なぜ」『${esc(cut((c.w||[])[0]||'',60))}』と、自分の働く理由・出来事、確かめた証拠をつないで書きます。${storageOK?'この端末のブラウザに保存され、再読み込みしても残ります。':'このブラウザでは保存が使えないため、このタブの中だけに残ります。'}</p>
+      <p class="note" style="margin:0">公言した「なぜ」と、自分の理由・出来事、確かめた証拠をつないで書きます。${storageOK?'この端末のブラウザに保存されます。':'このタブの中だけに残ります。'}</p>
       <textarea id="motive" rows="4" placeholder="例：ゼミで誰も手を挙げなかった企画の進行役を引き受けた経験から、この言葉に共感しました。数字の面でも…">${esc(motive[e]||'')}</textarea>
       <div class="row"><button id="motiveCopy">材料をコピー</button></div>
     </div>
-
-    <div class="sec"><h3>同業の中での位置</h3><span class="note">${esc(c.i)}の上場企業と比べた位置（赤線＝中央値）</span></div>
-    <div class="card bars">${bars||'<p class="note" style="margin:0">比べられる数字がありません。</p>'}</div>
 
     ${mapDetailsHTML()}
     <p class="note" style="margin-top:16px">${det&&det.l&&det.l[0]
