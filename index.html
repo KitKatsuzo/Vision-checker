@@ -583,7 +583,7 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
 .nl-filters label{display:grid;gap:5px;font-size:13px;font-weight:800;color:var(--sub)}
 .nl-filterrow{display:grid;grid-template-columns:minmax(190px,.8fr) 1.2fr;gap:12px;align-items:end}
 .nl-seg{display:flex;flex-wrap:wrap;gap:6px}
-.nl-seg button{flex:1 1 30%;min-height:46px;padding:8px 4px;font-size:13px;overflow-wrap:anywhere}
+.nl-seg button{flex:1 1 29%;min-height:42px;padding:7px 4px;font-size:12.5px;overflow-wrap:anywhere}
 .nl-seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .nl-count{margin:0;color:var(--sub);font-size:13.5px;font-weight:700}
 .nl-list{display:grid;gap:12px}
@@ -633,6 +633,122 @@ details.aboutfold[open]>summary::after{content:"▾ 閉じる"}
 .aboutbody p{margin:0;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere}
 .aboutbody h3{margin:8px 0 0}
 .screenote a{color:inherit;font-weight:900}
+/* ── 会社マーク（実ロゴではなく、頭文字＋業種アイコン＋社名ハッシュの色） ── */
+.comark{position:relative;display:inline-grid;place-items:center;flex:none;width:52px;height:52px;
+  border-radius:15px;background:var(--mark-bg,#173a5e);color:#fff;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(20,20,30,.14)}
+.comark::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.16);top:-22px;right:-14px}
+.comark .mark-glyph{position:relative;font-weight:900;font-size:26px;line-height:1;transform:translate(-5px,-5px)}
+.comark .mark-ico{position:absolute;right:4px;bottom:4px;width:21px;height:21px;border-radius:50%;
+  background:rgba(255,255,255,.94);color:var(--mark-bg,#173a5e);display:grid;place-items:center}
+.comark .mark-ico svg{width:13px;height:13px}
+.comark.lg{width:66px;height:66px;border-radius:19px}
+.comark.lg .mark-glyph{font-size:34px;transform:translate(-7px,-7px)}
+.comark.lg .mark-ico{width:26px;height:26px;right:5px;bottom:5px}
+.comark.lg .mark-ico svg{width:16px;height:16px}
+.comark.sm{width:42px;height:42px;border-radius:12px}
+.comark.sm .mark-glyph{font-size:21px;transform:translate(-4px,-4px)}
+.comark.sm .mark-ico{width:18px;height:18px;right:3px;bottom:3px}
+.comark.sm .mark-ico svg{width:11px;height:11px}
+.co-row{display:flex;gap:12px;align-items:flex-start}
+.co-row>.co-main{flex:1;min-width:0}
+.co-headcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:12px;margin-bottom:14px}
+.co-headtop{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.co-headtop .co-main{flex:1;min-width:180px}
+.co-headtop h2{margin:0;overflow-wrap:anywhere}
+.profile-line{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
+.profile-line .plabel{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.04em}
+.profile-line p{margin:0;font-size:16.5px;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.profile-line .pnote{font-size:12.5px;color:var(--sub);font-weight:600}
+.profile-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.profile-links .btn{min-height:42px;padding:8px 15px;font-size:13.5px}
+/* 今日の出会い（終了画面） */
+.todaybox{display:grid;gap:12px}
+.todaybox .today-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.todaybox .today-stats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:10px 6px;text-align:center}
+.todaybox .today-stats b{display:block;font-size:24px;line-height:1.2}
+.todaybox .today-stats span{font-size:11.5px;color:var(--sub);font-weight:800}
+.today-theme{background:var(--blue-soft);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65}
+.today-theme b{color:var(--blue)}
+/* 比較の結論 */
+.cmpconcl{background:var(--paper);border:2px solid var(--ink);border-radius:18px;
+  padding:16px 18px;display:grid;gap:10px;margin-bottom:14px}
+.cmpconcl h3{margin:0;font-size:18px}
+.cmpconcl .winner{display:flex;gap:12px;align-items:flex-start}
+.cmpconcl .winner .nm{font-size:20px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.cmpconcl ul{margin:0;padding-left:1.25em;display:grid;gap:5px;font-size:14px;line-height:1.65}
+.cmpconcl .rank{display:flex;flex-wrap:wrap;gap:8px}
+.cmpconcl .rank>span{display:inline-flex;align-items:center;gap:7px;background:var(--bg);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;font-size:13px;font-weight:800}
+.cmpcard.winner{border:2px solid var(--ink);box-shadow:var(--shadow)}
+/* ── 非上場：ヘッダーカード・小カード・数字タイル ── */
+.nl-headcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:16px 18px;display:grid;gap:12px;margin:8px 0 10px}
+.nl-headtop{display:flex;gap:14px;align-items:flex-start}
+.nl-headmain{flex:1;min-width:0;display:grid;gap:5px}
+.nl-headmain h2{margin:0;line-height:1.3}
+.nl-what{margin:0;font-size:16.5px;font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.nl-headmeta{margin:0;color:var(--sub);font-size:13.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.nl-headlinks{display:flex;flex-wrap:wrap;gap:8px}
+.nl-headlinks .btn{min-height:42px;padding:8px 15px;font-size:13.5px}
+details.nl-fold{background:var(--amber-soft);border-radius:14px;padding:0 14px;margin:0 0 12px}
+details.nl-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+  min-height:46px;font-size:13.5px;font-weight:800;line-height:1.5;padding:6px 0}
+details.nl-fold>summary::-webkit-details-marker{display:none}
+details.nl-fold>summary::after{content:"▸ 詳しく";margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}
+details.nl-fold[open]>summary::after{content:"▾ 閉じる"}
+details.nl-fold .foldbody{display:grid;gap:8px;padding:2px 0 14px}
+details.nl-fold .notice{background:rgba(255,255,255,.65);margin:0}
+details.nl-fold.plain{background:var(--paper);border:1px solid var(--line)}
+.nl-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.nl-fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;display:grid;gap:2px;align-content:start;min-width:0}
+.nl-fact .fl{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--sub)}
+.nl-fact .fl svg{width:15px;height:15px;flex:none}
+.nl-fact .fv{font-size:15.5px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}
+.nl-fact .fs{font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.nl-numcard{margin:14px 0}
+.nl-numhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.nl-numhead h3{margin:0}
+.nl-numgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:640px){.nl-numgrid{grid-template-columns:repeat(3,1fr)}}
+.nl-num{background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:12px;display:grid;gap:2px;align-content:start;min-width:0}
+.nl-num .nl2{font-size:12px;font-weight:900;color:var(--sub)}
+.nl-num .nv{font-size:27px;font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.nl-num .nv small{font-size:13px;font-weight:800;color:var(--sub);margin-left:2px}
+.nl-num .nv.none{font-size:14px;color:var(--sub);font-weight:800;padding:7px 0}
+.nl-num .ns{font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.nl-nummeta{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6;overflow-wrap:anywhere}
+.mvv-text{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  font-size:20px;line-height:1.65;font-weight:600}
+.mvv-src{display:flex;gap:8px;align-items:baseline;min-width:0}.mvv-src a{flex:none;white-space:nowrap}
+.mvv-src .url{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nl-terms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nl-card .nl-cardhead{display:flex;gap:12px;align-items:flex-start}
+.nl-card .nl-cardmain{flex:1;min-width:0;display:grid;gap:5px}
+.nl-toolbar{display:grid;gap:8px;margin:12px 0 8px}
+.nl-toolbar input[type=search]{width:100%;border-radius:999px;padding:11px 18px}
+details.nl-filterfold{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin:0 0 10px}
+details.nl-filterfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+  min-height:50px;font-weight:900;font-size:15px}
+details.nl-filterfold>summary::-webkit-details-marker{display:none}
+details.nl-filterfold>summary::after{content:"▸ 開く";margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}
+details.nl-filterfold[open]>summary::after{content:"▾ 閉じる"}
+details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-weight:700;overflow-wrap:anywhere}
+.nl-filterbody{display:grid;gap:12px;padding:2px 0 16px}
+.nl-filterbody label{display:grid;gap:5px;font-size:13px;font-weight:800;color:var(--sub)}
+.nl-countrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:4px 0 10px}
+@media(max-width:640px){
+  .nl-fields{grid-template-columns:1fr 1fr}
+  .nl-headcard,.co-headcard{padding:14px 15px}
+  .nl-what,.profile-line p{font-size:15.5px}
+  .mvv-text{font-size:18.5px}
+  .todaybox .today-stats b{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -747,67 +863,14 @@ details.aboutfold[open]>summary::after{content:"▾ 閉じる"}
   <section id="v-nonlisted" hidden>
     <div id="nlListWrap">
       <h2>非上場一覧（12,976件）</h2>
-      <p class="lead">認定企業12,043件＋公表データ枠930件＋手動追加3件。ここは検索用に社名を表示します。年収は公表されていません。<a href="#about-nintei">詳しくは判定の基準</a></p>
-      <div class="notice"><b>公表データ枠は認定ではなく、質の保証でもありません。</b>認定は申請制で、ない会社が悪いわけではありません。</div>
-      <details class="card nl-about">
-        <summary>認定10種・公表データ・手動追加の意味</summary>
-        <div class="nl-certgrid">
-          <section>
-            <h3><span class="badge b-youth">ユースエール</span></h3>
-            <p>若者の採用・育成に積極的で、雇用管理が優良な中小企業（常時雇用する労働者が300人以下の事業主）を厚生労働大臣が認定する制度です。基準には、直近3事業年度の新卒者などの離職率20%以下（採用が3〜4人の場合は離職者1人以下）、前事業年度の正社員の月平均所定外労働時間20時間以下かつ月平均の法定時間外労働60時間以上の正社員ゼロ、有給休暇の取得率平均70%以上または平均取得日数10日以上、育児休業の条件などがあります。公式一覧に認定年の記載はないため、この画面でも認定年は出しません。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-bright">健康経営優良法人2026 ブライト500</span></h3>
-            <p>健康経営優良法人2026・中小規模法人部門に申請した法人のうち、上位500法人に付く区分です。健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式のブライト500は495件で、上場3,776社と一致した分を除いた489件をここに出しています。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-white">健康経営優良法人2026 ホワイト500</span></h3>
-            <p>健康経営優良法人2026・大規模法人部門に申請した法人のうち、上位500法人に付く区分です。ブライト500の大規模部門版で、健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式のホワイト500は501件で、上場3,776社と一致した分を除いた272件をここに出しています。大規模法人部門は規模の区分で、従業員数の公表値ではありません。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-large">健康経営優良法人2026 優良法人（大）</span></h3>
-            <p>健康経営優良法人2026・大規模法人部門で認定された法人のうち、ホワイト500を除く区分です。健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式は3,260件で、上場3,776社と一致した分などを除いた2,394件をここに出しています（うち12件はユースエールと重なるため、認定を統合して1件にしています）。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-eruboshi">えるぼし</span></h3>
-            <p>女性活躍推進法に基づき、女性の活躍に関する状況が優良な事業主を厚生労働大臣が認定する制度です。採用・継続就業・労働時間等の働き方・管理職比率・多様なキャリアコースの5項目で評価し、満たす項目数に応じて3段階あります。公式一覧は希望により掲載していない企業があります。認定を受けた年と、女性管理職比率・男女賃金差異の現在の数字は別物なので、現在の数字は面接で聞いてください。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-peruboshi">プラチナえるぼし</span></h3>
-            <p>えるぼし認定企業のうち、女性の活躍推進に関する取組の実施状況が特に優良な企業への認定です。5項目すべてをより高い基準で満たすことなどが要件です。えるぼしと同じく、現在の女性管理職比率や賃金差異そのものではありません。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-kurumin">くるみん</span></h3>
-            <p>次世代育成支援対策推進法に基づく「子育てサポート企業」の認定です。一般事業主行動計画の目標を達成し、男性の育児休業取得率など一定の基準を満たした企業が、申請により厚生労働大臣の認定を受けます。公式一覧には公表に了解を得た企業だけが載っています。育休の取りやすさは配属先で差が出るため、取得率と復帰後の働き方は面接で聞いてください。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-pkurumin">プラチナくるみん</span></h3>
-            <p>くるみん・トライくるみん認定企業のうち、より高い水準の取組を行った企業への特例認定です。子育て支援の取組への評価であり、給与・残業時間そのものの良さではありません。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-tkurumin">トライくるみん</span></h3>
-            <p>2022年4月に創設された、くるみん・プラチナくるみんと並ぶ「子育てサポート企業」の認定です。行動計画の目標達成と一定の基準を満たした企業が認定を受けます。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-anzen">安全衛生優良企業</span></h3>
-            <p>労働者の安全・健康確保の取組が高い水準にある企業を、厚生労働省が認定・公表する制度です（認定マークは「ホワイトマーク」）。過去3年間の重大な法令違反がないこと、残業と休日労働が各月45時間未満であることなどの必要項目と、健康保持増進・メンタルヘルス・過重労働防止・安全管理などの評価項目があります。認定期間は3年間です。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-public">公表データ</span></h3>
-            <p>厚生労働省「職場情報総合サイト しょくばらぼ」の届出数字です。新規追加の公表データ枠は、従業員100人以上で、残業・有給取得率・平均継続勤務年数・男女賃金差異の4項目中3項目以上を公表し、更新日時が2025年1月1日以降（2027年1月1日更新CSVで更新2年以内）の候補5,186件のうち、公表数字の基準（厳しい：残業10時間/月以下・有給取得率70%以上・男女賃金差異75%以上を、公表している項目全部で満たし、判定できる項目が2つ以上）を満たした930件です。既存の認定企業5,084件には、項目数によらず公表数字を追加し、基準を満たさなくても認定で残しています。認定ではなく、給料の良さを含む会社の質を保証するものでもありません（非上場は年収が公表されていないため、年収基準は入れていません）。しょくばらぼは各社の自己申告（届出）で、認定のような審査はありません。数字は各社の届出値そのままで、未公表の項目は「未公表」と出します。</p>
-          </section>
-          <section>
-            <h3><span class="badge b-manual">手動追加</span></h3>
-            <p>認定・公表データ枠の基準外として、会社公式サイトや公的データベースで確認できた数字を、出典と公表日を明記して個別に追加した枠です。現在はレバレジーズ株式会社（厚生労働省しょくばらぼ届出値、2026年6月25日更新。公表2項目のため公表データ枠の候補条件「4項目中3項目以上」には入りません）と、トヨタモビリティパーツ株式会社（公式公表PDF、2026年6月5日公表）と、株式会社Copia（公式採用ページの数字。しょくばらぼに届出がなく、認定記載も公式で確認できていません）の3件です。認定でも公表データ枠でもなく、質の保証でもありません。数字の対象範囲・時点は会社ごとに違うため、照合票で出典と公表日を必ず確認してください。</p>
-          </section>
-        </div>
-        <p class="nl-source">出典：厚生労働省「職場情報総合サイト しょくばらぼ」<a href="https://shokuba.mhlw.go.jp/" target="_blank" rel="noopener">しょくばらぼ</a>（2027年1月1日更新CSV）、厚生労働省「若者雇用促進総合サイト」<a href="https://wakamono-koyou-sokushin.mhlw.go.jp/search/service/ninteilist.action" target="_blank" rel="noopener">ユースエール認定企業一覧</a>と<a href="https://wakamono-koyou-sokushin.mhlw.go.jp/youth-yell/landing/faq01.html" target="_blank" rel="noopener">認定基準の説明</a>、健康経営優良法人認定事務局ポータル「ACTION！健康経営」<a href="https://kenko-keiei.jp/houjin_list/" target="_blank" rel="noopener">認定法人一覧</a>（健康経営優良法人2026・中小規模法人部門と大規模法人部門、2026年5月12日更新版Excel）と経済産業省の<a href="https://www.meti.go.jp/policy/mono_info_service/healthcare/kenkoukeiei_yuryouhouzin.html" target="_blank" rel="noopener">制度説明</a>、厚生労働省の<a href="https://www.mhlw.go.jp/content/11909000/001708405.xlsx" target="_blank" rel="noopener">えるぼし認定企業一覧</a>（2026年11月末現在）・<a href="https://www.mhlw.go.jp/content/11909000/001517450.xlsx" target="_blank" rel="noopener">プラチナえるぼし認定企業一覧</a>（同）・<a href="https://www.mhlw.go.jp/content/001723590.xlsx" target="_blank" rel="noopener">くるみん認定企業一覧</a>（2026年9月末時点）・<a href="https://www.mhlw.go.jp/content/001723328.xlsx" target="_blank" rel="noopener">プラチナくるみん認定企業一覧</a>（同）・<a href="https://www.mhlw.go.jp/content/001701452.xlsx" target="_blank" rel="noopener">トライくるみん認定企業一覧</a>（同）、厚生労働省「職場のあんぜんサイト」の<a href="https://anzeninfo.mhlw.go.jp/shindan/shindan_klist.html" target="_blank" rel="noopener">安全衛生優良企業 認定企業一覧</a>。いずれも2027年1月1日に取得しました。手動追加3件の出典は各社の照合票に明記しています（レバレジーズ株式会社はしょくばらぼ届出値2026年6月25日更新、トヨタモビリティパーツ株式会社は公式公表PDF2026年6月5日公表と会社概要）。</p>
-      </details>
-      <div class="card nl-filters" aria-label="非上場の絞り込み">
-        <label>社名で探す
-          <input type="search" id="nlQ" placeholder="社名・所在地・業種で探す" autocomplete="off">
-        </label>
-        <div class="nl-filterrow">
+      <p class="lead" style="margin-bottom:4px">認定12,043件＋公表データ930件＋手動追加3件。検索用に社名を表示します。年収は未公表です。<a href="#about-nintei">判定の基準</a></p>
+      <p class="note" style="margin:0"><b>公表データ枠は認定・質の保証ではありません。</b>認定は申請制で、ない会社が悪いわけではありません。</p>
+      <div class="nl-toolbar">
+        <input type="search" id="nlQ" placeholder="社名・所在地・業種で探す" aria-label="社名・所在地・業種で探す" autocomplete="off">
+      </div>
+      <details class="nl-filterfold" id="nlFilterFold">
+        <summary>絞り込み<span class="nl-filterstate" id="nlFilterState">全国・すべて</span></summary>
+        <div class="nl-filterbody">
           <label>都道府県
             <select id="nlPref"><option value="">全国（12,976件）</option></select>
           </label>
@@ -829,11 +892,66 @@ details.aboutfold[open]>summary::after{content:"▾ 閉じる"}
               <button type="button" data-nl-cert="manual" aria-pressed="false">手動追加（3件）</button>
             </div>
           </div>
+        <div class="notice"><b>公表データ枠は認定ではなく、質の保証でもありません。</b>認定は申請制で、ない会社が悪いわけではありません。</div>
+        <details class="card nl-about">
+          <summary>認定10種・公表データ・手動追加の意味</summary>
+          <div class="nl-certgrid">
+            <section>
+              <h3><span class="badge b-youth">ユースエール</span></h3>
+              <p>若者の採用・育成に積極的で、雇用管理が優良な中小企業（常時雇用する労働者が300人以下の事業主）を厚生労働大臣が認定する制度です。基準には、直近3事業年度の新卒者などの離職率20%以下（採用が3〜4人の場合は離職者1人以下）、前事業年度の正社員の月平均所定外労働時間20時間以下かつ月平均の法定時間外労働60時間以上の正社員ゼロ、有給休暇の取得率平均70%以上または平均取得日数10日以上、育児休業の条件などがあります。公式一覧に認定年の記載はないため、この画面でも認定年は出しません。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-bright">健康経営優良法人2026 ブライト500</span></h3>
+              <p>健康経営優良法人2026・中小規模法人部門に申請した法人のうち、上位500法人に付く区分です。健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式のブライト500は495件で、上場3,776社と一致した分を除いた489件をここに出しています。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-white">健康経営優良法人2026 ホワイト500</span></h3>
+              <p>健康経営優良法人2026・大規模法人部門に申請した法人のうち、上位500法人に付く区分です。ブライト500の大規模部門版で、健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式のホワイト500は501件で、上場3,776社と一致した分を除いた272件をここに出しています。大規模法人部門は規模の区分で、従業員数の公表値ではありません。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-large">健康経営優良法人2026 優良法人（大）</span></h3>
+              <p>健康経営優良法人2026・大規模法人部門で認定された法人のうち、ホワイト500を除く区分です。健康経営の取り組みへの評価であり、給与・残業時間・離職率そのものの良さではありません。認定期間は2026年3月9日〜2027年3月31日です。公式は3,260件で、上場3,776社と一致した分などを除いた2,394件をここに出しています（うち12件はユースエールと重なるため、認定を統合して1件にしています）。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-eruboshi">えるぼし</span></h3>
+              <p>女性活躍推進法に基づき、女性の活躍に関する状況が優良な事業主を厚生労働大臣が認定する制度です。採用・継続就業・労働時間等の働き方・管理職比率・多様なキャリアコースの5項目で評価し、満たす項目数に応じて3段階あります。公式一覧は希望により掲載していない企業があります。認定を受けた年と、女性管理職比率・男女賃金差異の現在の数字は別物なので、現在の数字は面接で聞いてください。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-peruboshi">プラチナえるぼし</span></h3>
+              <p>えるぼし認定企業のうち、女性の活躍推進に関する取組の実施状況が特に優良な企業への認定です。5項目すべてをより高い基準で満たすことなどが要件です。えるぼしと同じく、現在の女性管理職比率や賃金差異そのものではありません。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-kurumin">くるみん</span></h3>
+              <p>次世代育成支援対策推進法に基づく「子育てサポート企業」の認定です。一般事業主行動計画の目標を達成し、男性の育児休業取得率など一定の基準を満たした企業が、申請により厚生労働大臣の認定を受けます。公式一覧には公表に了解を得た企業だけが載っています。育休の取りやすさは配属先で差が出るため、取得率と復帰後の働き方は面接で聞いてください。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-pkurumin">プラチナくるみん</span></h3>
+              <p>くるみん・トライくるみん認定企業のうち、より高い水準の取組を行った企業への特例認定です。子育て支援の取組への評価であり、給与・残業時間そのものの良さではありません。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-tkurumin">トライくるみん</span></h3>
+              <p>2022年4月に創設された、くるみん・プラチナくるみんと並ぶ「子育てサポート企業」の認定です。行動計画の目標達成と一定の基準を満たした企業が認定を受けます。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-anzen">安全衛生優良企業</span></h3>
+              <p>労働者の安全・健康確保の取組が高い水準にある企業を、厚生労働省が認定・公表する制度です（認定マークは「ホワイトマーク」）。過去3年間の重大な法令違反がないこと、残業と休日労働が各月45時間未満であることなどの必要項目と、健康保持増進・メンタルヘルス・過重労働防止・安全管理などの評価項目があります。認定期間は3年間です。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-public">公表データ</span></h3>
+              <p>厚生労働省「職場情報総合サイト しょくばらぼ」の届出数字です。新規追加の公表データ枠は、従業員100人以上で、残業・有給取得率・平均継続勤務年数・男女賃金差異の4項目中3項目以上を公表し、更新日時が2025年1月1日以降（2027年1月1日更新CSVで更新2年以内）の候補5,186件のうち、公表数字の基準（厳しい：残業10時間/月以下・有給取得率70%以上・男女賃金差異75%以上を、公表している項目全部で満たし、判定できる項目が2つ以上）を満たした930件です。既存の認定企業5,084件には、項目数によらず公表数字を追加し、基準を満たさなくても認定で残しています。認定ではなく、給料の良さを含む会社の質を保証するものでもありません（非上場は年収が公表されていないため、年収基準は入れていません）。しょくばらぼは各社の自己申告（届出）で、認定のような審査はありません。数字は各社の届出値そのままで、未公表の項目は「未公表」と出します。</p>
+            </section>
+            <section>
+              <h3><span class="badge b-manual">手動追加</span></h3>
+              <p>認定・公表データ枠の基準外として、会社公式サイトや公的データベースで確認できた数字を、出典と公表日を明記して個別に追加した枠です。現在はレバレジーズ株式会社（厚生労働省しょくばらぼ届出値、2026年6月25日更新。公表2項目のため公表データ枠の候補条件「4項目中3項目以上」には入りません）と、トヨタモビリティパーツ株式会社（公式公表PDF、2026年6月5日公表）と、株式会社Copia（公式採用ページの数字。しょくばらぼに届出がなく、認定記載も公式で確認できていません）の3件です。認定でも公表データ枠でもなく、質の保証でもありません。数字の対象範囲・時点は会社ごとに違うため、照合票で出典と公表日を必ず確認してください。</p>
+            </section>
+          </div>
+          <p class="nl-source">出典：厚生労働省「職場情報総合サイト しょくばらぼ」<a href="https://shokuba.mhlw.go.jp/" target="_blank" rel="noopener">しょくばらぼ</a>（2027年1月1日更新CSV）、厚生労働省「若者雇用促進総合サイト」<a href="https://wakamono-koyou-sokushin.mhlw.go.jp/search/service/ninteilist.action" target="_blank" rel="noopener">ユースエール認定企業一覧</a>と<a href="https://wakamono-koyou-sokushin.mhlw.go.jp/youth-yell/landing/faq01.html" target="_blank" rel="noopener">認定基準の説明</a>、健康経営優良法人認定事務局ポータル「ACTION！健康経営」<a href="https://kenko-keiei.jp/houjin_list/" target="_blank" rel="noopener">認定法人一覧</a>（健康経営優良法人2026・中小規模法人部門と大規模法人部門、2026年5月12日更新版Excel）と経済産業省の<a href="https://www.meti.go.jp/policy/mono_info_service/healthcare/kenkoukeiei_yuryouhouzin.html" target="_blank" rel="noopener">制度説明</a>、厚生労働省の<a href="https://www.mhlw.go.jp/content/11909000/001708405.xlsx" target="_blank" rel="noopener">えるぼし認定企業一覧</a>（2026年11月末現在）・<a href="https://www.mhlw.go.jp/content/11909000/001517450.xlsx" target="_blank" rel="noopener">プラチナえるぼし認定企業一覧</a>（同）・<a href="https://www.mhlw.go.jp/content/001723590.xlsx" target="_blank" rel="noopener">くるみん認定企業一覧</a>（2026年9月末時点）・<a href="https://www.mhlw.go.jp/content/001723328.xlsx" target="_blank" rel="noopener">プラチナくるみん認定企業一覧</a>（同）・<a href="https://www.mhlw.go.jp/content/001701452.xlsx" target="_blank" rel="noopener">トライくるみん認定企業一覧</a>（同）、厚生労働省「職場のあんぜんサイト」の<a href="https://anzeninfo.mhlw.go.jp/shindan/shindan_klist.html" target="_blank" rel="noopener">安全衛生優良企業 認定企業一覧</a>。いずれも2027年1月1日に取得しました。手動追加3件の出典は各社の照合票に明記しています（レバレジーズ株式会社はしょくばらぼ届出値2026年6月25日更新、トヨタモビリティパーツ株式会社は公式公表PDF2026年6月5日公表と会社概要）。</p>
+        </details>
         </div>
-        <div class="row" style="justify-content:space-between">
-          <p class="nl-count" id="nlCount" aria-live="polite">読み込んでいます…</p>
-          <button type="button" class="linkbtn" id="nlClear">絞り込みを消す</button>
-        </div>
+      </details>
+      <div class="nl-countrow">
+        <p class="nl-count" id="nlCount" aria-live="polite">読み込んでいます…</p>
+        <button type="button" class="linkbtn" id="nlClear" hidden>絞り込みを消す</button>
       </div>
       <div id="nlResults" class="nl-list"></div>
       <div class="nl-more"><button type="button" id="nlMore" hidden>さらに50件見る</button></div>
@@ -991,6 +1109,7 @@ details.aboutfold[open]>summary::after{content:"▾ 閉じる"}
         <tr><th>判定の根拠</th><td>なし</td><td>なぜの証拠2つ以上・再利用なし・出典と中央値との差を表示。待遇では判定しない</td></tr>
       </table></div>
       <p class="note" style="margin:0">速さは操作で、深さは照合で。入口で条件を見せないことが、このサイトの軸です。</p>
+      <p style="margin:0;font-size:14.5px"><b>会社マークと「何をしてる会社か」</b>：開示後の照合票・比較・エントリー一覧・非上場一覧に出る印は、実ロゴではなく、社名の頭文字＋業種アイコン＋社名ハッシュで決まる色で生成した「ロゴ風の印」です（同じ会社では常に同じ印。入口カードと未開示の会社には、社名が推測できてしまうため出しません）。「何をしてる会社か」は収録データの業種・所在地・従業員数だけから組み立て、事業内容を推測で書きません。公式サイトのボタンは収録済みURLがある会社だけに出し、ない会社は「会社名 新卒採用」の検索であることを明示します。比較の結論は、選んだ条件・言葉のテーマで一番合う会社を数字の理由付きで挙げるもので、重視ポイントが未選択なら結論を出しません。開示がない項目は不利にしません。</p>
       <h3>軸の変更と、まだ足せていないこと</h3>
       <p style="margin:0;font-size:14.5px">目指すのは、<b>共感した「なぜ」が本物か、証拠で確かめて、行きたい理由と面接で聞くことに変換できる</b>ことです。ミッション・ビジョンは株主・世間向けに公言された「なぜ」で、信じる対象ではなく公言した約束として裏を取る対象です。共感は入口として残し、検証だけの粗探しにはしません。証拠は待遇と、なぜの2層に分け、ズレは落とす理由ではなく聞く理由にします。研究開発費・設備投資・男女賃金差異は、2026年12月31日にEDINETの有価証券報告書から全社分を抽出して「払った犠牲」の証拠として入れました。研究開発費の開示がない会社を不利にしないことが、入れる条件でした。</p>
       <p style="margin:0;font-size:14.5px">就活は毎日ではなく、締切と面接で動きます。だから2では、毎日開かせる仕掛けではなく、<b>予定に合わせて戻ってくる理由</b>を足しました。締切・面接日からの逆算、カレンダー登録（.ics）、面接で聞いた答えの記録、ホーム画面への追加案内です。日付は自分で入れたものだけを使い、未入力は空のままです。締切日を推測して入れることはしません。</p>
@@ -4449,6 +4568,278 @@ function searchLink(c){
   return `https://www.google.com/search?q=${q}`;
 }
 
+/* ── 会社マークと「何をしてる会社か」 ──
+   実ロゴ画像は権利と取得の確実性のため使わない。社名の頭文字＋業種アイコン＋
+   社名ハッシュで決まる色の「ロゴ風の印」を生成する。同じ会社では常に同じ印になる。
+   入口カード（社名を伏せている段階）と未開示の残した会社には出さない。
+   「何をしてるか」は既存データの業種・所在地・従業員数だけから組み立て、
+   事業内容を推測で書かない。公式リンクは収録済みURLだけを使い、推測で作らない。 */
+const MARK_COLORS=['#173a5e','#b4232a','#0f766e','#4338ca','#7e2a5a','#8a4b12',
+  '#276738','#3f4a5a','#96690a','#0e7490','#9d2c4a','#556b2f'];
+function markHash(name){
+  const s=String(name||'').normalize('NFKC').replace(/[\s　]+/g,'');
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+const MARK_LEGAL=['社会医療法人社団','社会医療法人財団','社会医療法人','特定医療法人社団',
+  '特定医療法人財団','特定医療法人','医療法人社団','医療法人財団','医療法人','社会福祉法人',
+  '公益社団法人','公益財団法人','一般社団法人','一般財団法人','特定非営利活動法人',
+  '国立研究開発法人','地方独立行政法人','独立行政法人','国立大学法人','公立大学法人',
+  '学校法人','宗教法人','弁護士法人','弁理士法人','税理士法人','司法書士法人',
+  '行政書士法人','社会保険労務士法人','有限責任監査法人','監査法人','有限責任事業組合',
+  '農業協同組合連合会','生活協同組合連合会','農業協同組合中央会','国民健康保険組合',
+  '健康保険組合','生活協同組合','農業協同組合','漁業協同組合','事業協同組合','企業組合',
+  '森林組合','協同組合','協業組合','信用金庫','労働金庫','信用組合','相互会社',
+  '商工会議所','商工会連合会','商工会','土地改良区','共済組合','株式会社','有限会社',
+  '合同会社','合名会社','合資会社','(株)','(有)','(医)'];
+function markInitial(name){
+  let s=String(name||'').normalize('NFKC').replace(/[\s　]+/g,'');
+  let changed=true;
+  while(changed&&s.length>1){
+    changed=false;
+    for(const f of MARK_LEGAL){
+      if(s.length>f.length&&s.startsWith(f)){s=s.slice(f.length);changed=true;break}
+      if(s.length>f.length&&s.endsWith(f)){s=s.slice(0,-f.length);changed=true;break}
+    }
+  }
+  s=s.replace(/^[・･\-ー]+/,'');
+  const ch=[...s][0]||'？';
+  return /[a-z]/.test(ch)?ch.toUpperCase():ch;
+}
+const MARK_ICONS={
+  leaf:'<path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15"/><path d="M5 19c3-6 7-9 11-11"/>',
+  heart:'<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.8c0 5.7-8 10.7-8 10.7Z"/>',
+  building:'<path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M15 9h3a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 7h3M8 11h3M8 15h3"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  factory:'<path d="M3 21V10l6 4v-4l6 4V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v16"/><path d="M2 21h20"/>',
+  flask:'<path d="M10 3h4M11 3v5.5L6.2 18a2 2 0 0 0 1.8 3h8a2 2 0 0 0 1.8-3L13 8.5V3"/><path d="M8.5 14h7"/>',
+  food:'<path d="M7 3v7M4.5 3v3.5a2.5 2.5 0 0 0 5 0V3M7 10v11"/><path d="M17 3c-1.8 1.2-2.6 3.4-2.6 5.6 0 2 .9 3.4 2.6 3.4v9"/>',
+  bolt:'<path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5Z"/>',
+  landmark:'<path d="m12 3 9 6H3Z"/><path d="M5 21h14M6.5 12v6M10.2 12v6M13.8 12v6M17.5 12v6"/>',
+  bag:'<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  truck:'<path d="M2.5 6h11v11h-11Z"/><path d="M13.5 10h4l3.5 3.5V17h-7.5"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.4c1.7.7 2.8 2.2 3.2 4.6"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  briefcase:'<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/>',
+  pin:'<path d="M12 21.5S5 16 5 10.5a7 7 0 0 1 14 0C19 16 12 21.5 12 21.5Z"/><circle cx="12" cy="10.5" r="2.6"/>',
+  award:'<circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.8-2 7.2 5.2-3 5.2 3-2-7.2"/>',
+  id:'<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/>'
+};
+function industryIconKey(industry){
+  const t=String(industry||'');
+  if(/医薬|化学/.test(t))return'flask';
+  if(/医療|福祉|保健/.test(t))return'heart';
+  if(/食料|飲食|接客娯楽/.test(t))return'food';
+  if(/農業|林業|水産|農林/.test(t))return'leaf';
+  if(/情報|通信/.test(t))return'code';
+  if(/電気機器|精密機器/.test(t))return'chip';
+  if(/電気・ガス|電気ガス/.test(t))return'bolt';
+  if(/銀行|金融|保険|証券/.test(t))return'landmark';
+  if(/建設|不動産/.test(t))return'building';
+  if(/小売|卸売|商業/.test(t))return'bag';
+  if(/運輸|陸運|海運|空運|倉庫/.test(t))return'truck';
+  if(/教育|学術/.test(t))return'book';
+  if(/製造|機械|金属|鉄鋼|非鉄|繊維|パルプ|ゴム|ガラス|石油|鉱業|輸送用|その他製品/.test(t))return'factory';
+  if(/地方公共団体|公法人|社団|財団|商工会/.test(t))return'landmark';
+  if(/専門|技術|士業/.test(t))return'briefcase';
+  if(/サービス|生活関連|娯楽/.test(t))return'users';
+  return'building';
+}
+function iconSVG(key){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MARK_ICONS[key]||MARK_ICONS.building}</svg>`;
+}
+function companyMarkHTML(name,industry,size){
+  const bg=MARK_COLORS[markHash(name)%MARK_COLORS.length];
+  return `<span class="comark${size?' '+size:''}" style="--mark-bg:${bg}" aria-hidden="true"><span class="mark-glyph">${esc(markInitial(name))}</span><span class="mark-ico">${iconSVG(industryIconKey(industry))}</span></span>`;
+}
+const cleanIndustry=t=>String(t||'').replace(/\s*\n\s*/g,'').replace('（他に分類されないもの）','').trim();
+/* 上場：「何をしてるか」は業種＋従業員数（＋平均年齢）だけ。所在地・事業内容は未収録 */
+function listedWhatLine(c,det){
+  const emp=det&&det.emp!=null?`従業員${Math.round(det.emp).toLocaleString()}名`:'従業員数は未収録';
+  const age=det&&det.age!=null?`・平均年齢${(+det.age).toFixed(1)}歳`:'';
+  return `${cleanIndustry(c.i)}の上場会社です。${emp}${age}。`;
+}
+function listedProfileHTML(c,det){
+  return `<div class="profile-line">
+    <span class="plabel">何をしてる会社か</span>
+    <p>${esc(listedWhatLine(c,det))}</p>
+    <span class="pnote">収録データにある業種と規模だけから書いています。詳しい事業内容は未収録のため、推測では書きません。</span>
+    <div class="profile-links"><a class="btn" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索 ↗</a></div>
+    <span class="pnote">公式URLは未収録のため、「${esc(c.n)} 新卒採用」の検索を開きます（公式ページそのものではありません）。</span>
+  </div>`;
+}
+/* 非上場：業種＋所在地＋従業員数だけ。公式サイトURLが収録済みの会社だけボタンを出す */
+function nlWhatLine(c){
+  const ind=cleanIndustry(c.industry),loc=nlLocation(c);
+  const who=c.legal&&!c.legal.company?'法人':'会社';
+  if(ind)return `${loc}の${ind}の${who}です。`;
+  return `${loc}の${who}です。業種は公式一覧に項目がなく未公表です。`;
+}
+function nlHeadMeta(c){
+  return c.pub&&c.pub.emp!=null?`従業員${c.pub.emp.toLocaleString()}人`:'従業員数は未公表';
+}
+function nlProfileLinksHTML(c){
+  const links=[];
+  const mvv=typeof nlMvv==='function'?nlMvv(c):null;
+  if(mvv&&mvv.off)links.push(`<a class="btn pri" href="${esc(mvv.off)}" target="_blank" rel="noopener">公式サイト ↗</a>`);
+  if(c.manual&&c.manualInfo){
+    for(const l of c.manualInfo.links){
+      if(mvv&&mvv.off===l.url)continue;
+      const short=l.label.replace('（職場情報総合サイト）','').replace(/（\d{4}年\d{1,2}月\d{1,2}日公表）/,'').replace('（従業員数）','');
+      links.push(`<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(short)} ↗</a>`);
+    }
+  }
+  links.push(`<a class="btn" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索 ↗</a>`);
+  return `<div class="nl-headlinks">${links.join('')}</div>`;
+}
+
+/* ── 今日の出会い（7社見終わった終了画面） ──
+   残した会社はまだ社名未開示なので、社名も会社マークも出さない。
+   テーマ傾向は残した会社の言葉から数え、材料がなければ正直にそう出す。 */
+function sessionThemeCounts(ids){
+  const cnt={};
+  for(const e of ids){
+    const nl=NL_BY[e];
+    if(nl){
+      if(!nlHasWords(nl))continue;
+      const text=nlWordItems(nl).map(w=>w.label+' '+w.text).join(' ');
+      for(const t of THEME_ORDER)if(NL_WORD_THEME_RE[t]&&NL_WORD_THEME_RE[t].test(text))cnt[t]=(cnt[t]||0)+1;
+    }else{
+      const c=BY[e];if(!c)continue;
+      for(const t of themesOf(c))cnt[t]=(cnt[t]||0)+1;
+    }
+  }
+  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]||THEME_ORDER.indexOf(a[0])-THEME_ORDER.indexOf(b[0]));
+}
+function todaySummaryHTML(seenN){
+  const keptIds=flowHist.filter(h=>h.type==='keep').map(h=>h.e);
+  const nlN=queue.slice(0,seenN).filter(e=>NL_BY[e]).length;
+  const themes=sessionThemeCounts(keptIds);
+  let themeHTML;
+  if(!keptIds.length){
+    themeHTML=`<div class="today-theme">今回は残した会社がありませんでした。言葉のテーマの傾向は、残した会社から出すため、今回は出せません。</div>`;
+  }else if(!themes.length){
+    themeHTML=`<div class="today-theme">残した会社の言葉のテーマは、収録データでは確かめられませんでした（言葉が未収録の会社など）。傾向は推測で出しません。</div>`;
+  }else{
+    const top=themes.slice(0,2).map(([t,n])=>`<b>「${TH[t]}」</b>${n}社`).join('・');
+    themeHTML=`<div class="today-theme">残した会社の言葉のテーマは ${top}。${keptIds.length===1?'1社だけなので傾向とは言い切れませんが、次に見る7社でも同じテーマに惹かれるか確かめてください。':'自分が何に惹かれているかの手がかりです。'}</div>`;
+  }
+  return `<div class="donebox todaybox">
+    <h3>今日の出会い</h3>
+    <div class="today-stats">
+      <div><b>${seenN}社</b><span>見た会社</span></div>
+      <div><b>${keptIds.length}社</b><span>残した会社</span></div>
+      <div><b>非上場${nlN}・上場${seenN-nlN}</b><span>見た内訳</span></div>
+    </div>
+    ${themeHTML}
+    ${sessionNote?`<p class="screenote" style="margin:0">${esc(sessionNote)} <a href="#about-gessen">詳しくは判定の基準</a></p>`:''}
+    <p class="note" style="margin:0">${keptIds.length
+      ?'次にやること：下の「残した会社」で社名を開示して、照合票で数字を確かめてください。一行メモは任意です。'
+      :'次にやること：もう7社見るか、絞り方・重視するものを変えてみてください。'}</p>
+    <div class="row">
+      ${keptIds.length?'<button type="button" class="red" data-act="kept">開示して照合票を見る</button>':''}
+      <button type="button" class="${keptIds.length?'':'red'}" data-act="start">もう7社見る</button>
+      <button type="button" data-act="intro">絞り方・重視するものを変える</button>
+    </div>
+  </div>`;
+}
+
+/* ── 比較の結論 ──
+   選んだ条件（数字）とテーマ（言葉）で一番合う会社を1社挙げ、理由を数字で示す。
+   開示なしは不利にせず、材料がなければ結論を出さない。同点は同点と出す。 */
+function compareEvidenceLines(c){
+  const lines=[];
+  for(const pid of activePriorities()){
+    if(pid==='scale'){
+      const f=empFact(c);
+      lines.push(f?`会社の規模感（${myScaleDir==='big'?'大きめ':'小さめ'}希望）：従業員${fmtEmp(f.v)}（同業中央値 ${f.med!=null?fmtEmp(f.med):'―'}・${posTxt(f.p)}）`
+        :'会社の規模感：従業員数の開示がありません（分からない、という意味です）');
+      continue;
+    }
+    const pr=PRIORITIES[pid],parts=[];
+    for(const k of pr.metrics){
+      const f=factOf(c,k);
+      parts.push(f?`${ITEMS[k][0]} ${fmt(k,f.v)}（同業中央値 ${fmt(k,f.med)}・${posTxt(f.p)}）`
+        :`${ITEMS[k][0]}は開示なし`);
+    }
+    if(pr.kenko)parts.push(KENKO2026[c.e]?'健康経営優良法人2026に認定':'健康経営の認定バッジなし（申請制のため不利材料ではありません）');
+    lines.push(`${pr.label}：${parts.join('・')}`);
+  }
+  for(const t of myThemes){
+    const has=themesOf(c).includes(t);
+    if(!has){lines.push(`言葉のテーマ「${TH[t]}」：このテーマの言葉は確認できませんでした`);continue}
+    const w=(WORDS_BY[c.e]||[]).find(x=>(x.th||[]).includes(t));
+    const vd=verdict(c,t);
+    lines.push(`言葉のテーマ「${TH[t]}」：${w?'「'+cut(w.text,46)+'」':'言葉あり'}${vd.judgeable?'（判定：'+V[vd.v][0]+'）':'（数字では判定しません）'}`);
+  }
+  return lines;
+}
+function compareConclusion(ids){
+  if(ids.length<2){
+    return{html:`<div class="cmpconcl"><h3>結論</h3>
+      <p style="margin:0">比較する会社が${ids.length}社だけなので、結論は出せません。エントリー状況や照合票から、もう1社「比較に入れる」と並べて結論が出ます。</p></div>`,
+      winnerIds:[],rankIds:ids};
+  }
+  if(!myPriorities.length&&!myThemes.length){
+    return{html:`<div class="cmpconcl"><h3>結論はまだ出せません</h3>
+      <p style="margin:0"><b>重視ポイントを選ぶと結論が出ます。</b>入口で条件（給料・休みなど）と言葉のテーマを合わせて最大3つ選ぶと、その基準で一番合う会社を数字の理由付きで挙げます。</p>
+      <div class="row"><a class="btn pri" href="#home">重視ポイントを選ぶ</a></div></div>`,
+      winnerIds:[],rankIds:ids};
+  }
+  if(myPriorities.length&&!activePriorities().length&&!myThemes.length){
+    return{html:`<div class="cmpconcl"><h3>結論はまだ出せません</h3>
+      <p style="margin:0"><b>会社の規模感は、方向（大きめ／小さめ）を選ぶと結論が出ます。</b>方向が未選択の間は、規模で優劣を付けません。</p>
+      <div class="row"><a class="btn pri" href="#home">方向を選ぶ</a></div></div>`,
+      winnerIds:[],rankIds:ids};
+  }
+  const scored=ids.map(e=>{
+    const c=BY[e];
+    let score=0,hasData=false;
+    for(const pid of activePriorities()){
+      const r=priorityScore(c,pid);
+      score+=r.score;if(r.has)hasData=true;
+    }
+    for(const t of myThemes){
+      if(themesOf(c).includes(t)){
+        hasData=true;score+=0.5;
+        const vd=verdict(c,t);
+        if(vd.judgeable)score+=(vd.v==='ok'||vd.v==='avg')?0.25:-0.25;
+      }
+    }
+    return{e,c,score,hasData};
+  }).sort((a,b)=>b.score-a.score);
+  if(!scored.some(x=>x.hasData)){
+    return{html:`<div class="cmpconcl"><h3>結論は出せません</h3>
+      <p style="margin:0">選んだ${esc(focusLabel())}を確かめる数字・言葉が、どの会社にも収録されていません。開示がないことは悪い意味ではないため、順位は付けず、面接で直接聞いてください。</p></div>`,
+      winnerIds:[],rankIds:ids};
+  }
+  const top=scored[0];
+  const winners=scored.filter(x=>Math.abs(x.score-top.score)<0.01&&x.hasData);
+  const rankHTML=`<div class="rank">${scored.map((x,i)=>
+    `<span>${companyMarkHTML(x.c.n,x.c.i,'sm')}${i+1}位 ${esc(x.c.n)}${x.hasData?'':'（材料少なめ）'}</span>`).join('')}</div>`;
+  const caveat=`<p class="note" style="margin:0">開示がない項目は不利にしていません。条件の数字は同業の真ん中との比較で、直接測れないものは代理指標です。結論は「選んだ基準で一番合う」という意味で、会社の格付けではありません。</p>`;
+  if(winners.length>1){
+    return{html:`<div class="cmpconcl"><h3>結論：${winners.length}社が並んでいます</h3>
+      <p style="margin:0">選んだ${esc(focusLabel())}では、${winners.map(x=>`<b>${esc(x.c.n)}</b>`).join('と')}が同点です。無理に1社に絞らず、理由の数字を見比べてください。</p>
+      ${winners.map(x=>`<div><div class="winner">${companyMarkHTML(x.c.n,x.c.i)}<div><div class="nm">${esc(x.c.n)}</div>
+        <div class="note">${esc(cleanIndustry(x.c.i))}・証券コード ${esc(x.c.s)}</div></div></div>
+        <ul>${compareEvidenceLines(x.c).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}
+      ${rankHTML}${caveat}</div>`,
+      winnerIds:winners.map(x=>x.e),rankIds:scored.map(x=>x.e)};
+  }
+  const w=top;
+  return{html:`<div class="cmpconcl"><h3>結論：選んだ基準で一番合うのはこの会社です</h3>
+    <div class="winner">${companyMarkHTML(w.c.n,w.c.i,'lg')}
+      <div><div class="nm">${esc(w.c.n)}</div>
+      <div class="note">${esc(cleanIndustry(w.c.i))}・証券コード ${esc(w.c.s)}／基準：${esc(focusLabel())}</div></div>
+    </div>
+    <ul>${compareEvidenceLines(w.c).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+    ${rankHTML}${caveat}</div>`,
+    winnerIds:[w.e],rankIds:scored.map(x=>x.e)};
+}
+
 /* ── なぜから選ぶ（入口）：上場・非上場を1つの母集団として7社 ──
    入口で出すのは社名を伏せた言葉セットだけ。社名・年収・業種・判定は出さない。
    条件の確認は、会社を残して社名を開示した後の照合票で行う。 */
@@ -4784,7 +5175,7 @@ function startSession(){
 }
 function finishSession(early){
   finishedEarly=!!early;phase='done';renderHome();
-  const kb=$('keptBox');if(kb)kb.scrollIntoView({behavior:'smooth',block:'start'});
+  const hs=$('homeStage');if(hs)hs.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function totalCompanies(){return LIST.length||3776}
 let heroNoteUsual=null;
@@ -4841,17 +5232,7 @@ function renderHome(){
   }
   if(phase==='done'){
     const seenN=finishedEarly?qIdx:queue.length;
-    el.innerHTML=`<div class="donebox">
-      <h3>${seenN}社見て、${keptSession}社残しました。</h3>
-      ${sessionNote?`<p class="screenote" style="margin:0">${esc(sessionNote)} <a href="#about-gessen">詳しくは判定の基準</a></p>`:''}
-      <p class="note" style="margin:0">${keptSession
-        ?'残した会社はまだ社名を伏せたまま下に並んでいます。自分の何と重なったか一行書くと（任意）、行きたい理由の下書きに入ります。書かなくても社名を見られます。'
-        :'今回は残した会社がありませんでした。別の7社を見てみてください。'}</p>
-      <div class="row">
-        <button type="button" class="red" data-act="start">もう7社見る</button>
-        <button type="button" data-act="intro">絞り方・重視するものを変える</button>
-      </div>
-    </div>`;
+    el.innerHTML=todaySummaryHTML(seenN);
     return;
   }
   /* session */
@@ -4958,7 +5339,8 @@ $('homeStage').addEventListener('click',ev=>{
   else if(act==='keep')flowKeep();
   else if(act==='next')flowAdvance('next');
   else if(act==='back')flowBack();
-  else if(act==='finish')finishSession(true);
+    else if(act==='finish')finishSession(true);
+    else if(act==='kept'){const kb=$('keptBox');if(kb)kb.scrollIntoView({behavior:'smooth',block:'start'})}
   else if(act==='continue'){proposalShown=false;renderHome()}
   else if(act==='more'){moreOpen=true;renderHome()}
   else if(act==='less'){moreOpen=false;renderHome()}
@@ -4982,10 +5364,11 @@ function renderKept(){
         let co='';
         if(st.revealed){
           co=`<div class="co">
-            <div class="head" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
-              <div><div class="nm">${esc(nl.n)}</div>
-              <div class="note">非上場・${esc(nlLocation(nl))}${nl.industry?'・'+esc(nl.industry):''}</div></div>
-              <div class="chips">${nlBadges(nl)}${nlLegalBadge(nl)}</div>
+            <div class="co-row">${companyMarkHTML(nl.n,nl.industry)}
+              <div class="co-main"><div class="nm">${esc(nl.n)}</div>
+              <div class="note">${esc(nlWhatLine(nl))}</div>
+              <div class="note">非上場・${esc(nlHeadMeta(nl))}</div>
+              <div class="chips" style="margin-top:6px">${nlBadges(nl)}${nlLegalBadge(nl)}</div></div>
             </div>
             <p class="note" style="margin:0">${nl.outOfPool?nlOutOfPoolLine(nl)+'年収は公表されていません。公表数字は薄い照合票で確かめてください。':nl.manual?'年収は公表されていませんが、手動追加の出典付き数字（残業・有給取得率・勤続・男女賃金差異など、公表分）を薄い照合票で確かめてください。手動追加は基準外の個別追加で、質の保証ではありません。':nl.pub?'年収は公表されていませんが、しょくばらぼの公表数字（残業・有給取得率・勤続・男女賃金差異など、公表分）を薄い照合票で確かめてください。公表データ枠は給料の良さを含む質の保証ではありません。':'年収・勤続などの数字は公表されていないため、認定と公表情報だけの薄い照合票で確かめてください。'}</p>
             <div class="row">
@@ -5022,8 +5405,10 @@ function renderKept(){
         const sm=summary(c);
         co=`<div class="co">
           <div class="head" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start">
-            <div><div class="nm">${esc(c.n)}</div>
-            <div class="note">${esc(c.i)}・証券コード ${esc(c.s)}</div></div>
+            <div class="co-row">${companyMarkHTML(c.n,c.i)}
+              <div class="co-main"><div class="nm">${esc(c.n)}</div>
+              <div class="note">${esc(cleanIndustry(c.i))}の上場会社・証券コード ${esc(c.s)}</div></div>
+            </div>
             <div class="verdict-line">
               ${kenkoBadge(c)?`<span class="badge ${kenkoBadge(c).cls==='g-white500'?'b-white':'b-large'}">${esc(kenkoBadge(c).label)}</span>`:''}
               ${sm.ok?`<span class="badge b-ok">矛盾しない ${sm.ok}</span>`:''}
@@ -5296,13 +5681,14 @@ function renderSaved(){
     const ans=answers[e];
     return `<div class="saved-item">
       <div class="head">
-        <div><div class="nm">${esc(c.n)}</div>
-        <div class="note">${esc(c.i)}・証券コード ${esc(c.s)}${c.m&&c.m.salary!=null?'・平均年収 '+fmt('salary',c.m.salary):''}</div>
+        <div class="co-row">${companyMarkHTML(c.n,c.i)}
+        <div class="co-main"><div class="nm">${esc(c.n)}</div>
+        <div class="note">${esc(cleanIndustry(c.i))}の上場会社・証券コード ${esc(c.s)}${c.m&&c.m.salary!=null?'・平均年収 '+fmt('salary',c.m.salary):''}</div>
         <div class="verdict-line" style="margin-top:6px">
           ${s.ok?`<span class="badge b-ok">矛盾しない ${s.ok}</span>`:''}
           ${s.gap?`<span class="badge b-gap">説明が要るズレ ${s.gap}</span>`:''}
           ${s.weak?`<span class="badge b-none">根拠不足</span>`:''}
-        </div></div>
+        </div></div></div>
         <button class="status st-${st.stage}" data-stage="${e}" title="タップで次のステータスへ">${STAGES[st.stage]} ›</button>
       </div>
       <div class="dategrid">
@@ -6291,10 +6677,13 @@ async function renderCo(e){
   const draft=buildDraft(c,words,rb);
 
   el.innerHTML=`
-    <div class="row" style="justify-content:space-between">
-      <div><h2 style="font-size:26px">${esc(c.n)}</h2>
-      <p class="note" style="margin:0">${esc(c.i)}・証券コード ${esc(c.s)}</p></div>
-      <button id="coSave" class="${isSaved?'':'red'}">${isSaved?'✓ エントリー状況に入っています（外す）':'エントリー状況に入れる'}</button>
+    <div class="co-headcard">
+      <div class="co-headtop">${companyMarkHTML(c.n,c.i,'lg')}
+        <div class="co-main"><h2 style="font-size:26px">${esc(c.n)}</h2>
+        <p class="note" style="margin:0">${esc(cleanIndustry(c.i))}・証券コード ${esc(c.s)}・上場</p></div>
+        <button id="coSave" class="${isSaved?'':'red'}">${isSaved?'✓ エントリー状況に入っています（外す）':'エントリー状況に入れる'}</button>
+      </div>
+      ${listedProfileHTML(c,det)}
     </div>
     <div class="co-grid"><div class="co-side">
     ${priorityHTML(c,det)}
@@ -6508,17 +6897,22 @@ function renderCompare(){
       <div class="row"><a class="btn pri" href="#home">なぜから選ぶ</a><a class="btn" href="#saved">エントリー状況</a></div></div>`;
     return;
   }
-  el.innerHTML=`<div class="cmpgrid">${ids.map(e=>{
+  const concl=compareConclusion(ids);
+  el.innerHTML=concl.html+`<div class="cmpgrid">${(concl.rankIds||ids).map(e=>{
     const c=BY[e];if(!c)return'';
+    const empF=empFact(c);
     const rows=Object.keys(TH).filter(t=>themesOf(c).includes(t)).map(t=>
       `<div class="rowline"><span>${TH[t]}</span>${badge(verdict(c,t).v)}</div>`).join('');
     const mets=Object.keys(ITEMS).map(k=>{
       const f=factOf(c,k);
       return `<div class="rowline"><span>${ITEMS[k][0]}</span><b>${f?fmt(k,f.v):'―'}</b></div>`;
     }).join('');
-    return `<div class="cmpcard">
-      <div><div class="nm" style="font-size:17px;font-weight:900">${esc(c.n)}</div>
-      <div class="note">${esc(c.i)}・証券コード ${esc(c.s)}</div></div>
+    return `<div class="cmpcard${concl.winnerIds.includes(e)?' winner':''}">
+      <div class="co-row">${companyMarkHTML(c.n,c.i)}
+        <div class="co-main"><div class="nm" style="font-size:17px;font-weight:900">${esc(c.n)}</div>
+        <div class="note">${esc(cleanIndustry(c.i))}の上場会社${empF?'・従業員'+fmtEmp(empF.v):''}・証券コード ${esc(c.s)}</div>
+        ${concl.winnerIds.includes(e)?'<span class="badge b-ok">結論：選んだ基準で一番合う</span>':''}</div>
+      </div>
       <div><span class="note">公言した「なぜ」</span><br><b>「${esc(cut((c.w||[])[0]||'―',70))}」</b></div>
       ${rows}
       <div class="rowline"><span>公言した目標の達成</span><b>${c.kept&&c.kept[1]?`判定済み${c.kept[1]}件中${c.kept[0]}件`:'判定済みの目標なし'}</b></div>
@@ -6608,86 +7002,95 @@ function nlBreakdownHTML(rows,unit,badFn){
   if(!rows||!rows.length)return'';
   return `<span class="nl-breakdown">雇用管理区分別：${rows.map(r=>`${esc(r.cat)} ${nlPubNum(r.v)}${unit}${nlAnomalyBadge(badFn(r.v))}`).join('、')}</span>`;
 }
-function nlPubFieldsHTML(c){
-  const pub=c.pub;if(!pub)return'';
-  const otBad=v=>v!=null&&(v<0||v>80),pctBad=v=>v!=null&&(v<0||v>100);
-  const wageBad=v=>v!=null&&(v<10||v>150),tenBad=v=>v!=null&&(v<0||v>40);
-  const ot=pub.ot==null?'未公表':`${nlPubNum(pub.ot)}時間/月${nlAnomalyBadge(otBad(pub.ot))}`
-    +(pub.otk?`<span class="nl-breakdown">${esc(pub.otk)}${pub.otk==='雇用管理区分別平均残業時間'?'の代表値（先頭の区分）':''}</span>`:'')
-    +nlBreakdownHTML(pub.otc,'時間/月',otBad)
-    +(pub.otl!=null&&pub.otl!==pub.ot?`<span class="nl-breakdown">法定時間外＋法定休日労働時間 ${nlPubNum(pub.otl)}時間/月${nlAnomalyBadge(otBad(pub.otl))}</span>`:'');
-  const paid=pub.paid==null?'未公表':`${nlPubNum(pub.paid)}%${nlAnomalyBadge(pctBad(pub.paid))}`
-    +(pub.paidk?`<span class="nl-breakdown">${pub.paidk==='全体'?'全体の取得率':'雇用管理区分別の代表値（先頭の区分）'}</span>`:'')
-    +nlBreakdownHTML(pub.paidc,'%',pctBad);
-  let tenure='未公表';
-  if(pub.ten!=null||pub.tenm!=null||pub.tenf!=null){
-    const parts=[];
-    if(pub.ten!=null)parts.push(`正社員 ${nlPubNum(pub.ten)}年${nlAnomalyBadge(tenBad(pub.ten))}`);
-    if(pub.tenm!=null||pub.tenf!=null){
-      parts.push(`男性 ${pub.tenm==null?'未公表':nlPubNum(pub.tenm)+'年'+nlAnomalyBadge(tenBad(pub.tenm))}`);
-      parts.push(`女性 ${pub.tenf==null?'未公表':nlPubNum(pub.tenf)+'年'+nlAnomalyBadge(tenBad(pub.tenf))}`);
-    }
-    tenure=parts.join('<br>');
+function nlNumTile(label,nv,sub){
+  return `<div class="nl-num"><span class="nl2">${esc(label)}</span>${
+    nv==null?'<span class="nv none">未公表</span>':`<span class="nv">${nv}</span>`}${
+    sub?`<span class="ns">${sub}</span>`:''}</div>`;
+}
+function nlTenureTile(pub,tenNote){
+  let nv=null,sub=tenNote?esc(tenNote):'平均継続勤務年数';
+  if(pub.ten!=null){nv=`${nlPubNum(pub.ten)}<small>年</small>`;sub='正社員の平均継続勤務年数'+(tenNote?'・'+esc(tenNote):'')}
+  else if(pub.tenm!=null||pub.tenf!=null){
+    nv=`<span style="font-size:19px;line-height:1.35;display:block">男性 ${pub.tenm==null?'未公表':nlPubNum(pub.tenm)+'年'}<br>女性 ${pub.tenf==null?'未公表':nlPubNum(pub.tenf)+'年'}</span>`;
   }
-  const wage=pub.wage==null?'未公表':`${nlPubNum(pub.wage)}%${nlAnomalyBadge(wageBad(pub.wage))}<span class="nl-breakdown">全労働者・男性=100とした女性の割合</span>`;
-  const fmgr=pub.fmgr==null?'未公表':`${nlPubNum(pub.fmgr)}%${nlAnomalyBadge(pctBad(pub.fmgr))}`;
-  const upd=pub.upd?`${pub.upd.slice(0,4)}年${+pub.upd.slice(5,7)}月${+pub.upd.slice(8,10)}日（${pub.upd}）`:'未公表';
-  return `<div class="card stack nl-pubcard">
-      <h3>しょくばらぼ公表データ（4項目中${pub.items}項目公表）</h3>
-      <p class="note" style="margin:0">${c.outOfPool
-        ?`<b>基準変更で母集団外です。</b>公表数字の基準（厳しい：${PUB_STRICT_LABEL}を公表分全部で満たし、判定できる項目が2つ以上）を満たさないため、母集団からは外れました。保存済みデータは消さずに残しています。`
-        :c.mask
-        ?`<b>認定で母集団に入っています。</b>既存の認定企業に公表数字を追加したもので、公表数字の基準（厳しい：${PUB_STRICT_LABEL}）を満たすかどうかでは落としていません${pubStrictCheck(pub).pass?'（この会社は基準も満たしています）':'（この会社は基準を満たしていませんが、認定で残ります）'}。`
-        :`<b>公表数字が基準を満たす会社です。</b>従業員100人以上・4項目中3項目以上公表・更新2年以内の候補5,186件のうち、公表数字の基準（厳しい：${PUB_STRICT_LABEL}を公表分全部で満たし、判定できる項目が2つ以上）を満たした930件に入っています。`}<b>認定ではなく、会社の質や給料の良さの保証でもありません</b>（非上場は年収が公表されていないため、年収は基準に入れていません）。しょくばらぼは各社の自己申告（届出）で、認定のような審査はありません。数字は各社の届出値そのままで、未公表の項目は「未公表」と出します。通常範囲を超える値には「届出値」と注記します。</p>
-      <dl class="nl-fields">
-        <div><dt>従業員数</dt><dd>${pub.emp==null?'未公表':pub.emp.toLocaleString()+'人'}<span class="nl-breakdown">単体届出値（グループ全体と範囲が違う場合があります）</span></dd></div>
-        <div><dt>残業</dt><dd>${ot}</dd></div>
-        <div><dt>有給取得率</dt><dd>${paid}</dd></div>
-        <div><dt>平均継続勤務年数</dt><dd>${tenure}</dd></div>
-        <div><dt>男女賃金差異</dt><dd>${wage}</dd></div>
-        <div><dt>女性管理職比率</dt><dd>${fmgr}</dd></div>
-        <div><dt>公表項目</dt><dd>${pub.items}/4項目<span class="nl-breakdown">${esc(nlPublishedLabels(pub).join('・')||'なし')}${nlMissingLabels(pub).length?'／未公表：'+esc(nlMissingLabels(pub).join('・')):''}</span></dd></div>
-        <div><dt>更新日</dt><dd>${upd}</dd></div>
-      </dl>
-      <p class="nl-source" style="margin:0">出典：厚生労働省「職場情報総合サイト しょくばらぼ」2027年1月1日更新CSV。残業は月平均所定外労働時間／雇用管理区分別平均残業時間／法定時間外＋法定休日労働時間のいずれか、有給取得率は全体または雇用管理区分、勤続は正社員または男女別の平均継続勤務年数です。</p>
+  return nlNumTile('勤続',nv,sub);
+}
+function nlPubFieldsHTML(c){
+  const pub=c.pub;if(!pub)return nlNoPubHTML(c);
+  const otBad=pub.ot!=null&&(pub.ot<0||pub.ot>80),pctBad=v=>v!=null&&(v<0||v>100);
+  const wageBad=pub.wage!=null&&(pub.wage<10||pub.wage>150);
+  const upd=pub.upd?`${pub.upd.slice(0,4)}年${+pub.upd.slice(5,7)}月${+pub.upd.slice(8,10)}日`:'未公表';
+  const tiles=[
+    nlNumTile('残業',pub.ot==null?null:`${nlPubNum(pub.ot)}<small>時間/月</small>${nlAnomalyBadge(otBad)}`,'月平均'),
+    nlNumTile('有給取得率',pub.paid==null?null:`${nlPubNum(pub.paid)}<small>%</small>${nlAnomalyBadge(pctBad(pub.paid))}`,''),
+    nlTenureTile(pub,''),
+    nlNumTile('男女賃金差異',pub.wage==null?null:`${nlPubNum(pub.wage)}<small>%</small>${nlAnomalyBadge(wageBad)}`,'男性=100とした女性の割合'),
+    nlNumTile('女性管理職比率',pub.fmgr==null?null:`${nlPubNum(pub.fmgr)}<small>%</small>${nlAnomalyBadge(pctBad(pub.fmgr))}`,''),
+    nlNumTile('更新日',`<span style="font-size:17px">${esc(upd)}</span>`,`公表${pub.items}/4項目（${esc(nlPublishedLabels(pub).join('・')||'なし')}）`)
+  ].join('');
+  const breakdown=[
+    pub.otk?`残業の区分：${esc(pub.otk)}${pub.otk==='雇用管理区分別平均残業時間'?'の代表値（先頭の区分）':''}`:'',
+    pub.otc?nlBreakdownHTML(pub.otc,'時間/月',v=>v!=null&&(v<0||v>80)):'',
+    pub.otl!=null&&pub.otl!==pub.ot?`法定時間外＋法定休日労働時間 ${nlPubNum(pub.otl)}時間/月`:'',
+    pub.paidk?`有給取得率の区分：${pub.paidk==='全体'?'全体の取得率':'雇用管理区分別の代表値（先頭の区分）'}`:'',
+    pub.paidc?nlBreakdownHTML(pub.paidc,'%',pctBad):'',
+    nlMissingLabels(pub).length?`未公表：${esc(nlMissingLabels(pub).join('・'))}`:''
+  ].filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+  return `<div class="card stack nl-numcard">
+      <div class="nl-numhead"><h3>公表数字</h3><span class="badge b-public">しょくばらぼ ${pub.items}/4項目</span></div>
+      <div class="nl-numgrid">${tiles}</div>
+      <p class="nl-nummeta">従業員${pub.emp==null?'未公表':pub.emp.toLocaleString()+'人'}（単体届出値）・${esc(upd)}更新。認定ではなく、質や給料の良さの保証でもありません。</p>
+      <details class="fold"><summary>数字の内訳と注意</summary><div class="foldbody">
+        <p class="note" style="margin:0">${c.outOfPool
+          ?`<b>基準変更で母集団外です。</b>公表数字の基準（厳しい：${PUB_STRICT_LABEL}を公表分全部で満たし、判定できる項目が2つ以上）を満たさないため、母集団からは外れました。保存済みデータは消さずに残しています。`
+          :c.mask
+          ?`<b>認定で母集団に入っています。</b>既存の認定企業に公表数字を追加したもので、公表数字の基準（厳しい：${PUB_STRICT_LABEL}）を満たすかどうかでは落としていません${pubStrictCheck(pub).pass?'（この会社は基準も満たしています）':'（この会社は基準を満たしていませんが、認定で残ります）'}。`
+          :`<b>公表数字が基準を満たす会社です。</b>従業員100人以上・4項目中3項目以上公表・更新2年以内の候補5,186件のうち、公表数字の基準（厳しい：${PUB_STRICT_LABEL}を公表分全部で満たし、判定できる項目が2つ以上）を満たした930件に入っています。`}<b>認定ではなく、会社の質や給料の良さの保証でもありません</b>（非上場は年収が公表されていないため、年収は基準に入れていません）。しょくばらぼは各社の自己申告（届出）で、認定のような審査はありません。数字は各社の届出値そのままで、未公表の項目は「未公表」と出します。通常範囲を超える値には「届出値」と注記します。</p>
+        ${breakdown?`<ul class="nl-asks" style="font-size:13.5px">${breakdown}</ul>`:''}
+        <p class="nl-source" style="margin:0">出典：厚生労働省「職場情報総合サイト しょくばらぼ」2027年1月1日更新CSV。残業は月平均所定外労働時間／雇用管理区分別平均残業時間／法定時間外＋法定休日労働時間のいずれか、有給取得率は全体または雇用管理区分、勤続は正社員または男女別の平均継続勤務年数です。</p>
+      </div></details>
+    </div>`;
+}
+function nlNoPubHTML(c){
+  const tiles=['残業','有給取得率','勤続','男女賃金差異'].map(l=>nlNumTile(l,null,'')).join('');
+  return `<div class="card stack nl-numcard">
+      <div class="nl-numhead"><h3>公表数字</h3><span class="badge b-none">未公表</span></div>
+      <div class="nl-numgrid">${tiles}</div>
+      <p class="nl-nummeta">残業・有給・勤続・賃金差異は公表されていません。認定と公表情報だけの照合票です。年収も未公表のため、面接で数字を聞いてください。</p>
     </div>`;
 }
 /* 手動追加の数字。認定・公表データ枠とは区別し、出典と公表日を必ず併記する。
-   対象範囲・時点は会社ごとに違うため、各項目に出典側の注記を付ける。 */
+   対象範囲・時点は会社ごとに違うため、各項目の注記は折りたたみに残す。 */
 function nlManualFieldsHTML(c){
   const pub=c.pub,mi=c.manualInfo;if(!pub||!mi)return'';
   const num1=v=>(+v).toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1});
-  const val=(v,unit,note)=>v==null?'未公表'+(note?`<span class="nl-breakdown">${esc(note)}</span>`:'')
-    :`${num1(v)}${unit}${note?`<span class="nl-breakdown">${esc(note)}</span>`:''}`;
-  let tenure='未公表'+(mi.tenNote?`<span class="nl-breakdown">${esc(mi.tenNote)}</span>`:'');
-  if(pub.ten!=null||pub.tenm!=null||pub.tenf!=null){
-    const parts=[];
-    if(pub.ten!=null)parts.push(`正社員 ${num1(pub.ten)}年`);
-    if(pub.tenm!=null||pub.tenf!=null){
-      parts.push(`男性 ${pub.tenm==null?'未公表':num1(pub.tenm)+'年'}`);
-      parts.push(`女性 ${pub.tenf==null?'未公表':num1(pub.tenf)+'年'}`);
-    }
-    tenure=parts.join('<br>')+(mi.tenNote?`<span class="nl-breakdown">${esc(mi.tenNote)}</span>`:'');
-  }
+  const tiles=[
+    nlNumTile('残業',pub.ot==null?null:`${num1(pub.ot)}<small>時間/月</small>`,'月平均'),
+    nlNumTile('有給取得率',pub.paid==null?null:`${num1(pub.paid)}<small>%</small>`,''),
+    nlTenureTile(pub,mi.tenNote||''),
+    nlNumTile('男女賃金差異',pub.wage==null?null:`${num1(pub.wage)}<small>%</small>`,'男性=100とした女性の割合'),
+    nlNumTile('女性管理職比率',pub.fmgr==null?null:`${num1(pub.fmgr)}<small>%</small>`,''),
+    mi.maleLeave!=null?nlNumTile('男性育休取得率',`${num1(mi.maleLeave)}<small>%</small>`,esc(mi.maleLeaveNote||'')):'',
+    ...(mi.extra||[]).map(x=>nlNumTile(x.label,`<span style="font-size:21px">${esc(x.value)}</span>`,esc(x.note||'')))
+  ].join('');
+  const notes=[
+    ['従業員数',mi.empNote],['残業',mi.otNote],['有給取得率',mi.paidNote],
+    ['勤続',mi.tenNote],['男女賃金差異',mi.wageNote],['女性管理職比率',mi.fmgrNote],
+    ['男性育休取得率',mi.maleLeaveNote]
+  ].filter(([,v])=>v).map(([k,v])=>`<li>${esc(k)}：${esc(v)}</li>`).join('');
   const missing=nlMissingLabels(pub);
-  return `<div class="card stack nl-pubcard">
-      <h3>${esc(mi.sourceTitle)}</h3>
-      <p class="note" style="margin:0"><b>手動追加は、認定・公表データ枠の基準外の個別追加です。</b>${esc(mi.reason)}質の保証ではありません。数字の対象範囲・時点は出典ごとに違うため、出典と${esc(mi.dateLabel)}を確認してください。未公表の項目は「未公表」と出します。</p>
-      <dl class="nl-fields">
-        <div><dt>従業員数</dt><dd>${pub.emp==null?'未公表':pub.emp.toLocaleString()+'人'}<span class="nl-breakdown">${esc(mi.empNote)}</span></dd></div>
-        <div><dt>残業</dt><dd>${val(pub.ot,'時間/月',mi.otNote)}</dd></div>
-        <div><dt>有給取得率</dt><dd>${val(pub.paid,'%',mi.paidNote)}</dd></div>
-        <div><dt>平均継続勤務年数</dt><dd>${tenure}</dd></div>
-        <div><dt>男女賃金差異</dt><dd>${val(pub.wage,'%',mi.wageNote)}</dd></div>
-        <div><dt>女性管理職比率</dt><dd>${val(pub.fmgr,'%',mi.fmgrNote)}</dd></div>
-        ${mi.maleLeave!=null?`<div><dt>男性育休取得率</dt><dd>${val(mi.maleLeave,'%',mi.maleLeaveNote)}</dd></div>`:''}
-        ${(mi.extra||[]).map(x=>`<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}${x.note?`<span class="nl-breakdown">${esc(x.note)}</span>`:''}</dd></div>`).join('')}
-        <div><dt>公表項目</dt><dd>${pub.items}/4項目<span class="nl-breakdown">${esc(nlPublishedLabels(pub).join('・')||'なし')}${missing.length?'／未公表：'+esc(missing.join('・')):''}</span></dd></div>
-        <div><dt>出典・${esc(mi.dateLabel)}</dt><dd>${esc(mi.sourceText)}</dd></div>
-      </dl>
-      <p class="nl-source" style="margin:0">出典：${esc(mi.sourceText)}。${mi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('　')}</p>
+  return `<div class="card stack nl-numcard">
+      <div class="nl-numhead"><h3>${esc(mi.sourceTitle)}</h3><span class="badge b-manual">手動追加・基準外</span></div>
+      <div class="nl-numgrid">${tiles}</div>
+      <p class="nl-nummeta">従業員${pub.emp==null?'未公表':pub.emp.toLocaleString()+'人'}・出典：${esc(mi.sourceText)}。認定でも公表データ枠でもなく、質の保証でもありません。</p>
+      <details class="fold"><summary>数字の内訳と注意</summary><div class="foldbody">
+        <p class="note" style="margin:0"><b>手動追加は、認定・公表データ枠の基準外の個別追加です。</b>${esc(mi.reason)}質の保証ではありません。数字の対象範囲・時点は出典ごとに違うため、出典と${esc(mi.dateLabel)}を確認してください。未公表の項目は「未公表」と出します。${missing.length?'未公表：'+esc(missing.join('・'))+'。':''}公表項目は${pub.items}/4項目です。</p>
+        ${notes?`<ul class="nl-asks" style="font-size:13.5px">${notes}</ul>`:''}
+        <p class="nl-source" style="margin:0">出典：${esc(mi.sourceText)}。${mi.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('　')}</p>
+      </div></details>
     </div>`;
 }
+
 /* 法人格は名称（と業種）から判定する。株式会社等でないものは一覧・照合票で分かるようにする。
    健康保険組合・地方公共団体・社会福祉法人等も除外せず、そのまま表示する。 */
 const NL_LEGAL_COMPANY=['株式会社','有限会社','合同会社','合名会社','合資会社'];
@@ -6839,11 +7242,17 @@ function nlFiltered(){
 }
 function nlCardHTML(c){
   const isSaved=saved.has(c.id);
-  const pubLine=c.manual?`<br>従業員${c.pub.emp.toLocaleString()}人・手動追加（${esc(c.manualInfo.dateLabel)} ${esc(c.pub.upd)}）`:c.pub?`<br>従業員${c.pub.emp.toLocaleString()}人・公表${c.pub.items}項目（${esc(nlPublishedLabels(c.pub).join('・'))}）・更新${esc(c.pub.upd)}`:'';
+  const pubLine=c.manual?`従業員${c.pub.emp.toLocaleString()}人・手動追加（${esc(c.manualInfo.dateLabel)} ${esc(c.pub.upd)}）`
+    :c.pub?`従業員${c.pub.emp.toLocaleString()}人・公表${c.pub.items}項目（${esc(nlPublishedLabels(c.pub).join('・'))}）・更新${esc(c.pub.upd)}`
+    :'従業員数・数字は未公表';
   return `<article class="nl-card">
-    <div class="chips">${nlBadges(c)}${nlLegalBadge(c)}${isSaved?'<span class="badge b-ok">エントリー状況に入っています</span>':''}</div>
-    <h3><a href="#nonlisted-${c.id}">${esc(c.n)}</a></h3>
-    <p class="nl-meta">${esc(nlLocation(c))}${c.industry?'・'+esc(c.industry):'・業種は未公表'}${pubLine}${c.corp?'<br>法人番号 '+esc(c.corp):''}</p>
+    <div class="nl-cardhead">${companyMarkHTML(c.n,c.industry)}
+      <div class="nl-cardmain">
+        <div class="chips">${nlBadges(c)}${nlLegalBadge(c)}${isSaved?'<span class="badge b-ok">エントリー状況に入っています</span>':''}</div>
+        <h3><a href="#nonlisted-${c.id}">${esc(c.n)}</a></h3>
+        <p class="nl-meta"><b style="color:var(--ink)">${esc(nlWhatLine(c))}</b><br>${esc(pubLine)}</p>
+      </div>
+    </div>
     <div class="nl-actions">
       <a class="btn linkbtn pri" href="#nonlisted-${c.id}">薄い照合票を見る</a>
       <button type="button" data-nl-list-save="${c.id}">${isSaved?'エントリー状況から外す':'エントリー状況に入れる'}</button>
@@ -6859,6 +7268,12 @@ function renderNonlistedResults(){
     box.innerHTML=`<div class="card"><p class="note" style="margin:0">${nlLoadFailed?'非上場（認定企業＋公表データ枠＋手動追加）のデータを読み込めませんでした。上場会社はそのまま使えます。':'認定企業12,043件と、公表数字の基準を満たす公表データ枠の新規930件と、手動追加3件を読み込んでいます。'}</p></div>`;
     more.hidden=true;return;
   }
+  const certLabel=(NL_CERTS.find(x=>x.key===nlCert)||{}).label
+    ||(nlCert==='public'?'公表データ':nlCert==='manual'?'手動追加':'すべて');
+  const stateEl=$('nlFilterState');
+  if(stateEl)stateEl.textContent=`${nlPref||'全国'}・${certLabel}${nlQuery?'・「'+nlQuery+'」':''}`;
+  const clearEl=$('nlClear');
+  if(clearEl)clearEl.hidden=!(nlQuery||nlPref||nlCert);
   const xs=nlFiltered(),shown=xs.slice(0,nlLimit);
   count.textContent=`${xs.length.toLocaleString()}件（全${nlPoolCount().toLocaleString()}件中・${shown.length.toLocaleString()}件表示）・都道府県順`;
   box.innerHTML=shown.length?shown.map(nlCardHTML).join('')
@@ -7011,23 +7426,22 @@ function nlWordsHTML(c){
   if(!p)return `<div class="card stack nl-words"><h3>会社の言葉</h3>
     <p class="note" style="margin:0">未収録です（収録は1,175社）。言葉がないという意味ではありません。<a href="#about-kotoba">収録範囲は判定の基準へ</a></p></div>`;
   const statusNote=p.s==='found'
-    ?'公式サイトで確認できた理念等の言葉を、原文のまま出典付きで載せています（2027年1月1日確認）。上場会社と同じ判定はせず、数字と並べて面接で聞く材料にしてください。'
+    ?'公式サイトの原文です（2027年1月1日確認）。判定はせず、数字と並べて面接で聞く材料にしてください。'
     :p.s==='partial'
-    ?'<b>一部のみです。</b>ミッション・ビジョン・バリュー・経営理念として明示された言葉は確認できず、スローガン・目指す姿・方針等の文言だけを区別して載せています（公式サイトのみ、2027年1月1日確認）。'
-    :'<b>公式サイトで理念等の言葉を確認できませんでした</b>（2027年1月1日確認）。言葉がないという意味ではなく、公式サイトで確認できなかったという記録です。';
+    ?'<b>一部のみです。</b>理念として明示された言葉は確認できず、スローガン・目指す姿等の文言だけを区別して載せています（公式サイトのみ、2027年1月1日確認）。'
+    :'<b>公式サイトで理念等の言葉を確認できませんでした</b>（2027年1月1日確認）。言葉がないという意味ではありません。';
   const items=(p.m||[]).map(m=>`<div class="mvv-item"><span class="mvv-label">${esc(m[0])}</span>
-      <p class="mvv-text">${esc(m[1])}</p>
-      <p class="mvv-src">出典：<a href="${esc(m[2])}" target="_blank" rel="noopener">公式サイト ↗</a> <span class="note">${esc(m[2])}</span></p></div>`).join('');
-  const terms=(p.sal||p.hol)?`<dl class="nl-fields">
-      ${p.sal?`<div><dt>初任給（公式サイト）</dt><dd>${esc(p.sal[0])}<span class="nl-breakdown"><a href="${esc(p.sal[1])}" target="_blank" rel="noopener">出典：公式サイト ↗</a></span></dd></div>`:''}
-      ${p.hol?`<div><dt>年間休日（公式サイト）</dt><dd>${esc(p.hol[0])}<span class="nl-breakdown"><a href="${esc(p.hol[1])}" target="_blank" rel="noopener">出典：公式サイト ↗</a></span></dd></div>`:''}
-    </dl>`:'';
+      <p class="mvv-text">「${esc(m[1])}」</p>
+      <p class="mvv-src"><a href="${esc(m[2])}" target="_blank" rel="noopener">出典：公式サイト ↗</a><span class="url" title="${esc(m[2])}">${esc(m[2])}</span></p></div>`).join('');
+  const terms=(p.sal||p.hol)?`<div class="nl-terms">
+      ${p.sal?`<div class="nl-fact"><span class="fl">初任給（公式サイト）</span><span class="fv">${esc(p.sal[0])}</span><span class="fs"><a href="${esc(p.sal[1])}" target="_blank" rel="noopener">出典：公式サイト ↗</a></span></div>`:''}
+      ${p.hol?`<div class="nl-fact"><span class="fl">年間休日（公式サイト）</span><span class="fv">${esc(p.hol[0])}</span><span class="fs"><a href="${esc(p.hol[1])}" target="_blank" rel="noopener">出典：公式サイト ↗</a></span></div>`:''}
+    </div>`:'';
   return `<div class="card stack nl-words"><h3>会社の言葉${p.s==='partial'?'（一部のみ）':''}</h3>
     <p class="note" style="margin:0">${statusNote}</p>
     ${items?`<div class="mvv-list">${items}</div>`:''}
-    ${p.note?`<p class="note" style="margin:0">確認メモ：${esc(p.note)}</p>`:''}
     ${terms}
-    ${p.off?`<p class="mvv-src">公式サイト：<a href="${esc(p.off)}" target="_blank" rel="noopener">${esc(p.off)} ↗</a></p>`:''}
+    ${p.note?`<details class="fold"><summary>確認メモ</summary><div class="foldbody"><p class="note" style="margin:0">${esc(p.note)}</p></div></details>`:''}
   </div>`;
 }
 function renderNonlistedDetail(id){
@@ -7050,26 +7464,67 @@ function renderNonlistedDetail(id){
     :c.pub
     ?`<b>年収は公表されておらず、上場会社と同じ判定はできません。</b>${c.outOfPool?'基準変更で母集団外です。':c.mask?'認定で入っており、公表数字の基準では落としていません。':'公表データ枠は基準（'+PUB_STRICT_LABEL+'）を満たす会社です。'}<a href="#about-kohyo">詳しくは判定の基準</a>`
     :'<b>年収・勤続などの数字は公表されておらず、上場会社と同じ判定はできません。</b>認定は申請制です。<a href="#about-nintei">詳しくは判定の基準</a>';
-  const cityNote=c.pubFillCity?'<span class="note">（しょくばらぼ届出）</span>':'';
-  const industryNote=c.manual?'<span class="note">（手動追加の確認値）</span>':c.pubFillIndustry||(c.pub&&!c.mask)?'<span class="note">（しょくばらぼ届出）</span>':'';
-  const corpNote=c.manual?'<span class="note">（手動追加では未収録）</span>':c.pubFillCorp||(c.pub&&!c.mask)?'<span class="note">（しょくばらぼ届出）</span>':'';
+  const caution=c.manual?'手動追加・年収未公表・判定なし'
+    :c.outOfPool?'母集団外・年収未公表・判定なし'
+    :c.pub&&c.mask?'年収未公表・判定なし・認定＋公表数字'
+    :c.pub?'公表枠は認定ではない・判定なし'
+    :'年収・数字は未公表・判定なし';
+  const cityNote=c.pubFillCity?'しょくばらぼ届出':'';
+  const industryNote=c.manual?'手動追加の確認値':c.pubFillIndustry||(c.pub&&!c.mask)?'しょくばらぼ届出':'';
+  const corpNote=c.manual?'手動追加では未収録':c.pubFillCorp||(c.pub&&!c.mask)?'しょくばらぼ届出':'';
+  const empValue=c.pub&&c.pub.emp!=null?c.pub.emp.toLocaleString()+'人':'未公表';
+  const empSub=c.manual?'手動追加の確認値'
+    :c.pub?'しょくばらぼ単体届出値':'公式一覧に項目なし';
+  const certValue=c.manual?'手動追加（基準外）'
+    :c.mask?nlCerts(c).map(x=>x.label).join('＋')
+    :'公表データ枠のみ';
+  const certSub=c.manual?'認定バッジなし'
+    :c.mask?'認定は申請制・年は下の折りたたみ'
+    :`公表${c.pub?c.pub.items:0}項目・認定ではない`;
+  const fact=(icon,label,value,sub)=>`<div class="nl-fact">
+      <span class="fl">${iconSVG(icon)}${esc(label)}</span>
+      <span class="fv">${value}</span>${sub?`<span class="fs">${sub}</span>`:''}</div>`;
   el.innerHTML=`
-    <p style="margin:0 0 10px">${kept.has(id)?'<a href="#home">← 残した会社へ戻る</a>　':''}<a href="#nonlisted">← 非上場の一覧へ</a></p>
-    <div class="chips">${nlBadges(c)}${nlLegalBadge(c)}<span class="badge b-none">非上場・薄い照合票</span></div>
-    <h2 style="margin-top:8px">${esc(c.n)}</h2>
-    <p class="lead" style="margin-bottom:0">${lead}</p>
-    ${nlOutOfPoolNote(c)}
-    <div class="notice">${notice}</div>
-    ${nlPriorityNoteHTML(c)}
-    <dl class="nl-fields">
-      <div><dt>所在地</dt><dd>${esc(c.pref)}${c.city?esc(c.city)+cityNote:'<span class="note">（市区町村は未公表）</span>'}</dd></div>
-      <div><dt>業種</dt><dd>${c.industry?esc(c.industry)+industryNote:'未公表<span class="note">（公式一覧に業種の項目なし）</span>'}</dd></div>
-      <div><dt>法人格</dt><dd>${esc(c.legal.form)}${c.legal.company?'':'<br><span class="note">株式会社等ではありません。採用の有無・雇用形態は公式情報で確かめてください</span>'}</dd></div>
-      <div><dt>法人番号</dt><dd>${c.corp?esc(c.corp)+corpNote:c.manual?'未公表<span class="note">（手動追加では未収録）</span>':'未公表<span class="note">（公式一覧に法人番号の項目なし）</span>'}</dd></div>
-      <div><dt>従業員数</dt><dd>${c.manual?c.pub.emp.toLocaleString()+'人<span class="note">（'+esc(c.manualInfo.empNote)+'）</span>':c.pub?c.pub.emp.toLocaleString()+'人<span class="note">（しょくばらぼ単体届出値）</span>':'公式一覧に項目なし<span class="note">（公表データ枠の数字も未収録）</span>'}</dd></div>
-      <div><dt>認定</dt><dd>${c.manual?esc(c.manualInfo.certNote):c.mask?esc(nlCertLabelYears(c)):'認定なし（公表データ枠のみ）'}</dd></div>
-      <div><dt>公式情報</dt><dd>${nlOfficialLinksHTML(c,youthURL)}</dd></div>
-    </dl>
+    <p style="margin:0 0 6px">${kept.has(id)?'<a href="#home">← 残した会社へ戻る</a>　':''}<a href="#nonlisted">← 非上場の一覧へ</a></p>
+    <div class="nl-headcard">
+      <div class="nl-headtop">${companyMarkHTML(c.n,c.industry,'lg')}
+        <div class="nl-headmain">
+          <div class="chips">${nlBadges(c)}${nlLegalBadge(c)}<span class="badge b-none">非上場・薄い照合票</span></div>
+          <h2>${esc(c.n)}</h2>
+          <p class="nl-what">${esc(nlWhatLine(c))}</p>
+          <p class="nl-headmeta">${esc(nlHeadMeta(c))}</p>
+        </div>
+      </div>
+      ${nlProfileLinksHTML(c)}
+    </div>
+    <details class="nl-fold">
+      <summary>${esc(caution)}</summary>
+      <div class="foldbody">
+        <p class="note" style="margin:0">${esc(lead)}</p>
+        ${nlOutOfPoolNote(c)}
+        <div class="notice">${notice}</div>
+        ${nlPriorityNoteHTML(c)}
+      </div>
+    </details>
+    <div class="nl-facts">
+      ${fact('pin','所在地',esc(c.pref+(c.city||'')),c.city?esc(cityNote):'市区町村は未公表')}
+      ${fact(industryIconKey(c.industry),'業種',c.industry?esc(cleanIndustry(c.industry)):'未公表',c.industry?esc(industryNote):'公式一覧に業種の項目なし')}
+      ${fact('users','従業員数',esc(empValue),esc(empSub))}
+      ${fact('award','認定・枠',esc(certValue),esc(certSub))}
+      ${c.legal&&!c.legal.company?fact('landmark','法人格',esc(c.legal.form),'株式会社等ではありません。採用の有無・雇用形態は公式情報で確かめてください'):''}
+    </div>
+    <details class="nl-fold plain">
+      <summary>その他の情報（法人番号など）</summary>
+      <div class="foldbody">
+        <dl class="nl-fields" style="margin:0">
+          <div><dt>法人格</dt><dd>${esc(c.legal.form)}${c.legal.company?'':'<br><span class="note">株式会社等ではありません</span>'}</dd></div>
+          <div><dt>法人番号</dt><dd>${c.corp?esc(c.corp)+(corpNote?' <span class="note">（'+esc(corpNote)+'）</span>':''):'未公表'+(corpNote?' <span class="note">（'+esc(corpNote)+'）</span>':' <span class="note">（公式一覧に法人番号の項目なし）</span>')}</dd></div>
+          <div><dt>認定</dt><dd>${c.manual?esc(c.manualInfo.certNote):c.mask?esc(nlCertLabelYears(c)):'認定なし（公表データ枠のみ）'}</dd></div>
+          <div><dt>従業員数の注記</dt><dd>${c.manual?esc(c.manualInfo.empNote):c.pub?'しょくばらぼ単体届出値（グループ全体と範囲が違う場合があります）':'公式一覧に項目なし（公表データ枠の数字も未収録）'}</dd></div>
+          <div><dt>公式情報</dt><dd>${nlOfficialLinksHTML(c,youthURL)}</dd></div>
+        </dl>
+      </div>
+    </details>
     ${nlWordsHTML(c)}
     ${c.manual?nlManualFieldsHTML(c):nlPubFieldsHTML(c)}
     ${nlCertExplainHTML(c)}
@@ -7111,10 +7566,12 @@ function nlSavedHTML(e,st){
   const c=NL_BY[e],ans=answers[e];
   return `<div class="saved-item">
     <div class="head">
-      <div><div class="nm">${esc(c.n)}</div>
-      <div class="note">非上場・${esc(nlLocation(c))}${c.industry?'・'+esc(c.industry):''}</div>
+      <div class="co-row">${companyMarkHTML(c.n,c.industry)}
+      <div class="co-main"><div class="nm">${esc(c.n)}</div>
+      <div class="note">${esc(nlWhatLine(c))}</div>
+      <div class="note">非上場・${esc(nlHeadMeta(c))}</div>
       <div class="chips" style="margin-top:6px">${nlBadges(c)}${nlLegalBadge(c)}</div>
-      <p class="note" style="margin:6px 0 0">有価証券報告書がないため、上場会社と同じ判定はしません。${c.outOfPool?nlOutOfPoolLine(c):c.manual?'手動追加の出典付き数字（基準外の個別追加で、質の保証ではありません）を含む薄い照合票です。':c.pub?'しょくばらぼの公表数字（給料の良さを含む質の保証ではありません）を含む薄い照合票です。':'認定と公表情報だけの薄い照合票です。'}</p></div>
+      <p class="note" style="margin:6px 0 0">有価証券報告書がないため、上場会社と同じ判定はしません。${c.outOfPool?nlOutOfPoolLine(c):c.manual?'手動追加の出典付き数字（基準外の個別追加で、質の保証ではありません）を含む薄い照合票です。':c.pub?'しょくばらぼの公表数字（給料の良さを含む質の保証ではありません）を含む薄い照合票です。':'認定と公表情報だけの薄い照合票です。'}</p></div></div>
       <button class="status st-${st.stage}" data-stage="${e}" title="タップで次のステータスへ">${STAGES[st.stage]} ›</button>
     </div>
     <div class="dategrid">
