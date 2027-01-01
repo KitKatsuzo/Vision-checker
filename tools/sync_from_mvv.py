@@ -3,6 +3,8 @@ GitHub Actions（.github/workflows/sync-data.yml）から毎日動く。標準�
 - 上場企業の理念の言葉（data/words.json）と、会社一覧（data/companies.json）の代表の言葉3つ・判定を入れ替える
 - 最新データに言葉が無い会社は、今の言葉を残す（60字で切れた言葉だけは落とす）
 - 取り込んだ量が急に減ったときは、読み込みの失敗とみなして何も変えない
+- 前回の取り込みの後に、この data/ で直接直された会社（別の作業で手で直した会社）は上書きしない。
+  前回取り込んだ中身の指紋を tools/sync_state.json に残し、今の中身と違えば手で直したとみなす
 """
 import hashlib
 import json
@@ -29,11 +31,24 @@ def cut60(t):
     return len(t) == 60 and not CUT.search(t)
 
 
+def fp(words, comp):
+    """会社ごとの中身の指紋（言葉・代表の言葉・判定）。"""
+    body = json.dumps([[w['t'], w['k'], w['th']] for w in words] + [comp.get('w'), comp.get('ck')], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(body.encode()).hexdigest()[:12]
+
+
 def main():
     meta, mwords, mrows = get('meta.json'), get('words.json'), {r['e']: r for r in get('companies.json')}
     wpath, cpath = os.path.join(DATA, 'words.json'), os.path.join(DATA, 'companies.json')
     old_words = json.load(open(wpath, encoding='utf-8'))
     comps = json.load(open(cpath, encoding='utf-8'))
+    spath = os.path.join(ROOT, 'tools', 'sync_state.json')
+    state = json.load(open(spath, encoding='utf-8')) if os.path.exists(spath) else {}
+    cur_by = {}
+    for w in old_words:
+        cur_by.setdefault(w['e'], []).append(w)
+    comp_by = {c['e']: c for c in comps}
+    manual = {e for e, h in state.items() if e in comp_by and fp(cur_by.get(e, []), comp_by[e]) != h}
     listed = {c['e'] for c in comps}
     latest, kept = {}, {}
     for w in mwords:
@@ -46,23 +61,34 @@ def main():
         sys.exit(f'最新の言葉が少なすぎるので取り込みません（{sum(len(v) for v in latest.values())}件）')
     new_words = []
     for e in sorted(listed):
-        for n, w in enumerate(latest.get(e) or kept.get(e) or []):
+        src = cur_by.get(e, []) if e in manual else (latest.get(e) or kept.get(e) or [])
+        for n, w in enumerate(src):
             new_words.append({'i': f'{e}-{n}', 'e': e, 't': w['t'], 'k': w['k'], 'th': w['th']})
     top = {}
     for w in new_words:
         top.setdefault(w['e'], []).append(w['t'])
     for c in comps:
+        if c['e'] in manual:
+            continue  # 手で直した会社は、代表の言葉も判定もそのまま
         c['w'] = top.get(c['e'], [])[:3]
         r = mrows.get(c['e'])
         if r and r.get('ck') is not None:
             c['ck'] = r['ck']
+    new_by = {}
+    for w in new_words:
+        new_by.setdefault(w['e'], []).append(w)
+    new_state = {c['e']: fp(new_by.get(c['e'], []), c) for c in comps}
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    if manual:
+        print(f'手で直された会社 {len(manual)}社は上書きしませんでした：', ' '.join(sorted(manual)[:20]))
     changed = False
     for path, obj in ((wpath, new_words), (cpath, comps)):
         txt = dump(obj)
         if open(path, encoding='utf-8').read() != txt:
             open(path, 'w', encoding='utf-8').write(txt)
             changed = True
+    if dump(new_state) != dump(state):
+        open(spath, 'w', encoding='utf-8').write(dump(new_state))
     if not changed:
         print('変更なし')
         return
