@@ -657,6 +657,16 @@ body:has(#v-home:not([hidden])) .hcatch{display:none}
   .hero img{width:104px}
 }
 /* トップ以外の画面の一番上の絵（トップの絵を小さくしたもの） */
+/* 画面ごとに淡い色を変えて、画面が変わったことを分かるようにする（アイコンの背景ごと色を変える） */
+.pagehero.c-green{background:linear-gradient(180deg,#bfe8c9 0%,#dcf3e1 55%,#f0faf2 100%);border-color:#bfe3c8}
+.pagehero.c-purple{background:linear-gradient(180deg,#d6c8f0 0%,#e7ddf7 55%,#f5f1fc 100%);border-color:#d8cdef}
+.pagehero.c-orange{background:linear-gradient(180deg,#fbd3a8 0%,#fde4c9 55%,#fff4e8 100%);border-color:#f5d4b0}
+.pagehero.c-gray{background:linear-gradient(180deg,#d3d7dc 0%,#e4e7ea 55%,#f3f4f6 100%);border-color:#d6dadf}
+.pagehero.c-green img{filter:hue-rotate(-75deg) saturate(.75) brightness(1.05)!important}
+.pagehero.c-purple img{filter:hue-rotate(60deg) saturate(.7) brightness(1.05)!important}
+.pagehero.c-orange img{filter:hue-rotate(185deg) saturate(.8) brightness(1.05)!important}
+.pagehero.c-gray img{filter:grayscale(1) brightness(1.08) contrast(.95)!important}
+.pagehero.c-gray .hero-sky circle{fill:#e9ecef}
 .pagehero{margin:4px 0 12px}
 .pagehero .hero-in{gap:14px}
 .pagehero img{width:84px!important}
@@ -4863,13 +4873,13 @@ updateHomeRegion();
 (function addPageHeroes(){
   const src=document.getElementById('homeHero');if(!src)return;
   const sky=src.querySelector('.hero-sky'),img=src.querySelector('.hero-in img');
-  const PAGES={'v-nonlisted':'国の基準で確かめた会社を、働きたい地域から探す。',
-    'v-saved':'残した会社の締切と面接を、期限の近い順に。',
-    'v-compare':'気になる会社を、同じ物差しで並べて比べる。',
-    'v-about':'何で確かめたか、出典と限界まで全部見せる。'};
-  for(const [id,sub] of Object.entries(PAGES)){
+  const PAGES={'v-nonlisted':['国の基準で確かめた会社を、働きたい地域から探す。','c-green'],
+    'v-saved':['残した会社の締切と面接を、期限の近い順に。','c-purple'],
+    'v-compare':['気になる会社を、同じ物差しで並べて比べる。','c-orange'],
+    'v-about':['何で確かめたか、出典と限界まで全部見せる。','c-gray']};
+  for(const [id,[sub,color]] of Object.entries(PAGES)){
     const sec=document.getElementById(id);if(!sec||sec.querySelector('.pagehero'))continue;
-    const h=document.createElement('div');h.className='hero pagehero';h.setAttribute('aria-hidden','true');
+    const h=document.createElement('div');h.className='hero pagehero '+color;h.setAttribute('aria-hidden','true');
     if(sky)h.appendChild(sky.cloneNode(true));
     const inner=document.createElement('div');inner.className='hero-in';
     if(img){const im=img.cloneNode(false);im.alt='';inner.appendChild(im)}
