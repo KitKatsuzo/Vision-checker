@@ -2916,7 +2916,7 @@ $('fileImport').addEventListener('change',async e=>{
         es:parseDate(st.es)?st.es:'',iv:parseDate(st.iv)?st.iv:''}]));
     if(d.answers&&typeof d.answers==='object')answers=Object.fromEntries(
       Object.entries(d.answers).filter(([id,a])=>knownSavedId(id)&&a&&typeof a.text==='string'&&a.text));
-    cmp=(d.cmp||[]).filter(id=>BY[id]);
+    cmp=(d.cmp||[]).filter(id=>(BY[id]||NL_BY[id]||(!nlLoaded&&String(id).startsWith('nl-'))));
     if(Array.isArray(d.kept))kept=normalizeKept(d.kept);
     if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
@@ -4051,17 +4051,19 @@ function renderCompare(){
     el.innerHTML='<div class="card"><p class="note" style="margin:0">会社データを読み込み中です。読み込み終わると比較を表示します。</p></div>';
     return;
   }
-  cmp=cmp.filter(id=>BY[id]);
+  cmp=cmp.filter(id=>BY[id]||NL_BY[id]);
   /* 自分で選んだ会社があればそれを、無ければ「社名を開いた残した会社」と「エントリー状況の会社」（上場）を全部並べる */
-  const ids=cmp.length?cmp:[...new Set([...[...kept].filter(([id,st])=>st.revealed).map(([id])=>id),...saved.keys()])].filter(id=>BY[id]);
+  const ids=cmp.length?cmp:[...new Set([...[...kept].filter(([id,st])=>st.revealed).map(([id])=>id),...saved.keys()])].filter(id=>BY[id]||NL_BY[id]);
   if(!ids.length){
     el.innerHTML=`<div class="card"><h3>まだ会社が入っていません</h3>
-      <p class="note">${kept.size?'残した会社は下に並んでいます。社名を開いた上場の会社が、ここに並びます（比較は年収・勤続などの数字がある上場会社だけです）。':[...saved.keys()].some(id=>NL_BY[id])?'比較は、年収・勤続などの数字がある上場会社だけにしています。非上場は薄い照合票とエントリー状況で管理してください。':'7社から会社を残して開示するか、照合票の「比較に入れる」を押してください。'}</p>
+      <p class="note">${kept.size?'残した会社は下に並んでいます。社名を開いた会社が、ここに並びます。':'7社から会社を残して開示するか、照合票の「比較に入れる」を押してください。'}</p>
       <div class="row"><a class="btn pri" href="#home">なぜから選ぶ</a><a class="btn" href="#saved">エントリー状況</a></div></div>`;
     return;
   }
-  const concl=compareConclusion(ids);
-  el.innerHTML=concl.html+`<div class="cmpgrid">${(concl.rankIds||ids).map(e=>{
+  const lids=ids.filter(id=>BY[id]),nids=ids.filter(id=>!BY[id]&&NL_BY[id]);
+  const concl=lids.length?compareConclusion(lids):{html:'',winnerIds:[],rankIds:[]};
+  const nlNote=nids.length?`<p class="note" style="margin:8px 0">上場していない会社（${nids.length}社）は年収が公表されておらず、数字の種類も違うため、結論の対象にはせず右側に並べます。</p>`:'';
+  el.innerHTML=concl.html+nlNote+`<div class="cmpgrid">${(concl.rankIds||lids).map(e=>{
     const c=BY[e];if(!c)return'';
     const empF=empFact(c);
     const rows=Object.keys(TH).filter(t=>themesOf(c).includes(t)).map(t=>
@@ -4083,7 +4085,33 @@ function renderCompare(){
       <div class="row"><a class="btn linkbtn pri" href="#co-${e}">照合票</a>
       <a class="btn linkbtn" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索 ↗</a></div>
     </div>`;
-  }).join('')}</div>`;
+  }).join('')}${nids.map(nlCmpCardHTML).join('')}</div>`;
+}
+/* 比較：上場していない会社のカード（国の認定と、しょくばらぼに届け出た数字） */
+function nlCmpCardHTML(id){
+  const c=NL_BY[id];if(!c)return'';
+  const pub=c.pub||{};
+  const v=(x,u)=>x==null?'<b style="color:var(--sub)">未公表</b>':`<b>${nlPubNum(x)}${u}</b>`;
+  const w=nlHasWords(c)?nlWordItems(c)[0]:null;
+  const certs=nlCerts(c).map(x=>x.label).join('・');
+  return `<div class="cmpcard">
+    <div class="co-row">${companyMarkHTML(c.n,c.industry)}
+      <div class="co-main"><div class="nm" style="font-size:17px;font-weight:900">${esc(c.n)}</div>
+      <div class="note">${esc(cleanIndustry(c.industry||''))||'業種未公表'}・${esc(c.pref+(c.city||''))}・非上場</div></div>
+    </div>
+    <div><span class="note">公言した「なぜ」</span><br><b>${w?'「'+esc(cut(w.text,70))+'」':'―（未収録）'}</b></div>
+    <div class="rowline"><span>国の認定</span><b>${certs?esc(certs):c.pub?'なし（公表データ枠）':'―'}</b></div>
+    <div class="rowline"><span>平均年間給与</span><b style="color:var(--sub)">未公表</b></div>
+    <div class="rowline"><span>従業員数</span>${pub.emp!=null?`<b>${Number(pub.emp).toLocaleString()}人</b>`:'<b style="color:var(--sub)">未公表</b>'}</div>
+    <div class="rowline"><span>残業（月平均）</span>${v(pub.ot,'時間')}</div>
+    <div class="rowline"><span>有給取得率</span>${v(pub.paid,'%')}</div>
+    <div class="rowline"><span>平均勤続年数</span>${v(pub.ten,'年')}</div>
+    <div class="rowline"><span>男女賃金差異</span>${v(pub.wage,'%')}</div>
+    <div class="rowline"><span>女性管理職比率</span>${v(pub.fmgr,'%')}</div>
+    <p class="note" style="margin:0">数字はしょくばらぼ（厚生労働省）への届出値${pub.upd?'・更新'+esc(pub.upd):''}。</p>
+    <div class="row"><a class="btn linkbtn pri" href="#nonlisted-${esc(id)}">薄い照合票</a>
+    <a class="btn linkbtn" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索 ↗</a></div>
+  </div>`;
 }
 
 
@@ -4703,6 +4731,7 @@ function renderNonlistedDetail(id){
       <h3>エントリー状況</h3>
       <div class="row">
         <button type="button" class="${isSaved?'':'red'}" data-nl-save="${id}">${isSaved?'✓ エントリー状況に入っています（外す）':'エントリー状況に入れる'}</button>
+        <button type="button" data-nl-cmp="${id}">${cmp.includes(id)?'✓ 比較に入っています':'比較に入れる'}</button>
         <a class="btn pri" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索してエントリーへ ↗</a>
       </div>
       <div class="dategrid">
@@ -4754,9 +4783,10 @@ function nlSavedHTML(e,st){
     <div class="row">
       <a class="btn linkbtn pri" href="#nonlisted-${e}">薄い照合票</a>
       <a class="btn linkbtn" href="${searchLink(c)}" target="_blank" rel="noopener">採用情報を検索 ↗</a>
+      <button class="linkbtn" data-cmp="${e}">${cmp.includes(e)?'✓ 比較に入っています':'比較に入れる'}</button>
       <button class="linkbtn" data-remove="${e}">外す</button>
     </div>
-    <p class="note" style="margin:0">比較は数字がある上場会社だけにしています。「採用情報を検索」は公式URLの推測ではなく、「${esc(c.n)} 新卒採用」のGoogle検索を開きます。</p>
+    <p class="note" style="margin:0">「採用情報を検索」は公式URLの推測ではなく、「${esc(c.n)} 新卒採用」のGoogle検索を開きます。</p>
   </div>`;
 }
 function clearNonlistedFilters(){
@@ -4779,6 +4809,9 @@ $('nlResults').addEventListener('click',e=>{
 $('nlDetail').addEventListener('click',e=>{
   const sv=e.target.closest('[data-nl-save]');
   if(sv){toggleNonlistedSaved(sv.dataset.nlSave);renderNonlistedDetail(sv.dataset.nlSave);return}
+  const cb=e.target.closest('[data-nl-cmp]');
+  if(cb){const id=cb.dataset.nlCmp;cmp=cmp.includes(id)?cmp.filter(x=>x!==id):[...cmp,id];persist();renderNonlistedDetail(id);
+    toast(cmp.includes(id)?'比較に入れました':'比較から外しました');return}
   const ic=e.target.closest('[data-nl-ics]');
   if(ic)downloadICS([ic.dataset.nlIcs],`genkou2-${ic.dataset.nlIcs}.ics`);
 });
@@ -4946,7 +4979,7 @@ updateSavedCnt();
   companiesLoaded=true;
   /* 復元した保存を実データで検証してから確定する */
   saved=new Map([...saved].filter(([id])=>knownSavedId(id)));
-  cmp=cmp.filter(id=>BY[id]);
+  cmp=cmp.filter(id=>(BY[id]||NL_BY[id]||(!nlLoaded&&String(id).startsWith('nl-'))));
   motive=Object.fromEntries(Object.entries(motive).filter(([id])=>BY[id]));
   answers=Object.fromEntries(Object.entries(answers).filter(([id])=>knownSavedId(id)));
   persist();updateSavedCnt();renderNext();
