@@ -636,6 +636,16 @@ details.aboutfold[open]>summary::after{content:"▾ 閉じる"}
 .aboutbody h3{margin:8px 0 0}
 .screenote a{color:inherit;font-weight:900}
 /* ── 会社マーク（実ロゴではなく、頭文字＋業種アイコン＋社名ハッシュの色） ── */
+.regionbox{margin-top:12px;border:2px solid #173a5e}
+.regionbox h3{margin:0;font-size:18px}
+.regionbox .lead{margin:2px 0 10px;font-size:13.5px;color:var(--sub,#555)}
+.regionbox select{width:100%;min-height:46px;font-size:16px}
+.regionbox .nl-seg{margin-top:10px}
+.regionbox .gorow{margin-top:12px}
+.regionbox .gorow button{width:100%;min-height:50px;font-size:16px}
+.certlist{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.whysteps .certlist li{font-size:12.5px;line-height:1.5;padding:0 0 0 10px;border:0;border-left:3px solid #c9d8e6;border-radius:0;background:none;display:block}
+.whysteps .certlist li b{font-size:13px;margin-right:6px}
 .whybox{margin-top:12px}
 .whybox h3{margin:0 0 8px;font-size:17px}
 .whysteps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -822,11 +832,30 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
         <li><span class="stepico s2"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="18" width="5" height="8" rx="1.5" fill="#7ec8e8"/><rect x="14" y="12" width="5" height="14" rx="1.5" fill="#f5c518"/><rect x="21" y="5" width="5" height="21" rx="1.5" fill="#e0342f"/><path d="M5 27.5h22" stroke="#173a5e" stroke-width="2.4" stroke-linecap="round"/></svg><span class="n">2</span></span><span class="steptext"><b>理念の言葉で選ぶ</b><span class="sub">非上場も言葉で</span></span></li>
         <li><span class="stepico s3"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3" fill="#fff" stroke="#173a5e" stroke-width="2"/><path d="M5 13h22" stroke="#173a5e" stroke-width="2"/><path d="M11 4v6M21 4v6" stroke="#e0342f" stroke-width="2.6" stroke-linecap="round"/><path d="m11 20 3.5 3.5L21 17" stroke="#0b7a4b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n">3</span></span><span class="steptext"><b>数字で確かめる</b><span class="sub">ズレは面接で聞く</span></span></li>
       </ol>
-<div class="card whybox" id="whyBox">
+<div class="card regionbox" id="regionBox">
+        <h3>地域と認定で探す</h3>
+        <p class="lead">働きたい地域で、国の認定を受けた会社を社名つきの一覧で見られます（上場していない会社）。</p>
+        <select id="homePref" aria-label="都道府県"><option value="">全国</option></select>
+        <div class="nl-seg" role="group" aria-label="認定の種類">
+            <button type="button" data-home-cert="" aria-pressed="true">認定すべて<small class="plain">10種類のどれか</small></button>
+            <button type="button" data-home-cert="youth" aria-pressed="false">ユースエール<small class="plain">若手が定着（中小企業）</small></button>
+            <button type="button" data-home-cert="kurumin" aria-pressed="false">くるみん<small class="plain">子育てと両立しやすい</small></button>
+            <button type="button" data-home-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
+            <button type="button" data-home-cert="tkurumin" aria-pressed="false">トライくるみん<small class="plain">子育て両立・くるみんの一歩手前</small></button>
+            <button type="button" data-home-cert="eruboshi" aria-pressed="false">えるぼし<small class="plain">女性が活躍しやすい</small></button>
+            <button type="button" data-home-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
+            <button type="button" data-home-cert="white" aria-pressed="false">ホワイト500<small class="plain">社員の健康づくり・大企業の上位</small></button>
+            <button type="button" data-home-cert="large" aria-pressed="false">優良法人（大）<small class="plain">社員の健康づくり・大企業</small></button>
+            <button type="button" data-home-cert="bright" aria-pressed="false">ブライト500<small class="plain">社員の健康づくり・中小の上位</small></button>
+            <button type="button" data-home-cert="anzen" aria-pressed="false">安全衛生優良企業<small class="plain">安全で健康な職場</small></button>
+        </div>
+        <div class="gorow"><button type="button" class="red" id="homeRegionGo">この条件で一覧を見る</button></div>
+      </div>
+      <div class="card whybox" id="whyBox">
         <h3>この会社たちが出てくる理由</h3>
         <ol class="whysteps">
           <li><b>上場企業 <span class="num">3,776</span>社</b>有価証券報告書（EDINET）があり、給料・勤続・育休などの数字を同業と比べて確かめられる会社</li>
-          <li><b>国の認定を受けた非上場 <span class="num">12,043</span>社</b>「若手が定着しやすい」「女性が活躍しやすい」「子育てと両立しやすい」「社員の健康づくり」など、働き方の一面を国が決めた基準で審査した会社（ユースエール・えるぼし・くるみん・健康経営優良法人など10種類）</li>
+          <li><b>国の認定を受けた非上場 <span class="num">12,043</span>社</b>「若手が定着しやすい」「女性が活躍しやすい」「子育てと両立しやすい」「社員の健康づくり」など、働き方の一面を国が決めた基準で審査した会社（ユースエール・えるぼし・くるみん・健康経営優良法人など10種類）<ul class="certlist"><li><b>ユースエール</b>新卒の3年以内離職率20%以下・残業月平均20時間以下・有給取得率70%以上などを満たす中小企業（厚生労働省）</li><li><b>くるみん</b>子育てと仕事の両立の計画を達成し、男性の育休の実績などを満たす会社（厚生労働省）</li><li><b>プラチナくるみん</b>くるみんより高い基準を満たした会社（厚生労働省）</li><li><b>トライくるみん</b>くるみんに近い基準を満たした会社（厚生労働省）</li><li><b>えるぼし</b>女性の採用・働き続けやすさ・労働時間・管理職の割合・キャリアの選びやすさの基準を満たす会社（厚生労働省）</li><li><b>プラチナえるぼし</b>えるぼしより高い基準を満たした会社（厚生労働省）</li><li><b>ホワイト500</b>社員の健康づくりの取り組みが、大規模法人部門の上位500法人（経済産業省・日本健康会議）</li><li><b>優良法人（大）</b>社員の健康づくりの取り組みが、大規模法人部門で国の基準を満たした法人（経済産業省・日本健康会議）</li><li><b>ブライト500</b>社員の健康づくりの取り組みが、中小規模法人部門の上位500法人（経済産業省・日本健康会議）</li><li><b>安全衛生優良企業</b>労働災害を防ぐ取り組みなど、労働安全衛生の基準を満たした会社（厚生労働省）</li></ul></li>
           <li><b>公表数字の基準を満たした非上場 <span class="num">930</span>社</b>厚労省「しょくばらぼ」に届け出た数字が、残業月10時間以下・有給取得率70%以上・男女の賃金差75%以上（このサイトの基準）</li>
         </ol>
         <p class="note" style="margin:8px 0 0">合わせて16,752社。最初の「厳選」は、このうち健康経営の認定と公表数字の基準の2,775社で、理念の言葉が載っている会社を優先して出します。認定は申請制で、ない会社が悪いわけではありません。給料の良さは認定に含まれません。<a href="#about-boshu">選び方の詳細</a></p>
@@ -4789,6 +4818,34 @@ function loadBlock(id){
     el.textContent=t;document.head.appendChild(el);
   }));
 }
+/* トップの「地域と認定で探す」：都道府県と認定を選んで、非上場一覧をその条件で開く */
+let homeCert='';
+function homeRegionCount(){
+  if(!nlLoaded)return null;
+  const pref=$('homePref').value,bit=(NL_CERTS.find(x=>x.key===homeCert)||{}).bit||0;
+  return NL.filter(c=>!c.outOfPool&&c.mask&&(!pref||c.pref===pref)&&(!bit||(c.mask&bit))).length;
+}
+function updateHomeRegion(){
+  const sel=$('homePref');if(!sel)return;
+  if(nlLoaded&&sel.options.length<=1){
+    const prefs=[...new Set(NL.filter(c=>!c.outOfPool).map(c=>c.pref))];
+    const order=[...$('nlPref').options].map(o=>o.value).filter(Boolean);
+    sel.innerHTML='<option value="">全国</option>'+order.filter(p=>prefs.includes(p)).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  }
+  document.querySelectorAll('[data-home-cert]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.homeCert===homeCert)));
+  const n=homeRegionCount(),go=$('homeRegionGo');
+  go.textContent=n==null?'読み込み中…':`この条件で一覧を見る（${n.toLocaleString()}社）`;
+  go.disabled=n==null||n===0;
+}
+document.querySelectorAll('[data-home-cert]').forEach(b=>b.addEventListener('click',()=>{homeCert=b.dataset.homeCert;updateHomeRegion()}));
+$('homePref').addEventListener('change',updateHomeRegion);
+$('homeRegionGo').addEventListener('click',()=>{
+  nlPref=$('homePref').value;nlCert=homeCert;nlQuery='';nlLimit=50;
+  const p=$('nlPref'),q=$('nlQ');if(p)p.value=nlPref;if(q)q.value='';
+  if(location.hash==='#nonlisted')renderNonlisted('');else location.hash='#nonlisted';
+  window.scrollTo(0,0);
+});
+updateHomeRegion();
 window.addEventListener('hashchange',show);
 updateSavedCnt();
 (async()=>{
@@ -4810,6 +4867,7 @@ updateSavedCnt();
   }
   /* 2) 非上場データ（認定企業＋公表データ枠＋手動追加。展開が終わるまで7社は開始しない） */
   await nlPromise;
+  updateHomeRegion();
   if(wordsLoaded){kept=normalizeKept([...kept]);persist()}
   if(location.hash.startsWith('#nonlisted'))renderNonlisted(location.hash.slice(1).startsWith('nonlisted-')?location.hash.slice(11):'');
   else if(location.hash==='#saved'||location.hash.startsWith('#saved'))renderSaved();
