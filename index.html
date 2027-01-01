@@ -348,6 +348,11 @@ button.gbadge[aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}
 .priobox h3 .note{font-weight:700;margin-left:8px}
 .priobox .mychips{margin:10px 0 6px}
 .priobox p.note{margin:0}
+.scaledir{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:2px 0 8px}
+.scaledir .lab{font-size:13px;font-weight:800;color:var(--sub)}
+.scaledir button{min-height:38px;padding:6px 16px;font-size:13.5px}
+.scaledir button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scaledir .hint{font-size:12px;color:var(--sub)}
 .screenote{background:var(--blue-soft);color:var(--blue);border-radius:12px;padding:10px 14px;
   font-size:13.5px;font-weight:700;line-height:1.6;margin:0 0 12px}
 .priocard{margin-top:14px}
@@ -429,16 +434,25 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
   .hero{padding:14px 16px;border-radius:24px}
   .hero-in{gap:14px}
   .valueline{font-size:13.5px;margin-top:6px}
-  .value3{margin-top:10px}
-  .value3 li{padding:6px 2px 7px}
-  .stepico{width:42px;height:42px}
-  .steptext b{font-size:15px}
+  .hero{padding:12px 16px}
+  .hero img{width:30vw}
+  .catch{font-size:24px}
+  .value3{margin-top:6px;gap:4px}
+  .value3 li{padding:4px 2px 5px}
+  .stepico{width:36px;height:36px}
+  .stepico svg{width:23px;height:23px}
+  .steptext b{font-size:14.5px}
   .mywhy{margin-top:12px}
+  .priobox{margin-top:8px;padding:11px 14px 9px}
+  .priobox p.note{line-height:1.55}
+  .priobox .mychips{margin:6px 0 4px}
+  .scaledir{margin:0 0 6px}
   .mychips{gap:7px;margin:8px 0 2px}
-  .mychips button{min-height:40px;padding:7px 12px;font-size:13.5px}
+  .mychips button{min-height:38px;padding:6px 11px;font-size:13px}
+  .scaledir button{min-height:36px;padding:5px 14px}
   .themedetails{margin:8px 0 0}
   .themedetails summary{min-height:38px}
-  .startbtn{min-height:54px;margin-top:8px}
+  .startbtn{min-height:52px;margin-top:6px}
 }
 /* ヒーロー内CTAはPC表示だけ（スマホは従来どおり下の「7社見る」） */
 .hero-cta{display:none}
@@ -587,7 +601,7 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
     <div id="savedBody" class="stack"></div>
     <div class="card" style="margin-top:16px">
       <h3>保存リストの持ち出し</h3>
-      <p class="note" id="storageNote" style="margin:0 0 10px">重視ポイント（最大3つ）・保存した会社・ステータス・ES締切日・面接日・面接で聞いた答え・残した会社・一行メモ・志望動機メモ・比較対象・見た会社は、この端末のブラウザに保存され、再読み込みしても残ります。サーバーには送られません。端末間の自動同期はないので、別の端末やブラウザへ移すときは書き出して読み込んでください。2の保存は本番（1）と分けてあり、同じ端末で本番を使っていた場合は初回だけその保存を引き継ぎます。採用フォームの自動入力は、個人情報を預かることになるため実装していません。</p>
+      <p class="note" id="storageNote" style="margin:0 0 10px">重視ポイント（最大3つ）と規模感の方向・保存した会社・ステータス・ES締切日・面接日・面接で聞いた答え・残した会社・一行メモ・志望動機メモ・比較対象・見た会社は、この端末のブラウザに保存され、再読み込みしても残ります。サーバーには送られません。端末間の自動同期はないので、別の端末やブラウザへ移すときは書き出して読み込んでください。2の保存は本番（1）と分けてあり、同じ端末で本番を使っていた場合は初回だけその保存を引き継ぎます。採用フォームの自動入力は、個人情報を預かることになるため実装していません。</p>
       <div class="row">
         <button id="btnExport">書き出す（JSON）</button>
         <label class="btn" for="fileImport" style="cursor:pointer">読み込む</label>
@@ -625,9 +639,9 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
   <!-- 5 判定の基準 -->
   <section id="v-about" hidden>
     <h2>判定の基準</h2>
-    <p class="aboutsummary"><b>自分の基準で絞って、理念の言葉で選んで、数字で確かめる就活です。</b>①重視ポイント（給料・休み・裁量・安定・公平、最大3つ）で母集団を寄せ、社名・年収を見ずに会社の「なぜ」で選び、②待遇と理念の証拠を分けて判定し（研究開発費・設備投資・男女賃金差異まで、全3,776社が対象）、③ズレと、数字で測れないことは面接で聞く文に変換して、締切・面接日まで管理します。以下は、その判定の基準です。</p>
+    <p class="aboutsummary"><b>自分の基準で絞って、理念の言葉で選んで、数字で確かめる就活です。</b>①重視ポイント（給料・休み・裁量・安定・公平・成長・規模感、最大3つ）で母集団を寄せ、社名・年収を見ずに会社の「なぜ」で選び、②待遇と理念の証拠を分けて判定し（研究開発費・設備投資・男女賃金差異まで、全3,776社が対象）、③ズレと、数字で測れないことは面接で聞く文に変換して、締切・面接日まで管理します。以下は、その判定の基準です。</p>
     <ol class="steps">
-      <li><b>自分の基準で絞って、会社の「なぜ」で選ぶ</b><br>まず何を重視するか（給料／休み・福利厚生／裁量・挑戦／安定／公平・多様性）を最大3つ選びます（任意・初期は未選択）。選ぶと、その指標が同業の真ん中より良い側にある会社を中心に母集団を寄せます。次に社名も年収も業種も見ずに、会社が公言した「なぜ」の言葉4つを並べたカードを7社だけ見ます（うち2社は絞り込み外の出会い枠）。ミッション・ビジョンは株主・世間向けに公言された「なぜ」で、信じる対象ではなく、公言した約束として裏を取る対象です。共感は入口として残し、重なったらその会社を残します。操作は「この会社を残す・次へ・戻す」だけです。見た会社は次回出しません。</li>
+      <li><b>自分の基準で絞って、会社の「なぜ」で選ぶ</b><br>まず何を重視するか（給料／休み・福利厚生／裁量・挑戦／安定／公平・多様性／成長・将来性／会社の規模感）を最大3つ選びます（任意・初期は未選択）。選ぶと、その指標が同業の真ん中より良い側にある会社を中心に母集団を寄せます。会社の規模感は方向が要るため、選ぶと「大きめ／小さめ」の2択が出ます（初期はどちらも未選択で、選ぶまで規模では絞りません）。大きめは従業員数が同業の真ん中より多い会社、小さめは少ない会社を中心に寄せます。次に社名も年収も業種も見ずに、会社が公言した「なぜ」の言葉4つを並べたカードを7社だけ見ます（うち2社は絞り込み外の出会い枠）。ミッション・ビジョンは株主・世間向けに公言された「なぜ」で、信じる対象ではなく、公言した約束として裏を取る対象です。共感は入口として残し、重なったらその会社を残します。操作は「この会社を残す・次へ・戻す」だけです。見た会社は次回出しません。</li>
       <li><b>開示して、証拠で裏を取る</b><br>残した会社の社名を開示し、照合票で証拠を2層に分けて見ます。待遇の証拠（年収・勤続・事業の伸び・健康経営優良法人）は自分がどう扱われるかの材料、なぜの証拠（公言した数値目標の達成・挑戦への投資・多様性指標）は払った犠牲・約束の履行です。判定は「矛盾しない／説明が要るズレ／根拠不足」の3つだけで、なぜの証拠が2つ以上あるときだけ出します。待遇の良さで「なぜが本物」とは言いません。ズレは落とす理由ではなく、面接で聞く理由に変えます。</li>
       <li><b>エントリー</b><br>面接で聞くことと志望動機の材料を持って、採用情報へ進みます。ステータスはエントリー状況で管理します。</li>
       <li><b>締切・面接・答えを残す（2で追加）</b><br>保存した会社にES締切日と面接日を入れると、「次にやること」が期限の近い順に出ます。面接前日には聞くこと3つを表示し、カレンダー登録（.ics）もできます。面接後は、実際に聞いた答えを照合票に記録すると「会社の言葉／数字／面接での答え」の3層で見返せます。</li>
@@ -635,7 +649,7 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
 
     <div class="card stack" style="margin-top:12px">
       <h3>7社の出し方（スクリーニング）</h3>
-      <p style="margin:0;font-size:14.5px">順番は<b>自分の基準で絞る → 理念で選ぶ → 数字で確かめる</b>です。重視ポイントを選ぶと、選んだ重視ポイントのどれも同業の真ん中より悪い側になく、少なくとも一部が良い側にある会社を「合う会社」として母集団を寄せ、その中からランダムに5社、絞り込み外から出会い枠2社を混ぜて7社出します。入口には「重視ポイントに合う会社を中心に7社（うち2社は絞り込み外の出会い枠）」と正直に表示します。<b>条件の良い順に並べて上位だけ見せる形にはしません。</b>入口では社名・年収・認定バッジを見せず、選ぶのは理念の言葉です。未選択のときは、言葉の質を優先して全社からランダムに出します。</p>
+      <p style="margin:0;font-size:14.5px">順番は<b>自分の基準で絞る → 理念で選ぶ → 数字で確かめる</b>です。重視ポイントを選ぶと、選んだ重視ポイントのどれも同業の真ん中より悪い側になく（会社の規模感は、選んだ方向と反対側になく）、少なくとも一部が良い側にある会社を「合う会社」として母集団を寄せ、その中からランダムに5社、絞り込み外から出会い枠2社を混ぜて7社出します。入口には「重視ポイントに合う会社を中心に7社（うち2社は絞り込み外の出会い枠）」と正直に表示します。<b>条件の良い順に並べて上位だけ見せる形にはしません。</b>入口では社名・年収・認定バッジを見せず、選ぶのは理念の言葉です。未選択のときは、言葉の質を優先して全社からランダムに出します。</p>
       <div class="tw"><table class="map">
         <tr><th>重視ポイント</th><th>寄せるのに使う数字</th><th>限界（代理指標であること）</th></tr>
         <tr><th>給料</th><td>平均年間給与の同業比較</td><td>全従業員の平均で、新卒の初任給や自分の給料そのものではない</td></tr>
@@ -643,8 +657,10 @@ details.fold .foldbody p{margin:0;font-size:14.5px;line-height:1.65;overflow-wra
         <tr><th>裁量・挑戦</th><td>研究開発費率、設備投資率、5年間の売上伸び</td><td>裁量そのものは数字にない。投資は「将来に払っているか」、売上伸びは市況の影響も受ける。裁量は面接で聞く文に変換する</td></tr>
         <tr><th>安定</th><td>平均勤続年数、5年間の売上伸び</td><td>安定の代理指標で、雇用の安定を保証するものではない</td></tr>
         <tr><th>公平・多様性</th><td>女性管理職比率、男女賃金差異</td><td>賃金差異には職種・勤続の構成も影響する。理由は面接で聞く材料にする</td></tr>
+        <tr><th>成長・将来性</th><td>5年間の売上・営業収益の伸び、研究開発費率の同業比較</td><td>過去の伸びは将来の保証ではない。市況やM&amp;Aの影響も受ける。研究開発費は将来への投資の代理指標で、開示がないことは不利材料にしない</td></tr>
+        <tr><th>会社の規模感</th><td>従業員数の同業比較（大きめ／小さめの方向を選んだときだけ）</td><td>会社全体の人数で、配属される事業所・チームの大きさとは限らない。方向が未選択の間は規模では絞らない。大きい・小さいに良し悪しはない</td></tr>
       </table></div>
-      <p class="note" style="margin:0"><b>開示がない会社は母集団から落としません。</b>欠損は「分からない」として不利にせず、材料のある会社を優先する程度に留めます（研究開発費の開示がない業種の会社も同じで、絞り込みの不利材料にしません）。出会い枠2社は、絞り込みで知らない会社との出会いが消えないためのものです。照合票の先頭では、選んだ重視ポイントごとに実数・同業中央値・同業社数・出典を出し、直接測れないもの（裁量・福利厚生の中身など）は面接で聞く文に変換します。</p>
+      <p class="note" style="margin:0"><b>開示がない会社は母集団から落としません。</b>欠損は「分からない」として不利にせず、材料のある会社を優先する程度に留めます（研究開発費の開示がない業種の会社も、従業員数の開示がない会社も同じで、絞り込みの不利材料にしません）。出会い枠2社は、絞り込みで知らない会社との出会いが消えないためのものです。照合票の先頭では、選んだ重視ポイントごとに実数・同業中央値・同業社数・出典を出し、直接測れないもの（裁量・福利厚生の中身など）は面接で聞く文に変換します。</p>
     </div>
 
     <div class="card stack">
@@ -830,10 +846,38 @@ const PRIORITIES={
     ask:'売上が落ちた時期に、雇用や配置転換をどうしたか、具体例で教えてください。'},
   fair:{label:'公平・多様性',metrics:['female_mgr','wage'],
     proxy:'女性管理職比率と男女賃金差異（女性÷男性、1に近いほど差が小さい）で見ます。賃金差異には職種・勤続の構成も影響するため、理由は面接で聞く材料です。',
-    ask:'男女賃金差異が出ている理由と、管理職への登用基準、差を縮める取り組みの進み具合を教えてください。'}};
-const PRIORITY_ORDER=['salary','rest','challenge','stable','fair'];
+    ask:'男女賃金差異が出ている理由と、管理職への登用基準、差を縮める取り組みの進み具合を教えてください。'},
+  growth:{label:'成長・将来性',metrics:['growth','rnd'],
+    proxy:'5年間の売上・営業収益の伸びは過去の数字で、将来の保証ではありません。市況やM&Aの影響も受けます。研究開発費率は将来への投資の代理指標で、開示がないことは成長していない意味ではありません。',
+    ask:'直近5年の売上の伸びは、どの事業・何が理由ですか。今後3年で伸ばす計画と、そのために人をどう増やすかも教えてください。'},
+  scale:{label:'会社の規模感',metrics:['emp'],scale:true,
+    proxy:'従業員数は会社全体の人数で、配属される事業所・チームの大きさとは限りません。大きい・小さいに良し悪しはなく、選んだ方向（大きめ／小さめ）と同業の真ん中との位置だけを見ます。',
+    ask:'入社後に配属される事業所・チームの人数と、若手が任される仕事の範囲を教えてください。会社全体の従業員数と、実際に働く単位の大きさは同じですか。'}};
+const PRIORITY_ORDER=['salary','rest','challenge','stable','fair','growth','scale'];
 let myPriorities=[];       /* 重視ポイント（最大3つ・任意・初期は未選択） */
-const prioLabels=()=>myPriorities.map(id=>PRIORITIES[id].label);
+let myScaleDir='';         /* 規模感の方向 ''（未選択）| 'big'（大きめ）| 'small'（小さめ）。未選択の間は規模で絞らない */
+const prioLabel=id=>id==='scale'
+  ?`会社の規模感（${myScaleDir==='big'?'大きめ':myScaleDir==='small'?'小さめ':'方向未選択'}）`
+  :PRIORITIES[id].label;
+const prioLabels=()=>myPriorities.map(prioLabel);
+/* 絞り込み・判定に実際に使う重視ポイント。規模感は方向を選ぶまで入れない */
+const activePriorities=()=>myPriorities.filter(id=>id!=='scale'||myScaleDir);
+function togglePriority(id){
+  if(myPriorities.includes(id)){myPriorities=myPriorities.filter(x=>x!==id);
+    if(id==='scale')myScaleDir='';return true}
+  if(myPriorities.length<3){myPriorities=[...myPriorities,id];return true}
+  toast('重視ポイントは最大3つまでです。外してから選んでください');return false;
+}
+function toggleScaleDir(dir){myScaleDir=myScaleDir===dir?'':dir}
+function scaleDirHTML(){
+  if(!myPriorities.includes('scale'))return'';
+  return `<div class="scaledir" role="group" aria-label="会社の規模感の方向">
+    <span class="lab">規模感は</span>
+    <button type="button" data-priodir="big" aria-pressed="${myScaleDir==='big'}">大きめ</button>
+    <button type="button" data-priodir="small" aria-pressed="${myScaleDir==='small'}">小さめ</button>
+    <span class="hint">${myScaleDir?'従業員数が同業の真ん中より'+(myScaleDir==='big'?'多い':'少ない')+'会社を中心に出します':'選ぶまで規模では絞りません'}</span>
+  </div>`;
+}
 let WORDS_BY={},WORD_BY_ID={};
 let kept=new Map();         /* 会社id -> {t:自分の出来事, revealed:開示済みか, words:残したときの言葉id[]} */
 let seen=new Set();         /* 入口で見た会社（次回出さない） */
@@ -852,7 +896,7 @@ const storageOK=(()=>{try{localStorage.setItem(LS_KEY+':probe','1');
 function persist(){
   if(!storageOK)return;
   try{localStorage.setItem(LS_KEY,JSON.stringify({
-    saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen],answers,myPriorities}))}catch(e){}
+    saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen],answers,myPriorities,myScaleDir}))}catch(e){}
 }
 function restore(){
   if(!storageOK)return;
@@ -871,7 +915,8 @@ function restore(){
     if(Array.isArray(d.cmp))cmp=d.cmp.slice(0,3);
     if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     if(Array.isArray(d.myPriorities))myPriorities=d.myPriorities.filter(x=>PRIORITY_ORDER.includes(x)).slice(0,3);
-    else if(Array.isArray(d.myReasons))myPriorities=d.myReasons
+    if(d.myScaleDir==='big'||d.myScaleDir==='small')myScaleDir=myPriorities.includes('scale')?d.myScaleDir:'';
+    if(!Array.isArray(d.myPriorities)&&Array.isArray(d.myReasons))myPriorities=d.myReasons
       .map(x=>({'挑戦したい':'challenge','安定して暮らしたい':'stable'})[x]).filter(Boolean).slice(0,3); /* 旧チップからの引き継ぎ */
   }catch(e){}
 }
@@ -1040,10 +1085,47 @@ function companyTier(e){
   if(selTheme&&!ws.some(w=>(w.th||[]).includes(selTheme)))t+=4;    /* テーマ指定時はその言葉を含む会社を優先 */
   return t;
 }
+/* 従業員数は詳細データ（#data-details）側にある。規模感の絞り込み・判定で要るときだけ
+   全社分を読み、同業（同じ業種）の中央値・社数・位置を作る。開示なしは不利にしない。 */
+let EMP={},EMP_P={},EMP_MED={},empLoaded=false;
+function ensureEmp(){
+  if(empLoaded||!companiesLoaded)return;
+  if(DETAILS_ALL===null){
+    try{DETAILS_ALL=JSON.parse(document.getElementById('data-details').textContent)}
+    catch(err){DETAILS_ALL={}}
+  }
+  for(const c of LIST){const d=DETAILS_ALL[c.e];
+    if(d&&d.emp!=null&&isFinite(d.emp)&&d.emp>0)EMP[c.e]=+d.emp}
+  const byInd={};
+  for(const c of LIST){if(EMP[c.e]!=null)(byInd[c.i]=byInd[c.i]||[]).push(c)}
+  for(const [ind,cs] of Object.entries(byInd)){
+    const vs=cs.map(c=>EMP[c.e]);
+    EMP_MED[ind]={med:median(vs),n:vs.length};
+    for(const c of cs){
+      if(vs.length<5){EMP_P[c.e]=50;continue}
+      const v=EMP[c.e],below=vs.filter(x=>x<v).length,equal=vs.filter(x=>x===v).length;
+      EMP_P[c.e]=Math.max(0,Math.min(100,Math.round(100*(below+(equal-1)/2)/(vs.length-1))));
+    }
+  }
+  empLoaded=true;
+}
+function empFact(c){
+  ensureEmp();
+  const v=EMP[c.e];if(v==null)return null;
+  const bench=EMP_MED[c.i]||{};
+  return{v,p:EMP_P[c.e],med:bench.med,n:bench.n,diff:bench.med==null?null:v-bench.med};
+}
+const fmtEmp=v=>Math.round(v).toLocaleString()+'名';
 /* 重視ポイント1つ分の当たり具合。同業の真ん中（中央値）より良い側を加点し、
    開示なしは0点（不利にしない。材料のある会社を優先する程度に留める）。
    健康経営優良法人の認定は加点するが、ないことは減点しない（申請制のため）。 */
 function priorityScore(c,pid){
+  if(pid==='scale'){
+    if(!myScaleDir)return{score:0,has:false}; /* 方向未選択では規模で絞らない */
+    const f=empFact(c);if(!f||f.p==null)return{score:0,has:false}; /* 開示なしは落とさない */
+    const q=myScaleDir==='big'?f.p:100-f.p; /* 希望の方向にどれだけ寄っているか */
+    return{score:(q>=60?2:q>50?1:q<=30?-2:q<50?-1:0)/2,has:true};
+  }
   const pr=PRIORITIES[pid];
   const max=2*pr.metrics.length+(pr.kenko?2:0);
   let tot=0,has=false;
@@ -1057,8 +1139,9 @@ function priorityScore(c,pid){
 /* 「合う会社」＝選んだ重視ポイントのどれも悪い側になく、少なくとも一部が良い側。
    条件の良い順に並べて上位だけ出すのではなく、この母集団の中からランダムに出す。 */
 function priorityFit(e){
-  const c=BY[e];if(!c||!myPriorities.length)return null;
-  const ss=myPriorities.map(pid=>priorityScore(c,pid));
+  const act=activePriorities();
+  const c=BY[e];if(!c||!act.length)return null;
+  const ss=act.map(pid=>priorityScore(c,pid));
   const fit=ss.reduce((a,x)=>a+x.score,0)/ss.length;
   return{fit,main:ss.every(x=>x.score>=0)&&fit>0};
 }
@@ -1068,7 +1151,7 @@ function eligibleBase(){
   return fresh.length>=SESSION_N?fresh:all; /* 見ていない会社が足りなければ、見た会社も混ぜて7社そろえる */
 }
 function mainPoolCount(){
-  if(!companiesLoaded||!myPriorities.length)return null;
+  if(!companiesLoaded||!activePriorities().length)return null;
   const base=eligibleBase();
   return{main:base.filter(e=>{const f=priorityFit(e);return f&&f.main}).length,total:base.length};
 }
@@ -1076,7 +1159,7 @@ function pickFrom(pool,n){
   const scored=pool.map(e=>{
     const ws=WORDS_BY[e];
     const quality=new Set(ws.flatMap(w=>w.th||[])).size+ws.filter(midLen).length;
-    const fit=myPriorities.length&&companiesLoaded?priorityFit(e):null;
+    const fit=activePriorities().length&&companiesLoaded?priorityFit(e):null;
     return{e,key:companyTier(e)*1000+Math.random()*100-quality*0.3-(fit?fit.fit*30:0)};
   }).sort((a,b)=>a.key-b.key);
   const picked=[],rest=[];
@@ -1092,8 +1175,10 @@ function pickFrom(pool,n){
 }
 function pickSession(){
   const base=eligibleBase();
-  if(!myPriorities.length||!companiesLoaded){
-    sessionNote=myPriorities.length?'':'重視ポイント未選択のため、言葉の質を優先して全社からランダムに7社出しています。';
+  if(!activePriorities().length||!companiesLoaded){
+    sessionNote=!myPriorities.length?'重視ポイント未選択のため、言葉の質を優先して全社からランダムに7社出しています。'
+      :myPriorities.includes('scale')&&!myScaleDir?'会社の規模感の方向（大きめ／小さめ）が未選択のため、規模では絞らず全社からランダムに7社出しています。方向を選ぶと、その規模感に合う会社を中心に出します。'
+      :'';
     return pickFrom(base,SESSION_N);
   }
   const mainPool=base.filter(e=>{const f=priorityFit(e);return f&&f.main});
@@ -1153,9 +1238,11 @@ function renderHome(){
         <div class="mychips" role="group" aria-label="重視ポイント（最大3つ・任意）">
           ${PRIORITY_ORDER.map(id=>`<button type="button" data-prio="${id}" aria-pressed="${myPriorities.includes(id)}">${PRIORITIES[id].label}</button>`).join('')}
         </div>
+        ${scaleDirHTML()}
         <p class="note" aria-live="polite">${myPriorities.length
-          ?pool?`「${prioLabels().join('／')}」に合う会社は${pool.main.toLocaleString()}社（候補${pool.total.toLocaleString()}社中）。その中からランダムに5社＋絞り込み外の出会い枠2社を出します。開示がない会社は落としません。`
-               :'会社データを読み込み中です。読み込み終わると、この基準に合う会社の数を表示します。'
+          ?pool?`「${prioLabels().join('／')}」に合う会社は${pool.main.toLocaleString()}社（候補${pool.total.toLocaleString()}社中）。その中からランダムに5社＋絞り込み外の出会い枠2社を出します。開示がない会社は落としません。${myPriorities.includes('scale')&&!myScaleDir?'規模感は方向が未選択のため、絞り込みには使っていません。':''}`
+               :activePriorities().length?'会社データを読み込み中です。読み込み終わると、この基準に合う会社の数を表示します。'
+               :'会社の規模感の方向（大きめ／小さめ）を選ぶと、その規模感に合う会社を中心に出します。選ぶまでは規模では絞らず、全社からランダムに7社出します。'
           :'選ばなければ、言葉の質を優先して全社からランダムに7社出します。初期は未選択です。'}</p>
       </div>
       <button type="button" class="red startbtn" data-act="start">7社見る</button>
@@ -1239,11 +1326,10 @@ function flowBack(){
   qIdx=Math.max(0,qIdx-1);moreOpen=false;renderHome();$('homeStage').scrollIntoView({block:'start'});
 }
 $('homeStage').addEventListener('click',ev=>{
+  const pd=ev.target.closest('[data-priodir]');
+  if(pd){toggleScaleDir(pd.dataset.priodir);persist();renderHome();return}
   const pr=ev.target.closest('[data-prio]');
-  if(pr){const id=pr.dataset.prio;
-    if(myPriorities.includes(id))myPriorities=myPriorities.filter(x=>x!==id);
-    else if(myPriorities.length<3)myPriorities=[...myPriorities,id];
-    else{toast('重視ポイントは最大3つまでです。外してから選んでください');return}
+  if(pr){if(!togglePriority(pr.dataset.prio))return;
     persist();renderHome();return}
   const th=ev.target.closest('[data-theme]');
   if(th){selTheme=th.dataset.theme;themeOpen=true;optOpen=true;renderHome();return}
@@ -1608,7 +1694,7 @@ $('savedBody').addEventListener('change',e=>{
     toast(iv.value?'面接日を保存しました':'面接日を消しました')}
 });
 $('btnExport').addEventListener('click',()=>{
-  const data=JSON.stringify({app:'genkou-checker2',version:2,saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen],answers,myPriorities},null,2);
+  const data=JSON.stringify({app:'genkou-checker2',version:2,saved:[...saved.entries()],kept:[...kept.entries()],motive,cmp,seen:[...seen],answers,myPriorities,myScaleDir},null,2);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
   a.download='genkou-checker2-saved.json';a.click();
@@ -1628,6 +1714,7 @@ $('fileImport').addEventListener('change',async e=>{
     if(Array.isArray(d.seen))seen=new Set(d.seen.filter(x=>typeof x==='string'));
     if(d.motive&&typeof d.motive==='object')motive=d.motive;
     if(Array.isArray(d.myPriorities))myPriorities=d.myPriorities.filter(x=>PRIORITY_ORDER.includes(x)).slice(0,3);
+    myScaleDir=(d.myScaleDir==='big'||d.myScaleDir==='small')&&myPriorities.includes('scale')?d.myScaleDir:'';
     persist();updateSavedCnt();renderSaved();renderHome();renderKept();renderNext();
     toast(`${saved.size}社・残した会社${kept.size}社を読み込みました`);
   }catch(err){toast('読み込めませんでした')}
@@ -2300,7 +2387,7 @@ function prioFactLine(f,det){
 function priorityChipsHTML(){
   return `<div class="mychips" role="group" aria-label="重視ポイント（最大3つ）">
     ${PRIORITY_ORDER.map(id=>`<button type="button" data-prio="${id}" aria-pressed="${myPriorities.includes(id)}">${PRIORITIES[id].label}</button>`).join('')}
-  </div>`;
+  </div>${scaleDirHTML()}`;
 }
 function priorityHTML(c,det){
   if(!myPriorities.length)return `<div class="card stack priocard">
@@ -2310,6 +2397,25 @@ function priorityHTML(c,det){
     </div>`;
   const items=myPriorities.map(pid=>{
     const pr=PRIORITIES[pid];
+    if(pid==='scale'){
+      const f=empFact(c);
+      const bench=EMP_MED[c.i]||{};
+      const near=f&&f.med!=null&&Math.abs(f.diff)<=Math.max(10,f.med*0.1);
+      const bd=!f?['材料不足（開示なし）','b-none']
+        :!myScaleDir?['方向未選択','b-none']
+        :near?['同業並み','b-mixed']
+        :(myScaleDir==='big')===(f.diff>0)?['希望の規模感に近い側','b-ok']
+        :['希望と反対側','b-gap'];
+      const line=f
+        ?`<li>従業員数 <b>${fmtEmp(f.v)}</b>（同業の中央値 ${f.med!=null?fmtEmp(f.med):'―'}・同業${f.n}社中 ${posTxt(f.p)}）— ${near?'ほぼ同業並みの規模です':`同業の真ん中より約${fmtEmp(Math.abs(f.diff))}${f.diff>0?'多い':'少ない'}規模です`}${myScaleDir?`（あなたの希望：${myScaleDir==='big'?'大きめ':'小さめ'}）`:'。方向（大きめ／小さめ）を選ぶと、絞り込みとこの判定に使います'}<span class="src">出典：${metricSrc('emp',det)}</span></li>`
+        :`<li>従業員数は<b>開示なし</b>（分からない、という意味です。落とす理由にはしません）${bench.med!=null?`。同業の中央値は ${fmtEmp(bench.med)}・同業${bench.n}社`:''}<span class="src">出典：${metricSrc('emp',det)}</span></li>`;
+      return `<div class="prioitem">
+      <div class="thead"><span class="t">あなたが重視する${prioLabel(pid)}</span><span class="badge ${bd[1]}">${bd[0]}</span></div>
+      <ul>${line}</ul>
+      <p class="note" style="margin:0">${esc(pr.proxy)}</p>
+      <p class="prioask"><b>面接で聞く文：</b>${esc(pr.ask)}</p>
+    </div>`;
+    }
     const facts=pr.metrics.map(k=>factOf(c,k)).filter(Boolean);
     const missing=pr.metrics.filter(k=>!factOf(c,k));
     const kenko=pr.kenko?kenkoBadge(c):null;
@@ -2335,7 +2441,7 @@ function priorityHTML(c,det){
         :`<li>健康経営優良法人2026（大規模法人部門）の認定バッジはありません。申請制のため、ないことは悪い意味ではありません。<span class="src">出典：健康経営優良法人認定事務局ポータル「ACTION！健康経営」認定法人一覧（2026年5月12日更新版、2026年12月31日取得）</span></li>`]:[])
     ];
     return `<div class="prioitem">
-      <div class="thead"><span class="t">あなたが重視する${pr.label}</span><span class="badge ${bd[1]}">${bd[0]}</span></div>
+      <div class="thead"><span class="t">あなたが重視する${prioLabel(pid)}</span><span class="badge ${bd[1]}">${bd[0]}</span></div>
       <ul>${lines.join('')}</ul>
       <p class="note" style="margin:0">${esc(pr.proxy)}</p>
       <p class="prioask"><b>面接で聞く文：</b>${esc(pr.ask)}</p>
@@ -2354,18 +2460,18 @@ function priorityHTML(c,det){
 /* 重視ポイントのうち、数字で直接測れないもの・開示がないものは
    「面接で聞くこと」にも文として出す。 */
 function priorityAskEntries(c){
+  const noDataOf=pid=>pid==='scale'?!empFact(c)
+    :!PRIORITIES[pid].metrics.some(k=>factOf(c,k))&&!(PRIORITIES[pid].kenko&&KENKO2026[c.e]);
   return myPriorities.filter(pid=>{
-    const pr=PRIORITIES[pid];
-    const noData=!pr.metrics.some(k=>factOf(c,k))&&!(pr.kenko&&KENKO2026[c.e]);
-    return pid==='rest'||pid==='challenge'||noData;
+    return pid==='rest'||pid==='challenge'||pid==='scale'||noDataOf(pid);
   }).map(pid=>{
     const pr=PRIORITIES[pid];
-    const noData=!pr.metrics.some(k=>factOf(c,k))&&!(pr.kenko&&KENKO2026[c.e]);
+    const noData=noDataOf(pid);
     return [pid,noData?'none':'hard',pr.ask,
       noData?'重視ポイントを確かめる数字の開示がありません（分からない、という意味です）。面接で直接聞いてください。'
         :'数字では直接測れない部分です。代理指標だけで判断せず、具体的な数字と出来事を聞いてください。',
       '具体的な数字・制度の中身・出来事が出る','一般論で終わり、数字や出来事が出ない',
-      `重視ポイント：${pr.label}`];
+      `重視ポイント：${prioLabel(pid)}`];
   });
 }
 async function renderCo(e){
@@ -2610,11 +2716,11 @@ async function renderCo(e){
       :'同梱の詳細データ（期・書類管理番号・従業員数など）を読めませんでした。一覧データの数字で判定しています。'}</p>`;
 
   el.querySelectorAll('[data-prio]').forEach(btn=>btn.addEventListener('click',()=>{
-    const id=btn.dataset.prio;
-    if(myPriorities.includes(id))myPriorities=myPriorities.filter(x=>x!==id);
-    else if(myPriorities.length<3)myPriorities=[...myPriorities,id];
-    else{toast('重視ポイントは最大3つまでです。外してから選んでください');return}
+    if(!togglePriority(btn.dataset.prio))return;
     persist();renderCo(e);
+  }));
+  el.querySelectorAll('[data-priodir]').forEach(btn=>btn.addEventListener('click',()=>{
+    toggleScaleDir(btn.dataset.priodir);persist();renderCo(e);
   }));
   const gbEv=$('gbEv');let gbOpen=-1;
   el.querySelectorAll('[data-gb]').forEach(btn=>btn.addEventListener('click',()=>{
