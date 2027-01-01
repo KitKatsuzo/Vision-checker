@@ -788,7 +788,7 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
   </div>
   <nav class="tabs" aria-label="画面">
     <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/></svg>なぜから選ぶ</a>
-    <a href="#nonlisted" data-v="nonlisted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0M12 15h0"/></svg>非上場</a>
+    <a href="#nonlisted" data-v="nonlisted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h0M12 11h0M12 15h0"/></svg>県別・非上場</a>
     <a href="#saved" data-v="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>エントリー<span class="cnt" id="savedCnt" hidden>0</span></a>
     <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v18M16 3v18"/></svg>比較</a>
     <a href="#about" data-v="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.7"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>判定の基準</a>
@@ -838,15 +838,15 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
         <select id="homePref" aria-label="都道府県"><option value="">全国</option></select>
         <div class="nl-seg" role="group" aria-label="認定の種類">
             <button type="button" data-home-cert="" aria-pressed="true">認定すべて<small class="plain">10種類のどれか</small></button>
-            <button type="button" data-home-cert="youth" aria-pressed="false">ユースエール<small class="plain">若手が定着（中小企業）</small></button>
             <button type="button" data-home-cert="kurumin" aria-pressed="false">くるみん<small class="plain">子育てと両立しやすい</small></button>
-            <button type="button" data-home-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
-            <button type="button" data-home-cert="tkurumin" aria-pressed="false">トライくるみん<small class="plain">子育て両立・くるみんの一歩手前</small></button>
             <button type="button" data-home-cert="eruboshi" aria-pressed="false">えるぼし<small class="plain">女性が活躍しやすい</small></button>
-            <button type="button" data-home-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
-            <button type="button" data-home-cert="white" aria-pressed="false">ホワイト500<small class="plain">社員の健康づくり・大企業の上位</small></button>
             <button type="button" data-home-cert="large" aria-pressed="false">優良法人（大）<small class="plain">社員の健康づくり・大企業</small></button>
+            <button type="button" data-home-cert="youth" aria-pressed="false">ユースエール<small class="plain">若手が定着（中小企業）</small></button>
+            <button type="button" data-home-cert="tkurumin" aria-pressed="false">トライくるみん<small class="plain">子育て両立・くるみんの一歩手前</small></button>
+            <button type="button" data-home-cert="white" aria-pressed="false">ホワイト500<small class="plain">社員の健康づくり・大企業の上位</small></button>
             <button type="button" data-home-cert="bright" aria-pressed="false">ブライト500<small class="plain">社員の健康づくり・中小の上位</small></button>
+            <button type="button" data-home-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
+            <button type="button" data-home-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
             <button type="button" data-home-cert="anzen" aria-pressed="false">安全衛生優良企業<small class="plain">安全で健康な職場</small></button>
         </div>
         <div class="gorow"><button type="button" class="red" id="homeRegionGo">この条件で一覧を見る</button></div>
@@ -870,10 +870,10 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
     </div>
     <div class="card nl-entry" id="nonlistedEntry">
       <div>
-        <h3>非上場を一覧で探す</h3>
+        <h3>都道府県・認定で非上場を探す</h3>
         <p>認定企業・公表データ枠・手動追加あわせて12,976件。ここでは社名を表示します。年収は公表されていません。<a href="#about-nintei">詳しくは判定の基準</a></p>
       </div>
-      <a class="btn linkbtn" href="#nonlisted">非上場を探す</a>
+      <a class="btn linkbtn" href="#nonlisted">都道府県・認定で探す</a>
     </div>
   </section>
 
@@ -917,14 +917,14 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
   <!-- 4 非上場（認定10種の認定企業＋しょくばらぼ公表データ枠＋手動追加） -->
   <section id="v-nonlisted" hidden>
     <div id="nlListWrap">
-      <h2>非上場一覧（12,976件）</h2>
+      <h2>都道府県・認定で探す<span style="font-size:15px;font-weight:700;color:var(--sub)">（非上場 12,976件）</span></h2>
       <p class="lead" style="margin-bottom:4px">認定12,043件＋公表データ930件＋手動追加3件。検索用に社名を表示します。年収は未公表です。<a href="#about-nintei">判定の基準</a></p>
       <p class="note" style="margin:0"><b>公表データ枠は認定・質の保証ではありません。</b>認定は申請制で、ない会社が悪いわけではありません。</p>
       <div class="nl-toolbar">
         <input type="search" id="nlQ" placeholder="社名・所在地・業種で探す" aria-label="社名・所在地・業種で探す" autocomplete="off">
       </div>
-      <details class="nl-filterfold" id="nlFilterFold">
-        <summary>絞り込み<span class="nl-filterstate" id="nlFilterState">全国・すべて</span></summary>
+      <details class="nl-filterfold" id="nlFilterFold" open>
+        <summary>都道府県・認定で絞り込み<span class="nl-filterstate" id="nlFilterState">全国・すべて</span></summary>
         <div class="nl-filterbody">
           <label>都道府県
             <select id="nlPref"><option value="">全国（12,976件）</option></select>
@@ -933,15 +933,15 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
             <div class="note" style="font-weight:800;margin-bottom:5px">認定種別・公表データ・手動追加<span style="font-weight:400">（小さい字は、その認定が国に確かめられた中身）</span></div>
             <div class="nl-seg" role="group" aria-label="認定種別・公表データ・手動追加">
               <button type="button" data-nl-cert="" aria-pressed="true">すべて</button>
+              <button type="button" data-nl-cert="large" aria-pressed="false">優良法人（大）<small class="plain">社員の健康づくり・大企業</small></button>
+              <button type="button" data-nl-cert="eruboshi" aria-pressed="false">えるぼし<small class="plain">女性が活躍しやすい</small></button>
+              <button type="button" data-nl-cert="kurumin" aria-pressed="false">くるみん<small class="plain">子育てと両立しやすい</small></button>
               <button type="button" data-nl-cert="youth" aria-pressed="false">ユースエール<small class="plain">若手が定着（中小企業）</small></button>
               <button type="button" data-nl-cert="bright" aria-pressed="false">ブライト500<small class="plain">社員の健康づくり・中小の上位</small></button>
               <button type="button" data-nl-cert="white" aria-pressed="false">ホワイト500<small class="plain">社員の健康づくり・大企業の上位</small></button>
-              <button type="button" data-nl-cert="large" aria-pressed="false">優良法人（大）<small class="plain">社員の健康づくり・大企業</small></button>
-              <button type="button" data-nl-cert="eruboshi" aria-pressed="false">えるぼし<small class="plain">女性が活躍しやすい</small></button>
-              <button type="button" data-nl-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
-              <button type="button" data-nl-cert="kurumin" aria-pressed="false">くるみん<small class="plain">子育てと両立しやすい</small></button>
-              <button type="button" data-nl-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
               <button type="button" data-nl-cert="tkurumin" aria-pressed="false">トライくるみん<small class="plain">子育て両立・くるみんの一歩手前</small></button>
+              <button type="button" data-nl-cert="peruboshi" aria-pressed="false">プラチナえるぼし<small class="plain">女性の活躍・より高い基準</small></button>
+              <button type="button" data-nl-cert="pkurumin" aria-pressed="false">プラチナくるみん<small class="plain">子育て両立・より高い基準</small></button>
               <button type="button" data-nl-cert="anzen" aria-pressed="false">安全衛生優良企業<small class="plain">安全で健康な職場</small></button>
               <button type="button" data-nl-cert="public" aria-pressed="false">公表データ（5,987件）<small class="plain">国に届け出た数字だけ・認定なし</small></button>
               <button type="button" data-nl-cert="manual" aria-pressed="false">手動追加（3件）<small class="plain">個別に確かめて追加</small></button>
@@ -2804,7 +2804,7 @@ function renderSaved(){
   if(!saved.size){
     el.innerHTML=`<div class="card"><h3>まだ会社が入っていません</h3>
       <p class="note">7社から会社を残して社名を開示するか、非上場の薄い照合票で「エントリー状況に入れる」を押すと、ここに並びます。</p>
-      <div class="row"><a class="btn pri" href="#home">7社見に行く</a><a class="btn" href="#nonlisted">非上場を探す</a></div></div>`;
+      <div class="row"><a class="btn pri" href="#home">7社見に行く</a><a class="btn" href="#nonlisted">都道府県・認定で探す</a></div></div>`;
     return;
   }
   let loadingShown=false;
@@ -3684,7 +3684,7 @@ async function renderCo(e){
     return;
   }
   if(!c){el.innerHTML=`<h2>照合票</h2><p class="lead">企業名を入れて選ぶか、なぜから選ぶ・エントリー状況から開いてください。</p>
-    <div class="card"><div class="row"><a class="btn pri" href="#home">なぜから選ぶ</a><a class="btn" href="#nonlisted">非上場を探す</a></div></div>`;return}
+    <div class="card"><div class="row"><a class="btn pri" href="#home">なぜから選ぶ</a><a class="btn" href="#nonlisted">都道府県・認定で探す</a></div></div>`;return}
   el.innerHTML='<div class="loading">照合票を作っています…</div>';
   const det=await detail(e);
   const s=summary(c);
@@ -4586,7 +4586,7 @@ function renderNonlistedDetail(id){
   if(!c){
     el.innerHTML=`<p><a href="#nonlisted">← 非上場へ戻る</a></p>
       <div class="card"><h2>${nlLoaded?'見つかりませんでした':'読み込んでいます…'}</h2><p class="note">${nlLoaded?'収録は認定企業12,043件＋公表データ枠930件＋手動追加3件です。保存済みの基準外の会社は、エントリー状況・残した会社から開けます。':'読み込んでいます。'}</p>
-      <a class="btn pri" href="#nonlisted">非上場を探す</a></div>`;
+      <a class="btn pri" href="#nonlisted">都道府県・認定で探す</a></div>`;
     return;
   }
   const st=saved.get(id)||{},isSaved=saved.has(id),ans=answers[id];
