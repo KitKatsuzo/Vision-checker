@@ -1168,7 +1168,7 @@ details.nl-filterfold .nl-filterstate{font-size:12.5px;color:var(--sub);font-wei
     <details class="aboutfold" id="about-shutten">
       <summary><span class="at">出典と更新日</span><span class="ad">EDINET・しょくばらぼ等と取得日、使う情報</span></summary>
       <div class="aboutbody">
-      <p><b>データ更新：</b>上場企業・理念の言葉は2027-01-01、払った犠牲の指標（研究開発費率・設備投資率・男女賃金差異）は2026-12-31にEDINETの有価証券報告書から全社抽出、非上場は2027-01-01に公式一覧から取得。次回更新日は未定です。</p>
+      <p><b>データ更新：</b>上場企業・理念の言葉は2027-01-02、払った犠牲の指標（研究開発費率・設備投資率・男女賃金差異）は2026-12-31にEDINETの有価証券報告書から全社抽出、非上場は2027-01-01に公式一覧から取得。次回更新日は未定です。</p>
       <p style="margin:0;font-size:14.5px"><b>会社の言葉</b>：上場会社は有価証券報告書の「経営方針」「サステナビリティ」に書かれた理念を原文のまま載せます。非上場はブライト500全489社と公表データ厳しい基準930社と手動追加3社について公式サイトのみを確認し、ミッション・ビジョン・バリュー・パーパス・経営理念等を原文と出典URL付きで載せます（言葉が取れたのはブライト500の404社＋厳しい基準の768社＋手動追加3社の計1,175社で、確認できなかったブライト500の85社と厳しい基準の162社は「公式サイトで確認できず」と区別します）。初任給・年間休日も公式サイトで明記があった会社だけ出典付きで出します（ブライト500では初任給2社・年間休日5社、厳しい基準では初任給3社・年間休日2社、2027年1月1日確認）。対象外の非上場は「未収録」と表示します。<br>
       <b>確かめる事実</b>：有価証券報告書（虚偽記載に罰則あり。研究開発費率・設備投資率・男女賃金差異もここから抽出）、職場情報（gBizINFO）、健康経営優良法人2026の公式認定法人一覧（大規模法人部門）、非上場の認定公式一覧、厚生労働省しょくばらぼの届出数字（公表データ枠は、4項目中3項目以上公表・従業員100人以上・更新2年以内の候補5,186件のうち、公表数字の基準（厳しい：残業10時間/月以下・有給取得率70%以上・男女賃金差異75%以上）を満たした930件。給料の良さを含む質の保証ではなく、公表数字が基準を満たす会社の枠。非上場は年収が公表されていないため年収基準なし）、手動追加3件については会社公式サイト・公的データベースの数字（出典・公表日付き、基準外の個別追加）。<br>
       <b>使わない情報</b>：社員インタビュー、口コミ、第三者サイトの理念文。採用ページは、ブライト500・厳しい基準・手動追加の初任給・年間休日の明記を出典付きで出す場合と手動追加3件の出典付き数字だけに使い、説明文を根拠にはしません。</p>
@@ -4872,7 +4872,7 @@ const DATA_FILES={'data-words':'data/words.json','data-companies':'data/companie
 /* このページが別の場所（Museのスペース・アプリの中・単体HTML）にコピーされても動くように、
    公開サイト以外から開かれたときは、公開サイトのデータを直接読む（GitHub Pages は他のサイトからの読み込みを許している） */
 const DATA_BASE=/(^|\.)kitkatsuzo\.github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'':'https://kitkatsuzo.github.io/Vision-checker/';
-const DATA_VER='e11ce299a2';
+const DATA_VER='99fcd2ddbe';
 const dataP={};
 function loadBlock(id){
   if(document.getElementById(id))return Promise.resolve();
@@ -4985,7 +4985,7 @@ updateSavedCnt();
   persist();updateSavedCnt();renderNext();
   $('metaLine').textContent=`上場企業 ${LIST.length.toLocaleString()}社・非上場 ${nlPoolCount().toLocaleString()}件（母集団 ${(LIST.length+nlPoolCount()).toLocaleString()}社）`;
   $('foot').insertAdjacentText('beforeend',
-    `　データ更新：2027-01-01（上場企業 ${LIST.length.toLocaleString()}社・理念の言葉 ${WORDS.length.toLocaleString()}件）。非上場は2027-01-01取得。`);
+    `　データ更新：2027-01-02（上場企業 ${LIST.length.toLocaleString()}社・理念の言葉 ${WORDS.length.toLocaleString()}件）。非上場は2027-01-01取得。`);
   if(!wordsLoaded)$('boot').hidden=true;
   show();
 })();
